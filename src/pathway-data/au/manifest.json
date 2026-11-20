@@ -1,0 +1,29 @@
+{
+  "country": "Australia (for Malaysian students)",
+  "currency_primary": "AUD",
+  "currency_secondary": "MYR (RM)",
+  "fx_rate_simulation": 3.1,
+  "data_version": "2025.1",
+  "fee_basis": "International student, annual fee x duration, indicative banded + anchored",
+  "fields_count": 32,
+  "universities_count": 42,
+  "scholarship_rule": "Go8 10-15%; others 20-25%",
+  "routes": [
+    "Australian Foundation Year",
+    "Direct degree (Malaysian pre-U/ATAR)",
+    "Diploma->Year2",
+    "Postgraduate (Master's/PhD)",
+    "Graduate-entry MD/DMD/JD"
+  ],
+  "notable": "Go8 member is 'Adelaide University' (2024 merger of Adelaide + UniSA). Vet limited to ~7 schools. Medicine/Dentistry often graduate-entry.",
+  "files": {
+    "fees.json": "UG field->uni->{annual_aud,total_aud,total_rm,scholarship_pct,net_total_rm,programme,offered}",
+    "universities.json": "42 unis",
+    "fields.json": "32 fields",
+    "foundation.json": "per uni",
+    "postgraduate.json": "Master's & PhD",
+    "entry_rules.json": "entry from Malaysian quals",
+    "scholarships.json": "Go8 10-15%, others 20-25%"
+  },
+  "note": "Fees indicative. Field IDs aligned with Malaysia & UK datasets for cross-country comparison. See SPEC_Australia.md."
+}

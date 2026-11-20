@@ -1,0 +1,77 @@
+{
+  "foundation_route": {
+    "from": [
+      "SPM",
+      "IGCSE/O-Level",
+      "IB MYP"
+    ],
+    "SPM": "5 credits (C+) incl. English",
+    "IGCSE": "5 subjects A*-C incl. English",
+    "IB_MYP": "Completion with good grades (Year 11 equiv)",
+    "english": "IELTS 5.5 / PTE ~42",
+    "progression": "to Year 1 of degree",
+    "providers": [
+      "Monash College",
+      "UNSW Global",
+      "Trinity (Melbourne)",
+      "Taylors College AU",
+      "UWA College"
+    ],
+    "note": "Specialist unis (Divinity/Avondale/Batchelor) don't run foundation years"
+  },
+  "direct_degree": {
+    "A-Level": {
+      "typical": "ATAR equiv ~70-85",
+      "competitive": "AAB-AAA (Go8, Medicine)"
+    },
+    "STPM": {
+      "typical": "CGPA 2.5-3.3 (ATAR ~70-88)",
+      "competitive": "CGPA 3.5+ (Go8)"
+    },
+    "SACE/AUSMAT": {
+      "typical": "ATAR (native fit)",
+      "competitive": "ATAR 90-95+",
+      "note": "produces an ATAR used directly"
+    },
+    "UEC": {
+      "typical": "best 5, B-grades (ATAR ~70-85)",
+      "competitive": "5xA1-A2",
+      "note": "UEC English not accepted for proficiency"
+    },
+    "IBDP": {
+      "typical": "24-34 pts",
+      "competitive": "38-42+"
+    },
+    "Malaysian_Diploma": {
+      "typical": "credit transfer to Year 2",
+      "competitive": "GPA 3.0-3.5"
+    },
+    "english": "IELTS 6.0-6.5 / PTE 50-58 (7.0+ Medicine/Law/Teaching)"
+  },
+  "postgraduate": {
+    "masters_go8": {
+      "req": "credit avg 65%+",
+      "cgpa": "3.00-3.30"
+    },
+    "masters_other": {
+      "req": "pass 55-60%+",
+      "cgpa": "2.50-3.00"
+    },
+    "phd": {
+      "needs": "Master's by research OR first-class honours + proposal + supervisor",
+      "cgpa": "3.50+/Honours I",
+      "funding": "many funded via RTP (fees offset + stipend)"
+    },
+    "graduate_entry": {
+      "medicine": "any bachelor + GAMSAT + interview",
+      "jd_law": "any bachelor (+LSAT at some)",
+      "note": "Australia uses graduate-entry for MD/DMD/JD"
+    },
+    "english": "IELTS 6.5-7.0 / PTE 58-65",
+    "honours_to_cgpa": {
+      "First Class": "3.67-4.00",
+      "2A/H2A": "3.30-3.66",
+      "2B/H2B": "2.70-3.29"
+    }
+  }
+}

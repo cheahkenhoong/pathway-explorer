@@ -1,0 +1,1193 @@
+{
+ "_source": {
+  "file": "Malaysia_Tuition_Fee_Bands (1).xlsx",
+  "sheets": [
+   "Pathway Matrix",
+   "Assumptions"
+  ],
+  "generatedNote": "Generated from the workbook with openpyxl (data_only). Only Foundation/Pre-U/Diploma + Degree and Degree only rows; \"... only\" pre-degree rows dropped. Do not edit by hand."
+ },
+ "rows": [
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 46000,
+   "typicalMYR": 127000,
+   "highMYR": 205000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 341600,
+   "typicalMYR": 448000,
+   "highMYR": 588000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 359700,
+   "typicalMYR": 517750,
+   "highMYR": 724850
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+3",
+   "lowMYR": 278800,
+   "typicalMYR": 374800,
+   "highMYR": 502000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+3",
+   "lowMYR": 287950,
+   "typicalMYR": 430750,
+   "highMYR": 612250
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "1+2",
+   "lowMYR": 201200,
+   "typicalMYR": 292200,
+   "highMYR": 403000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+1",
+   "lowMYR": 123600,
+   "typicalMYR": 209600,
+   "highMYR": 304000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "1+2",
+   "lowMYR": 207300,
+   "typicalMYR": 329500,
+   "highMYR": 476500
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+1",
+   "lowMYR": 126650,
+   "typicalMYR": 228250,
+   "highMYR": 340750
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 58000,
+   "typicalMYR": 174000,
+   "highMYR": 264000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 520800,
+   "typicalMYR": 632800,
+   "highMYR": 798000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 517750,
+   "typicalMYR": 719400,
+   "highMYR": 981000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+4",
+   "lowMYR": 458000,
+   "typicalMYR": 559600,
+   "highMYR": 712000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+4",
+   "lowMYR": 446000,
+   "typicalMYR": 632400,
+   "highMYR": 868400
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "1+3",
+   "lowMYR": 358000,
+   "typicalMYR": 463200,
+   "highMYR": 600000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+2",
+   "lowMYR": 258000,
+   "typicalMYR": 366800,
+   "highMYR": 488000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "3+1",
+   "lowMYR": 158000,
+   "typicalMYR": 270400,
+   "highMYR": 376000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "1+3",
+   "lowMYR": 349000,
+   "typicalMYR": 517800,
+   "highMYR": 717300
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+2",
+   "lowMYR": 252000,
+   "typicalMYR": 403200,
+   "highMYR": 566200
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "3+1",
+   "lowMYR": 155000,
+   "typicalMYR": 288600,
+   "highMYR": 415100
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 310000,
+   "typicalMYR": 462000,
+   "highMYR": 660000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 940800,
+   "typicalMYR": 1187200,
+   "highMYR": 1414000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 953750,
+   "typicalMYR": 1335250,
+   "highMYR": 1842100
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+5",
+   "lowMYR": 878000,
+   "typicalMYR": 1114000,
+   "highMYR": 1328000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+5",
+   "lowMYR": 882000,
+   "typicalMYR": 1248250,
+   "highMYR": 1729500
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+3",
+   "lowMYR": 650800,
+   "typicalMYR": 853200,
+   "highMYR": 1060800
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2.5+2.5",
+   "lowMYR": 594000,
+   "typicalMYR": 788000,
+   "highMYR": 994000
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "3+2",
+   "lowMYR": 537200,
+   "typicalMYR": 722800,
+   "highMYR": 927200
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+3",
+   "lowMYR": 653200,
+   "typicalMYR": 933750,
+   "highMYR": 1301700
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2.5+2.5",
+   "lowMYR": 596000,
+   "typicalMYR": 855125,
+   "highMYR": 1194750
+  },
+  {
+   "pathway": "Foundation + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "3+2",
+   "lowMYR": 538800,
+   "typicalMYR": 776500,
+   "highMYR": 1087800
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 56000,
+   "typicalMYR": 140000,
+   "highMYR": 227000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 352800,
+   "typicalMYR": 520800,
+   "highMYR": 714000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 441450,
+   "typicalMYR": 681250,
+   "highMYR": 1008250
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+3",
+   "lowMYR": 288800,
+   "typicalMYR": 387800,
+   "highMYR": 524000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+3",
+   "lowMYR": 297950,
+   "typicalMYR": 443750,
+   "highMYR": 634250
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "1+2",
+   "lowMYR": 211200,
+   "typicalMYR": 305200,
+   "highMYR": 425000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+1",
+   "lowMYR": 133600,
+   "typicalMYR": 222600,
+   "highMYR": 326000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "1+2",
+   "lowMYR": 217300,
+   "typicalMYR": 342500,
+   "highMYR": 498500
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+1",
+   "lowMYR": 136650,
+   "typicalMYR": 241250,
+   "highMYR": 362750
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 68000,
+   "typicalMYR": 187000,
+   "highMYR": 286000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 532000,
+   "typicalMYR": 705600,
+   "highMYR": 924000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 599500,
+   "typicalMYR": 882900,
+   "highMYR": 1264400
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+4",
+   "lowMYR": 468000,
+   "typicalMYR": 572600,
+   "highMYR": 734000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+4",
+   "lowMYR": 456000,
+   "typicalMYR": 645400,
+   "highMYR": 890400
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "1+3",
+   "lowMYR": 368000,
+   "typicalMYR": 476200,
+   "highMYR": 622000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+2",
+   "lowMYR": 268000,
+   "typicalMYR": 379800,
+   "highMYR": 510000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "3+1",
+   "lowMYR": 168000,
+   "typicalMYR": 283400,
+   "highMYR": 398000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "1+3",
+   "lowMYR": 359000,
+   "typicalMYR": 530800,
+   "highMYR": 739300
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+2",
+   "lowMYR": 262000,
+   "typicalMYR": 416200,
+   "highMYR": 588200
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "3+1",
+   "lowMYR": 165000,
+   "typicalMYR": 301600,
+   "highMYR": 437100
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 320000,
+   "typicalMYR": 475000,
+   "highMYR": 682000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 952000,
+   "typicalMYR": 1260000,
+   "highMYR": 1540000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 1035500,
+   "typicalMYR": 1498750,
+   "highMYR": 2125500
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+5",
+   "lowMYR": 888000,
+   "typicalMYR": 1127000,
+   "highMYR": 1350000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+5",
+   "lowMYR": 892000,
+   "typicalMYR": 1261250,
+   "highMYR": 1751500
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+3",
+   "lowMYR": 660800,
+   "typicalMYR": 866200,
+   "highMYR": 1082800
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2.5+2.5",
+   "lowMYR": 604000,
+   "typicalMYR": 801000,
+   "highMYR": 1016000
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "3+2",
+   "lowMYR": 547200,
+   "typicalMYR": 735800,
+   "highMYR": 949200
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+3",
+   "lowMYR": 663200,
+   "typicalMYR": 946750,
+   "highMYR": 1323700
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2.5+2.5",
+   "lowMYR": 606000,
+   "typicalMYR": 868125,
+   "highMYR": 1216750
+  },
+  {
+   "pathway": "International Pre-U + Degree",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "3+2",
+   "lowMYR": 548800,
+   "typicalMYR": 789500,
+   "highMYR": 1109800
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "GEN",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 44000,
+   "typicalMYR": 110000,
+   "highMYR": 175000
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 257600,
+   "typicalMYR": 333200,
+   "highMYR": 425600
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 272500,
+   "typicalMYR": 386950,
+   "highMYR": 528650
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "GEN",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+2",
+   "lowMYR": 199200,
+   "typicalMYR": 275200,
+   "highMYR": 373000
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "GEN",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+2",
+   "lowMYR": 205300,
+   "typicalMYR": 312500,
+   "highMYR": 446500
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+1",
+   "lowMYR": 121600,
+   "typicalMYR": 192600,
+   "highMYR": 274000
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+1",
+   "lowMYR": 124650,
+   "typicalMYR": 211250,
+   "highMYR": 310750
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 56000,
+   "typicalMYR": 154000,
+   "highMYR": 233000
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 414400,
+   "typicalMYR": 501200,
+   "highMYR": 621600
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 414200,
+   "typicalMYR": 572250,
+   "highMYR": 768450
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "local-pre+abroad",
+   "country": "AU",
+   "split": "0+3",
+   "lowMYR": 356000,
+   "typicalMYR": 443200,
+   "highMYR": 569000
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "local-pre+abroad",
+   "country": "UK",
+   "split": "0+3",
+   "lowMYR": 347000,
+   "typicalMYR": 497800,
+   "highMYR": 686300
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+2",
+   "lowMYR": 256000,
+   "typicalMYR": 346800,
+   "highMYR": 457000
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "3+1",
+   "lowMYR": 156000,
+   "typicalMYR": 250400,
+   "highMYR": 345000
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+2",
+   "lowMYR": 250000,
+   "typicalMYR": 383200,
+   "highMYR": 535200
+  },
+  {
+   "pathway": "Diploma + Degree",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "3+1",
+   "lowMYR": 153000,
+   "typicalMYR": 268600,
+   "highMYR": 384100
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "GEN",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 36000,
+   "typicalMYR": 105000,
+   "highMYR": 165000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 268800,
+   "typicalMYR": 352800,
+   "highMYR": 462000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "GEN",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 277950,
+   "typicalMYR": 408750,
+   "highMYR": 572250
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "1+2",
+   "lowMYR": 191200,
+   "typicalMYR": 270200,
+   "highMYR": 363000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+1",
+   "lowMYR": 113600,
+   "typicalMYR": 187600,
+   "highMYR": 264000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "1+2",
+   "lowMYR": 197300,
+   "typicalMYR": 307500,
+   "highMYR": 436500
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "GEN",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+1",
+   "lowMYR": 116650,
+   "typicalMYR": 206250,
+   "highMYR": 300750
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 48000,
+   "typicalMYR": 152000,
+   "highMYR": 224000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 448000,
+   "typicalMYR": 537600,
+   "highMYR": 672000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 436000,
+   "typicalMYR": 610400,
+   "highMYR": 828400
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "1+3",
+   "lowMYR": 348000,
+   "typicalMYR": 441200,
+   "highMYR": 560000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+2",
+   "lowMYR": 248000,
+   "typicalMYR": 344800,
+   "highMYR": 448000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "3+1",
+   "lowMYR": 148000,
+   "typicalMYR": 248400,
+   "highMYR": 336000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "1+3",
+   "lowMYR": 339000,
+   "typicalMYR": 495800,
+   "highMYR": 677300
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+2",
+   "lowMYR": 242000,
+   "typicalMYR": 381200,
+   "highMYR": 526200
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "ENG",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "3+1",
+   "lowMYR": 145000,
+   "typicalMYR": 266600,
+   "highMYR": 375100
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "local",
+   "country": "MY",
+   "split": null,
+   "lowMYR": 300000,
+   "typicalMYR": 440000,
+   "highMYR": 620000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "overseas",
+   "country": "AU",
+   "split": null,
+   "lowMYR": 868000,
+   "typicalMYR": 1092000,
+   "highMYR": 1288000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "overseas",
+   "country": "UK",
+   "split": null,
+   "lowMYR": 872000,
+   "typicalMYR": 1226250,
+   "highMYR": 1689500
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2+3",
+   "lowMYR": 640800,
+   "typicalMYR": 831200,
+   "highMYR": 1020800
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "2.5+2.5",
+   "lowMYR": 584000,
+   "typicalMYR": 766000,
+   "highMYR": 954000
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "AU",
+   "split": "3+2",
+   "lowMYR": 527200,
+   "typicalMYR": 700800,
+   "highMYR": 887200
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2+3",
+   "lowMYR": 643200,
+   "typicalMYR": 911750,
+   "highMYR": 1261700
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "2.5+2.5",
+   "lowMYR": 586000,
+   "typicalMYR": 833125,
+   "highMYR": 1154750
+  },
+  {
+   "pathway": "Degree only",
+   "degreeType": "MED",
+   "intent": "transfer",
+   "country": "UK",
+   "split": "3+2",
+   "lowMYR": 528800,
+   "typicalMYR": 754500,
+   "highMYR": 1047800
+  }
+ ],
+ "assumptions": {
+  "MY_FDN": {
+   "component": "Foundation",
+   "location": "Malaysia",
+   "basis": "whole",
+   "lowMYR": 10000,
+   "midMYR": 22000,
+   "highMYR": 40000
+  },
+  "MY_PREU": {
+   "component": "International Pre-U (A-Level / AUSMAT / SACE / CIMP)",
+   "location": "Malaysia",
+   "basis": "whole",
+   "lowMYR": 20000,
+   "midMYR": 35000,
+   "highMYR": 62000
+  },
+  "MY_DIP": {
+   "component": "Diploma",
+   "location": "Malaysia",
+   "basis": "whole",
+   "lowMYR": 20000,
+   "midMYR": 40000,
+   "highMYR": 65000
+  },
+  "MY_DEG_GEN": {
+   "component": "Bachelor's – general (business, IT, arts, science)",
+   "location": "Malaysia",
+   "basis": "perYear",
+   "lowMYR": 12000,
+   "midMYR": 35000,
+   "highMYR": 55000
+  },
+  "MY_DEG_ENG": {
+   "component": "Bachelor's – engineering",
+   "location": "Malaysia",
+   "basis": "perYear",
+   "lowMYR": 12000,
+   "midMYR": 38000,
+   "highMYR": 56000
+  },
+  "MY_DEG_MED": {
+   "component": "Medicine (MBBS / MD)",
+   "location": "Malaysia",
+   "basis": "perYear",
+   "lowMYR": 60000,
+   "midMYR": 88000,
+   "highMYR": 124000
+  },
+  "AU_FDN": {
+   "component": "Foundation (university / pathway college)",
+   "location": "Australia",
+   "basis": "whole",
+   "lowMYR": 72800,
+   "midMYR": 95200,
+   "highMYR": 126000
+  },
+  "UK_FDN": {
+   "component": "International Foundation Year",
+   "location": "UK",
+   "basis": "whole",
+   "lowMYR": 81750,
+   "midMYR": 109000,
+   "highMYR": 152600
+  },
+  "AU_PREU": {
+   "component": "Year 11–12 (international student)",
+   "location": "Australia",
+   "basis": "whole",
+   "lowMYR": 84000,
+   "midMYR": 168000,
+   "highMYR": 252000
+  },
+  "UK_PREU": {
+   "component": "A-Levels (sixth form / independent college, day fee)",
+   "location": "UK",
+   "basis": "whole",
+   "lowMYR": 163500,
+   "midMYR": 272500,
+   "highMYR": 436000
+  },
+  "AU_DIP": {
+   "component": "Pathway Diploma (enters Year 2)",
+   "location": "Australia",
+   "basis": "whole",
+   "lowMYR": 78400,
+   "midMYR": 98000,
+   "highMYR": 117600
+  },
+  "UK_DIP": {
+   "component": "International Year One (enters Year 2)",
+   "location": "UK",
+   "basis": "whole",
+   "lowMYR": 87200,
+   "midMYR": 114450,
+   "highMYR": 147150
+  },
+  "AU_DEG_GEN": {
+   "component": "Bachelor's – general",
+   "location": "Australia",
+   "basis": "perYear",
+   "lowMYR": 89600,
+   "midMYR": 117600,
+   "highMYR": 154000
+  },
+  "AU_DEG_ENG": {
+   "component": "Bachelor's – engineering (Honours)",
+   "location": "Australia",
+   "basis": "perYear",
+   "lowMYR": 112000,
+   "midMYR": 134400,
+   "highMYR": 168000
+  },
+  "AU_DEG_MED": {
+   "component": "Medicine (MBBS / MD, undergraduate entry)",
+   "location": "Australia",
+   "basis": "perYear",
+   "lowMYR": 173600,
+   "midMYR": 218400,
+   "highMYR": 257600
+  },
+  "UK_DEG_GEN": {
+   "component": "Bachelor's – general",
+   "location": "UK",
+   "basis": "perYear",
+   "lowMYR": 92650,
+   "midMYR": 136250,
+   "highMYR": 190750
+  },
+  "UK_DEG_ENG": {
+   "component": "Engineering – MEng (integrated master's)",
+   "location": "UK",
+   "basis": "perYear",
+   "lowMYR": 109000,
+   "midMYR": 152600,
+   "highMYR": 207100
+  },
+  "UK_DEG_MED": {
+   "component": "Medicine (MBChB / MBBS)",
+   "location": "UK",
+   "basis": "perYear",
+   "lowMYR": 174400,
+   "midMYR": 245250,
+   "highMYR": 337900
+  }
+ },
+ "degreeYears": {
+  "GEN": 3,
+  "ENG": 4,
+  "MED": 5
+ }
+}

@@ -1,0 +1,762 @@
+{
+  "medicine": {
+    "regulator": "MMC",
+    "spm_floor": {
+      "credits": "5B",
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Add Maths/Maths"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBB",
+        "required_subjects": [
+          "Chemistry",
+          "Biology"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 3,
+        "required_subjects": [
+          "Chemistry",
+          "Biology"
+        ]
+      },
+      "foundation": {
+        "min_cgpa": 3,
+        "note": "SPM 5B still required"
+      }
+    },
+    "extra": [
+      "MSAT/ISAT/BMAT/UCAT varies",
+      "Interview (MMI)",
+      "Age >=18"
+    ]
+  },
+  "dentistry": {
+    "regulator": "MDC",
+    "spm_floor": {
+      "credits": "5B",
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Add Maths/Maths"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBB",
+        "required_subjects": [
+          "Chemistry",
+          "Biology"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 3,
+        "required_subjects": [
+          "Chemistry",
+          "Biology"
+        ]
+      }
+    },
+    "extra": [
+      "Interview",
+      "Manual dexterity valued"
+    ]
+  },
+  "pharmacy": {
+    "regulator": "Pharmacy Board Malaysia",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Chemistry",
+        "Biology",
+        "Maths"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBB",
+        "required_subjects": [
+          "Chemistry"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2.75,
+        "required_subjects": [
+          "Chemistry",
+          "Biology"
+        ]
+      }
+    },
+    "extra": [
+      "Provisional registration + 1-yr pre-registration training"
+    ]
+  },
+  "nursing": {
+    "regulator": "Nursing Board Malaysia",
+    "spm_floor": {
+      "credits": "5C (or 3C for diploma)",
+      "subjects": [
+        "Biology/Science",
+        "Maths",
+        "English",
+        "BM"
+      ]
+    },
+    "preu": {
+      "stpm": {
+        "min_cgpa": 2
+      },
+      "foundation": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Health screening",
+      "Interview"
+    ]
+  },
+  "health": {
+    "regulator": "MQA (Pharmacy/Nursing separate)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Maths"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBB"
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    }
+  },
+  "psychology": {
+    "regulator": "none (accreditation for clinical PG)",
+    "spm_floor": {
+      "credits": "5C",
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    }
+  },
+  "law": {
+    "regulator": "Legal Profession Qualifying Board (CLP)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "English"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBB-BBC"
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    },
+    "extra": [
+      "LLB must be a recognised degree",
+      "CLP/Bar to practise",
+      "some sit LNAT"
+    ]
+  },
+  "engineering": {
+    "regulator": "BEM/EAC",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Add Maths",
+        "Physics"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBC-CCC",
+        "required_subjects": [
+          "Mathematics",
+          "Physics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2.5,
+        "required_subjects": [
+          "Maths",
+          "Physics"
+        ]
+      },
+      "foundation": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "EAC accreditation (Washington Accord) for P.Eng"
+    ]
+  },
+  "architecture": {
+    "regulator": "LAM (Part 1/2/3)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBC-CCC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Portfolio may be required"
+    ]
+  },
+  "accounting": {
+    "regulator": "MIA + ACCA/CPA/CIMA/ICAEW",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths",
+        "English"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBC-CCC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Accredited degree gives professional-paper exemptions"
+    ]
+  },
+  "compsci": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBC",
+        "required_subjects": [
+          "Mathematics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    }
+  },
+  "cyber": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBC",
+        "required_subjects": [
+          "Mathematics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Value from certs: Security+, CEH, CISSP"
+    ]
+  },
+  "ai": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Add Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBC-BBB",
+        "required_subjects": [
+          "Mathematics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    },
+    "extra": [
+      "Heavier maths than general CS"
+    ]
+  },
+  "business": {
+    "regulator": "none (generally)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths",
+        "English"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    }
+  },
+  "arts": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "3-5C",
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Portfolio & interview often decisive"
+    ]
+  },
+  "mech_eng": {
+    "regulator": "BEM/EAC",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Add Maths",
+        "Physics"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBC-CCC",
+        "required_subjects": [
+          "Mathematics",
+          "Physics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2.5,
+        "required_subjects": [
+          "Maths",
+          "Physics"
+        ]
+      },
+      "foundation": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "EAC accreditation (Washington Accord) for P.Eng"
+    ]
+  },
+  "ee_eng": {
+    "regulator": "BEM/EAC",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Add Maths",
+        "Physics"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBC-CCC",
+        "required_subjects": [
+          "Mathematics",
+          "Physics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2.5,
+        "required_subjects": [
+          "Maths",
+          "Physics"
+        ]
+      },
+      "foundation": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "EAC accreditation (Washington Accord) for P.Eng"
+    ]
+  },
+  "civil_eng": {
+    "regulator": "BEM/EAC",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Add Maths",
+        "Physics"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBC-CCC",
+        "required_subjects": [
+          "Mathematics",
+          "Physics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2.5,
+        "required_subjects": [
+          "Maths",
+          "Physics"
+        ]
+      },
+      "foundation": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "EAC accreditation (Washington Accord) for P.Eng"
+    ]
+  },
+  "hospitality": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "5C",
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      },
+      "foundation": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Internships central",
+      "industry-aligned"
+    ]
+  },
+  "culinary": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "3-5C"
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Practical kitchen-based; often diploma-led"
+    ]
+  },
+  "logistics": {
+    "regulator": "none (CILT recognition)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "CILT professional recognition"
+    ]
+  },
+  "vetmed": {
+    "regulator": "Malaysian Veterinary Council (MVC)",
+    "spm_floor": {
+      "credits": "5B",
+      "subjects": [
+        "Biology",
+        "Chemistry",
+        "Physics"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBB",
+        "required_subjects": [
+          "Chemistry",
+          "Biology"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 3,
+        "required_subjects": [
+          "Chemistry",
+          "Biology"
+        ]
+      },
+      "foundation": {
+        "min_cgpa": 3
+      }
+    },
+    "extra": [
+      "Very limited: mainly UPM + IMU",
+      "interview",
+      "work experience valued"
+    ]
+  },
+  "biomed": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Biology",
+        "Chemistry"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBB"
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    },
+    "extra": []
+  },
+  "biotech": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Biology",
+        "Chemistry"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBB"
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    },
+    "extra": []
+  },
+  "mls": {
+    "regulator": "MQA + hospital accreditation",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Biology",
+        "Chemistry"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBB"
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    },
+    "extra": [
+      "Clinical placements"
+    ]
+  },
+  "physio": {
+    "regulator": "Malaysian Physiotherapy Association / MQA",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Biology"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBB"
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    },
+    "extra": [
+      "Clinical placements",
+      "registration to practise"
+    ]
+  },
+  "datasci": {
+    "regulator": "none (MQA)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBC",
+        "required_subjects": [
+          "Mathematics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 2.5
+      }
+    },
+    "extra": [
+      "Maths-heavy"
+    ]
+  },
+  "actuarial": {
+    "regulator": "none; professional bodies (IFoA/SOA)",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Add Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "BBB",
+        "required_subjects": [
+          "Mathematics"
+        ]
+      },
+      "stpm": {
+        "min_cgpa": 3
+      }
+    },
+    "extra": [
+      "Very maths-heavy",
+      "professional exams (IFoA/SOA)"
+    ]
+  },
+  "qs": {
+    "regulator": "Board of Quantity Surveyors Malaysia (BQSM) + RICS",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths"
+      ]
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "BQSM + RICS accreditation for practice"
+    ]
+  },
+  "economics": {
+    "regulator": "none",
+    "spm_floor": {
+      "credits": "5C",
+      "subjects": [
+        "Maths"
+      ],
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC-BBB"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": []
+  },
+  "education": {
+    "regulator": "MOE / MQA (teacher registration)",
+    "spm_floor": {
+      "credits": "5C",
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Teacher registration",
+      "practicum"
+    ]
+  },
+  "ece": {
+    "regulator": "MOE / MQA / PERMATA",
+    "spm_floor": {
+      "credits": "3-5C",
+      "english": true
+    },
+    "preu": {
+      "a_level": {
+        "min": "CCC"
+      },
+      "stpm": {
+        "min_cgpa": 2
+      }
+    },
+    "extra": [
+      "Practicum in early-childhood settings"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "rule": "Go8 = 10-15% tuition waiver; all other universities (public & private) = 20-25%",
+  "go8_waiver_range": [
+    10,
+    15
+  ],
+  "other_waiver_range": [
+    20,
+    25
+  ],
+  "applies_to": "tuition",
+  "note": "Simulation rule per project spec, not actual university scholarship schemes. Assigned per uni per field, fixed (seed=42)."
+}

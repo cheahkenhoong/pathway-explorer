@@ -1,0 +1,683 @@
+import { useMemo, useRef, useState } from 'react';
+import { validNextSteps } from '../../graph/traversal';
+import type { GraphIndex, StepOption } from '../../graph/traversal';
+import type { Country } from '../../types/graph';
+import { fields } from '../../graph/pathwayData';
+import { ukFields } from '../../graph/ukPathwayData';
+import { auFields } from '../../graph/auPathwayData';
+import { GENERIC_PREU_ROUTE_IDS } from '../../graph/generateFieldGraph';
+import { useClickOutside } from '../../hooks/useClickOutside';
+import { isCourseLevelGraphNodeId } from '../../graph/courses';
+import type { CourseLevel } from '../../graph/courses';
+import { CoursePickerModal } from '../panels/CoursePickerModal';
+import { UniLogo } from '../media/UniLogo';
+
+/** MY ids are bare ('degree-'/'master-'); UK/AU are country-prefixed — independent duplicate of
+ * DetailPanel.tsx's own courseLevelForNode (see this codebase's "independent literal copies over
+ * coupling" convention). Only called once isCourseLevelGraphNodeId has already confirmed the id
+ * is one of the two. */
+function courseLevelForNode(nodeId: string): CourseLevel {
+  return nodeId.includes('master-') ? 'master' : 'degree';
+}
+
+const TYPE_LABEL: Record<string, string> = {
+  qualification: 'Qualification',
+  programme: 'Programme',
+  institution: 'Institution',
+  career: 'Career',
+  professional_requirement: 'Professional requirement',
+};
+
+/** Field id -> display name, per destination country — MY is the implicit default (no id
+ * prefix), UK/AU each have their own fields.json with some ids/names MY doesn't share. Looked up
+ * by each option's own countryDestination (see fieldChips below), never merged into one map, so
+ * a shared id can't pick up the wrong country's name. Adding a country here plus to COUNTRY_NAME
+ * below is the whole extension point — no other lookup needs touching. */
+const FIELD_NAMES_BY_COUNTRY: Record<Country, Record<string, string>> = {
+  MY: Object.fromEntries(fields.map((f) => [f.id, f.name])),
+  UK: Object.fromEntries(ukFields.map((f) => [f.id, f.name])),
+  AU: Object.fromEntries(auFields.map((f) => [f.id, f.name])),
+};
+
+const PREU_ROUTE_ID_SET = new Set(GENERIC_PREU_ROUTE_IDS);
+
+/** Display name for each country a next-step option can lead to — the ONLY place a new country
+ * needs a line added when its dataset lands; every group label below is composed from this plus
+ * TYPE_BUCKET_LABEL, so adding e.g. `AU: 'Australia'` here is enough for grouping/labelling to
+ * work correctly for it with no other changes. */
+const COUNTRY_NAME: Record<Country, string> = {
+  MY: 'Malaysia',
+  UK: 'United Kingdom',
+  AU: 'Australia',
+};
+const COUNTRY_ORDER: Country[] = ['MY', 'UK', 'AU'];
+
+/** The first choice when options span several countries: where to study. Sub-options (pre-U, foundation...) come after. */
+const COUNTRY_STUDY_LABEL: Record<Country, string> = {
+  MY: 'Study in Malaysia',
+  UK: 'Study in UK',
+  AU: 'Study in Australia',
+};
+
+/** Independent duplicate of NodeCard.tsx's own COUNTRY_FLAG (see this codebase's "independent
+ * literal copies over coupling" convention) — shown on each top-level group card so a student can
+ * tell Malaysia/UK/Australia options apart at a glance, not just from the "Country — Type" text. */
+const COUNTRY_FLAG: Record<Country, string> = {
+  MY: '🇲🇾',
+  UK: '🇬🇧',
+  AU: '🇦🇺',
+};
+
+/**
+ * The "shape" a next step takes, independent of country — grouped up front so a student picks a
+ * track (Pre-University / Foundation / Diploma / Certificate / Bachelor's / Master's / PhD)
+ * before ever seeing a field-of-study list, per the real-world decision order (spec discussion:
+ * "choose Pre-U... or Foundation or Diploma instead of choosing the FOS"). Combined with the
+ * option's own `countryDestination` (via stepGroupKey) rather than baked into the bucket itself,
+ * so the same 8 buckets serve every country's options — a node's group is never just "Other"
+ * with no country context, and no new bucket ids are needed when a new country's data lands.
+ */
+type TypeBucket = 'preu' | 'foundation' | 'navitas' | 'diploma' | 'certificate' | 'degree' | 'master' | 'phd' | 'professional' | 'other';
+
+const TYPE_BUCKET_ORDER: TypeBucket[] = [
+  'preu',
+  'foundation',
+  'navitas',
+  'diploma',
+  'certificate',
+  'degree',
+  'master',
+  'phd',
+  'professional',
+  'other',
+];
+
+const TYPE_BUCKET_LABEL: Record<TypeBucket, string> = {
+  preu: 'Pre-University',
+  foundation: 'Foundation',
+  navitas: 'Navitas Pathway Programme',
+  diploma: 'Diploma',
+  certificate: 'Certificate / Vocational',
+  degree: "Bachelor's",
+  master: "Master's",
+  phd: 'PhD',
+  professional: 'Professional Qualification',
+  other: 'Other',
+};
+
+const TYPE_BUCKET_SUBTITLE: Record<TypeBucket, string> = {
+  preu: 'STPM, A-Level, IBDP, AUSMAT, SACE, CIMP, MUFY, Matrikulasi',
+  foundation: 'Foundation programmes, by field of study',
+  navitas: 'An easier alternative to Foundation — needs 3+ credits, only at Navitas partner universities',
+  diploma: 'Diploma programmes, by field of study',
+  certificate: 'Open-entry route, available regardless of SPM result',
+  degree: 'Undergraduate programmes, by field of study',
+  master: 'Postgraduate taught programmes, by field of study',
+  phd: 'Doctoral programmes, by field of study',
+  professional: 'Standalone professional programmes (e.g. ACCA), run alongside standard academic study',
+  other: '',
+};
+
+/** Ids of the ACCA entry-point nodes (see data/seed/fields/acca.ts) — hand-checked literal list,
+ * matching this codebase's "independent literal copies over coupling" convention rather than
+ * importing acca.ts's node array just to derive ids from it. */
+const PROFESSIONAL_QUALIFICATION_ID_SET = new Set(['acca-direct', 'acca-diploma-entry', 'acca-degree-entry']);
+
+function typeBucketFor(option: StepOption): TypeBucket {
+  const id = option.node.id;
+  if (PREU_ROUTE_ID_SET.has(id)) return 'preu';
+  // Non-MY ids carry a `{country}-` prefix (uk-foundation-year, au-degree-{field}, ...) ahead of
+  // the same shape MY ids already use — strip it (derived from the option's own
+  // countryDestination, not a hardcoded literal) so one set of patterns covers every country,
+  // including ones added after this code was written.
+  const prefix = `${option.node.countryDestination.toLowerCase()}-`;
+  const unprefixed = option.node.countryDestination !== 'MY' && id.startsWith(prefix) ? id.slice(prefix.length) : id;
+  // The Navitas Pathway Programme's entry-level node gets its own top-level group — a sibling
+  // tile next to "Foundation" in the Add Next Step list, not nested inside it (deliberate
+  // positioning choice: it's a distinct, lower-bar alternative route, not just another field
+  // option within the regular Foundation bucket). Checked before the generic 'foundation-'
+  // prefix match below, which would otherwise also catch it. Only the entry node (not the
+  // per-field uk-degree-navitas-{field}/au-degree-navitas-{field} Bachelor's it leads to, which
+  // stays in the regular 'degree' bucket alongside the standard Bachelor's options).
+  if (unprefixed === 'foundation-navitas') return 'navitas';
+  if (unprefixed.startsWith('foundation-')) return 'foundation';
+  if (unprefixed.startsWith('diploma-')) return 'diploma';
+  if (unprefixed === 'certificate-vocational') return 'certificate';
+  if (PROFESSIONAL_QUALIFICATION_ID_SET.has(unprefixed)) return 'professional';
+  if (unprefixed.startsWith('degree-')) return 'degree';
+  if (unprefixed.startsWith('master-')) return 'master';
+  if (unprefixed.startsWith('phd-')) return 'phd';
+  return 'other';
+}
+
+/** `"MY:preu"`, `"UK:degree"`, etc. — a plain composite string rather than a fixed enum, since
+ * the set of valid keys grows automatically with COUNTRY_NAME, no new group ids to maintain. */
+function stepGroupKey(option: StepOption): string {
+  return `${option.node.countryDestination}:${typeBucketFor(option)}`;
+}
+
+function groupCountry(key: string): Country {
+  return key.split(':')[0] as Country;
+}
+
+function groupBucket(key: string): TypeBucket {
+  return key.split(':')[1] as TypeBucket;
+}
+
+function groupLabel(key: string): string {
+  const country = groupCountry(key);
+  const bucket = groupBucket(key);
+  return `${COUNTRY_NAME[country] ?? country} — ${TYPE_BUCKET_LABEL[bucket]}`;
+}
+
+function groupSubtitle(key: string): string {
+  return TYPE_BUCKET_SUBTITLE[groupBucket(key)];
+}
+
+/** Every group key in display order — country outermost (home country first), then type bucket.
+ * Only the keys actually present among a given node's options ever get shown (see
+ * `groupsPresent` below); this is just the full ordering to filter down from. */
+const GROUP_KEY_ORDER: string[] = COUNTRY_ORDER.flatMap((country) =>
+  TYPE_BUCKET_ORDER.map((bucket) => `${country}:${bucket}`),
+);
+
+/** The name shown per bubble in the "Choose by University" field list — once a university AND a
+ * type bucket (Foundation/Diploma/Bachelor's/...) are already settled, repeating the full
+ * qualification name ("Foundation (Psychology track)") on every bubble is redundant; the field's
+ * own plain name ("Psychology") is enough. Only applies to field-scoped options — the generic,
+ * not-tied-to-one-field tracks (e.g. Foundation's own Arts/Science options, or any Pre-
+ * University/Certificate route with no `field` at all) keep their full name, since there's no
+ * field name to shorten to and they're meant to read as their own distinct choice. */
+function bubbleLabel(option: StepOption): string {
+  if (!option.node.field) return option.node.name;
+  const names = FIELD_NAMES_BY_COUNTRY[option.node.countryDestination];
+  return names[option.node.field] ?? option.node.name;
+}
+
+interface AddNextStepMenuProps {
+  options: StepOption[];
+  /** Used to look up which institutions each option leads to, for the "Choose by University"
+   * flow below — never used to surface anything beyond `options`' own edges. */
+  index: GraphIndex;
+  /** `institutionId`, when passed, means the student picked "Choose by University" and this
+   * institution should be pre-selected on the new node (see useGraphState's expand). `courseId`,
+   * when passed alongside `institutionId`, pre-selects a course from that institution's catalog
+   * in the same atomic dispatch (see the course-picker popup below). */
+  onPick: (option: StepOption, institutionId?: string, courseId?: string) => void;
+  label?: string;
+  /** When given, a pinned strip at the bottom of the menu offers Recommended Pathways (it stays in view however far the
+   * list is scrolled). Left out where it does not apply, such as from Bachelor's level onwards. */
+  onRecommended?: () => void;
+}
+
+/**
+ * Filters within whatever `options` already are — i.e. the edges that structurally exist
+ * from this node (see graph/traversal.ts's validNextSteps). Type groups, field chips, and the
+ * free-text box all just narrow the same options array; none of them ever touch the graph
+ * itself, so picking a group/field can never surface a pathway that isn't already a real edge.
+ *
+ * Once a type-bucket group is settled, a second choice — "Choose by Field of Study" (today's
+ * existing chips+filter+list, untouched) vs "Choose by University" (search a university first,
+ * then pick from the bubble list of what THAT university offers within this group) — decides how
+ * the rest of the menu narrows down to a final pick. The University path is only offered when at
+ * least one option in the group actually leads to an institution edge (`hasInstitutionDimension`
+ * below) — some buckets a mixed-country options array can contain (e.g. a bare 'other'-type step)
+ * have no institution dimension at all, so there's nothing to choose "by university" from.
+ */
+export function AddNextStepMenu({ options, index, onPick, label = '+ Add next stage', onRecommended }: AddNextStepMenuProps) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [countryFilter, setCountryFilter] = useState<Country | null>(null);
+  const [groupFilter, setGroupFilter] = useState<string | null>(null);
+  const [mode, setMode] = useState<'fos' | 'university' | null>(null);
+  const [universityId, setUniversityId] = useState<string | null>(null);
+  const [coursePickerOption, setCoursePickerOption] = useState<StepOption | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  const groupsPresent = useMemo(() => {
+    const present = new Set(options.map(stepGroupKey));
+    return GROUP_KEY_ORDER.filter((g) => present.has(g));
+  }, [options]);
+  const useGroups = groupsPresent.length > 1;
+  /** Countries the options lead to, in display order: with more than one, the menu asks where to study before anything else. */
+  const countriesPresent = useMemo(() => COUNTRY_ORDER.filter((c) => groupsPresent.some((g) => groupCountry(g) === c)), [groupsPresent]);
+
+  const groupScoped = useMemo(() => {
+    if (!useGroups || groupFilter === null) return options;
+    return options.filter((o) => stepGroupKey(o) === groupFilter);
+  }, [options, useGroups, groupFilter]);
+
+  const fieldChips = useMemo(() => {
+    const namesById = new Map<string, string>();
+    for (const option of groupScoped) {
+      const id = option.node.field;
+      if (!id || namesById.has(id)) continue;
+      const names = FIELD_NAMES_BY_COUNTRY[option.node.countryDestination];
+      namesById.set(id, names[id] ?? id);
+    }
+    return Array.from(namesById, ([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
+  }, [groupScoped]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return groupScoped;
+    return groupScoped.filter(
+      (option) => option.node.name.toLowerCase().includes(q) || TYPE_LABEL[option.node.type].toLowerCase().includes(q),
+    );
+  }, [groupScoped, query]);
+
+  /** Every institution StepOption directly reachable from each groupScoped option, keyed by
+   * option.edge.id (the same identity already used as this list's React key) — computed once so
+   * neither the university list nor the per-university bubble list below needs to re-derive it. */
+  const institutionsByOptionKey = useMemo(() => {
+    const map = new Map<string, StepOption[]>();
+    for (const option of groupScoped) {
+      map.set(option.edge.id, validNextSteps(index, option.node.id).filter((s) => s.node.type === 'institution'));
+    }
+    return map;
+  }, [groupScoped, index]);
+
+  /** Universities reachable from ANY option in this group, deduped by institution node id, each
+   * carrying how many groupScoped options it offers — the "Choose by University" list's data
+   * source. */
+  const universityOptions = useMemo(() => {
+    const byId = new Map<string, { node: StepOption['node']; count: number }>();
+    for (const insts of institutionsByOptionKey.values()) {
+      for (const inst of insts) {
+        const existing = byId.get(inst.node.id);
+        if (existing) existing.count += 1;
+        else byId.set(inst.node.id, { node: inst.node, count: 1 });
+      }
+    }
+    return Array.from(byId.values()).sort((a, b) => a.node.name.localeCompare(b.node.name));
+  }, [institutionsByOptionKey]);
+
+  /** groupScoped options offered by the currently picked university — the bubble list's data
+   * source, preserving groupScoped's own ordering. */
+  const universityFieldOptions = useMemo(() => {
+    if (!universityId) return [];
+    return groupScoped.filter((option) =>
+      (institutionsByOptionKey.get(option.edge.id) ?? []).some((inst) => inst.node.id === universityId),
+    );
+  }, [groupScoped, institutionsByOptionKey, universityId]);
+
+  const filteredUniversities = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return universityOptions;
+    return universityOptions.filter((u) => u.node.name.toLowerCase().includes(q));
+  }, [universityOptions, query]);
+
+  const filteredUniversityFieldOptions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return universityFieldOptions;
+    return universityFieldOptions.filter((option) => bubbleLabel(option).toLowerCase().includes(q));
+  }, [universityFieldOptions, query]);
+
+  const closeMenu = () => {
+    setOpen(false);
+    setQuery('');
+    setCountryFilter(null);
+    setGroupFilter(null);
+    setMode(null);
+    setUniversityId(null);
+    setCoursePickerOption(null);
+  };
+
+  // A click inside a pop-up opened from this menu (the Recommended Pathways box) is not "outside": the menu stays open under it.
+  useClickOutside(containerRef, open, (event) => {
+    if (event.target instanceof Element && event.target.closest('.modal-overlay')) return;
+    closeMenu();
+  });
+
+  if (options.length === 0) return null;
+
+  const openMenu = () => {
+    setOpen(true);
+    setQuery('');
+    setCountryFilter(null);
+    setGroupFilter(null);
+    setMode(null);
+    setUniversityId(null);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
+  const pick = (option: StepOption, institutionId?: string, courseId?: string) => {
+    onPick(option, institutionId, courseId);
+    closeMenu();
+  };
+
+  const pickGroup = (group: string) => {
+    setGroupFilter(group);
+    setQuery('');
+    setMode(null);
+    setUniversityId(null);
+    requestAnimationFrame(() => inputRef.current?.focus());
+  };
+
+  const backToGroupPicker = () => {
+    setGroupFilter(null);
+    setMode(null);
+    setUniversityId(null);
+    setQuery('');
+  };
+
+  const backToModePicker = () => {
+    setMode(null);
+    setUniversityId(null);
+    setQuery('');
+  };
+
+  const backToUniversityList = () => {
+    setUniversityId(null);
+    setQuery('');
+  };
+
+  const showFilter = groupScoped.length > 6;
+  const activeFieldName = query.trim().toLowerCase();
+  const showGroupPicker = useGroups && groupFilter === null;
+  const showCountryPicker = showGroupPicker && countriesPresent.length > 1 && countryFilter === null;
+  const hasInstitutionDimension = universityOptions.length > 0;
+  const showModePicker = !showGroupPicker && hasInstitutionDimension && mode === null;
+  const showFosView = !showGroupPicker && (!hasInstitutionDimension || mode === 'fos');
+  const showUniversityList = !showGroupPicker && hasInstitutionDimension && mode === 'university' && universityId === null;
+  const showUniversityFields = !showGroupPicker && hasInstitutionDimension && mode === 'university' && universityId !== null;
+  const chosenUniversity = universityId ? universityOptions.find((u) => u.node.id === universityId) : undefined;
+  const showUniversitySearch = universityOptions.length > 6;
+  const showUniversityFieldsSearch = universityFieldOptions.length > 6;
+
+  /** The specific university's own edge for whatever option the course-picker popup is open for
+   * — same lookup source institutionsByOptionKey already computed, just narrowed to universityId. */
+  const coursePickerInstitution =
+    coursePickerOption && universityId
+      ? institutionsByOptionKey.get(coursePickerOption.edge.id)?.find((inst) => inst.node.id === universityId)
+      : undefined;
+
+  return (
+    <div className="add-next-step" ref={containerRef}>
+      <button type="button" className="add-next-step__trigger" onClick={() => (open ? closeMenu() : openMenu())}>
+        {label}
+      </button>
+      {open && (
+        <div className={`add-next-step__menu${showUniversityFields ? ' add-next-step__menu--tall' : ''}`}>
+          {showCountryPicker ? (
+            <div className="add-next-step__group-picker">
+              {countriesPresent.map((country) => {
+                const groupsHere = groupsPresent.filter((g) => groupCountry(g) === country);
+                const count = options.filter((o) => o.node.countryDestination === country).length;
+                return (
+                  <button key={country} type="button" className="add-next-step__group-card add-next-step__group-card--country" onClick={() => setCountryFilter(country)}>
+                    <span className="add-next-step__group-header">
+                      <span className="add-next-step__group-name">{COUNTRY_STUDY_LABEL[country]}</span>
+                      <span className="add-next-step__group-flag" aria-hidden="true">
+                        {COUNTRY_FLAG[country]}
+                      </span>
+                    </span>
+                    <span className="add-next-step__group-subtitle">{groupsHere.map((g) => TYPE_BUCKET_LABEL[groupBucket(g)]).join(' · ')}</span>
+                    <span className="add-next-step__group-count">{count} option{count === 1 ? '' : 's'}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : showGroupPicker ? (
+            <div className="add-next-step__group-picker">
+              {countriesPresent.length > 1 && (
+                <button type="button" className="add-next-step__back" onClick={() => setCountryFilter(null)}>
+                  ← All countries
+                </button>
+              )}
+              {groupsPresent
+                .filter((group) => countryFilter === null || groupCountry(group) === countryFilter)
+                .map((group) => {
+                  const count = options.filter((o) => stepGroupKey(o) === group).length;
+                  const subtitle = groupSubtitle(group);
+                  return (
+                    <button key={group} type="button" className="add-next-step__group-card" onClick={() => pickGroup(group)}>
+                      <span className="add-next-step__group-header">
+                        <span className="add-next-step__group-name">{countryFilter ? TYPE_BUCKET_LABEL[groupBucket(group)] : groupLabel(group)}</span>
+                        <span className="add-next-step__group-flag" aria-hidden="true">
+                          {COUNTRY_FLAG[groupCountry(group)]}
+                        </span>
+                      </span>
+                      {subtitle && <span className="add-next-step__group-subtitle">{subtitle}</span>}
+                      <span className="add-next-step__group-count">{count} option{count === 1 ? '' : 's'}</span>
+                    </button>
+                  );
+                })}
+            </div>
+          ) : showModePicker ? (
+            <div className="add-next-step__group-picker">
+              {useGroups && (
+                <button type="button" className="add-next-step__back" onClick={backToGroupPicker}>
+                  ← All types
+                </button>
+              )}
+              <button type="button" className="add-next-step__group-card" onClick={() => setMode('fos')}>
+                <span className="add-next-step__group-name">Choose by Field of Study</span>
+                <span className="add-next-step__group-subtitle">Browse programmes by subject area</span>
+              </button>
+              <button
+                type="button"
+                className="add-next-step__group-card"
+                onClick={() => {
+                  setMode('university');
+                  requestAnimationFrame(() => inputRef.current?.focus());
+                }}
+              >
+                <span className="add-next-step__group-name">Choose by University</span>
+                <span className="add-next-step__group-subtitle">Browse by institution first</span>
+                <span className="add-next-step__group-count">
+                  {universityOptions.length} universit{universityOptions.length === 1 ? 'y' : 'ies'}
+                </span>
+              </button>
+            </div>
+          ) : showFosView ? (
+            <>
+              {hasInstitutionDimension ? (
+                <button type="button" className="add-next-step__back" onClick={backToModePicker}>
+                  ← Back
+                </button>
+              ) : (
+                useGroups && (
+                  <button type="button" className="add-next-step__back" onClick={backToGroupPicker}>
+                    ← All types
+                  </button>
+                )
+              )}
+              {showFilter && fieldChips.length > 1 && (
+                <div className="add-next-step__chips">
+                  <button
+                    type="button"
+                    className={`add-next-step__chip${query === '' ? ' add-next-step__chip--active' : ''}`}
+                    onClick={() => setQuery('')}
+                  >
+                    All
+                  </button>
+                  {fieldChips.map((field) => (
+                    <button
+                      key={field.id}
+                      type="button"
+                      className={`add-next-step__chip${activeFieldName === field.name.toLowerCase() ? ' add-next-step__chip--active' : ''}`}
+                      onClick={() => setQuery((q) => (q.trim().toLowerCase() === field.name.toLowerCase() ? '' : field.name))}
+                    >
+                      {field.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {showFilter && (
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') closeMenu();
+                    if (e.key === 'Enter' && filtered.length > 0) pick(filtered[0]);
+                  }}
+                  placeholder="Or type to filter…"
+                  className="add-next-step__filter"
+                />
+              )}
+              <div className="add-next-step__options">
+                {filtered.length === 0 ? (
+                  <p className="add-next-step__empty">No matches.</p>
+                ) : (
+                  filtered.map((option) => (
+                    <button
+                      key={option.edge.id}
+                      type="button"
+                      className="add-next-step__option"
+                      onClick={() => pick(option)}
+                    >
+                      <span className="add-next-step__option-type">{TYPE_LABEL[option.node.type]}</span>
+                      <span className="add-next-step__option-name">{option.node.name}</span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </>
+          ) : showUniversityList ? (
+            <>
+              <button type="button" className="add-next-step__back" onClick={backToModePicker}>
+                ← Back
+              </button>
+              {showUniversitySearch && (
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') closeMenu();
+                    if (e.key === 'Enter' && filteredUniversities.length > 0) {
+                      setUniversityId(filteredUniversities[0].node.id);
+                      setQuery('');
+                    }
+                  }}
+                  placeholder="Search universities…"
+                  className="add-next-step__filter"
+                />
+              )}
+              <div className="add-next-step__options">
+                {filteredUniversities.length === 0 ? (
+                  <p className="add-next-step__empty">No matches.</p>
+                ) : (
+                  filteredUniversities.map((u) => (
+                    <button
+                      key={u.node.id}
+                      type="button"
+                      className="add-next-step__option add-next-step__option--logo"
+                      onClick={() => {
+                        setUniversityId(u.node.id);
+                        setQuery('');
+                        requestAnimationFrame(() => inputRef.current?.focus());
+                      }}
+                    >
+                      <UniLogo name={u.node.name} reserveSpace />
+                      <span className="add-next-step__option-text">
+                        <span className="add-next-step__option-type">
+                          {u.count} option{u.count === 1 ? '' : 's'}
+                        </span>
+                        <span className="add-next-step__option-name">{u.node.name}</span>
+                      </span>
+                    </button>
+                  ))
+                )}
+              </div>
+            </>
+          ) : showUniversityFields ? (
+            <>
+              <button type="button" className="add-next-step__back" onClick={backToUniversityList}>
+                ← Choose another university
+              </button>
+              {chosenUniversity && (
+                <div className="add-next-step__chosen-uni">
+                  <UniLogo name={chosenUniversity.node.name} reserveSpace />
+                  <span className="add-next-step__option-name">{chosenUniversity.node.name}</span>
+                </div>
+              )}
+              {showUniversityFieldsSearch && (
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Escape') closeMenu();
+                    if (e.key === 'Enter' && filteredUniversityFieldOptions.length > 0) {
+                      pick(filteredUniversityFieldOptions[0], universityId as string);
+                    }
+                  }}
+                  placeholder="Search…"
+                  className="add-next-step__filter"
+                />
+              )}
+              <div className="add-next-step__chips">
+                {filteredUniversityFieldOptions.length === 0 ? (
+                  <p className="add-next-step__empty">No matches.</p>
+                ) : (
+                  filteredUniversityFieldOptions.map((option) => (
+                    <button
+                      key={option.edge.id}
+                      type="button"
+                      className="add-next-step__chip"
+                      onClick={() =>
+                        isCourseLevelGraphNodeId(option.node.id) && option.node.field
+                          ? setCoursePickerOption(option)
+                          : pick(option, universityId as string)
+                      }
+                    >
+                      {bubbleLabel(option)}
+                    </button>
+                  ))
+                )}
+              </div>
+            </>
+          ) : null}
+          {onRecommended && (
+            // Pinned below whatever list is showing, so it is in view without scrolling.
+            <div className="add-next-step__recommend">
+              <span className="add-next-step__recommend-text">
+                <strong>Not sure where to start?</strong>
+                <small>Get ready-made pathways picked for you.</small>
+              </span>
+              <button
+                type="button"
+                className="add-next-step__recommend-button"
+                onClick={onRecommended}
+              >
+                ✨ Try Recommended Pathways
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+      {coursePickerOption && coursePickerInstitution && coursePickerOption.node.field && (
+        <CoursePickerModal
+          graphNodeId={coursePickerOption.node.id}
+          fieldId={coursePickerOption.node.field}
+          fieldDisplayName={
+            FIELD_NAMES_BY_COUNTRY[coursePickerOption.node.countryDestination][coursePickerOption.node.field] ??
+            coursePickerOption.node.name
+          }
+          level={courseLevelForNode(coursePickerOption.node.id)}
+          institutionGraphNodeId={coursePickerInstitution.node.id}
+          institutionName={coursePickerInstitution.node.name}
+          offering={
+            coursePickerInstitution.edge.offeringDurationMonths !== undefined &&
+            coursePickerInstitution.edge.offeringCostMYR !== undefined
+              ? { durationMonths: coursePickerInstitution.edge.offeringDurationMonths, costMYR: coursePickerInstitution.edge.offeringCostMYR }
+              : null
+          }
+          offeringCourseName={coursePickerInstitution.edge.offeringCourseName ?? null}
+          onSelect={(courseId) => {
+            pick(coursePickerOption, universityId as string, courseId);
+            setCoursePickerOption(null);
+          }}
+          onClose={() => setCoursePickerOption(null)}
+        />
+      )}
+    </div>
+  );
+}

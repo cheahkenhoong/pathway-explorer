@@ -1,0 +1,162 @@
+[
+  {
+    "id": "medicine",
+    "name": "Medicine",
+    "regulated": true
+  },
+  {
+    "id": "dentistry",
+    "name": "Dentistry",
+    "regulated": true
+  },
+  {
+    "id": "vetmed",
+    "name": "Veterinary Medicine",
+    "regulated": true
+  },
+  {
+    "id": "pharmacy",
+    "name": "Pharmacy",
+    "regulated": true
+  },
+  {
+    "id": "nursing",
+    "name": "Nursing",
+    "regulated": true
+  },
+  {
+    "id": "health",
+    "name": "Health Sciences",
+    "regulated": false
+  },
+  {
+    "id": "psychology",
+    "name": "Psychology",
+    "regulated": false
+  },
+  {
+    "id": "law",
+    "name": "Law",
+    "regulated": true
+  },
+  {
+    "id": "engineering",
+    "name": "Engineering (General)",
+    "regulated": true
+  },
+  {
+    "id": "mech_eng",
+    "name": "Mechanical Engineering",
+    "regulated": true
+  },
+  {
+    "id": "ee_eng",
+    "name": "Electrical & Electronic Engineering",
+    "regulated": true
+  },
+  {
+    "id": "civil_eng",
+    "name": "Civil Engineering",
+    "regulated": true
+  },
+  {
+    "id": "architecture",
+    "name": "Architecture",
+    "regulated": true
+  },
+  {
+    "id": "accounting",
+    "name": "Accounting & Finance",
+    "regulated": true
+  },
+  {
+    "id": "compsci",
+    "name": "Computer Science",
+    "regulated": false
+  },
+  {
+    "id": "cyber",
+    "name": "Cyber Security",
+    "regulated": false
+  },
+  {
+    "id": "ai",
+    "name": "Artificial Intelligence",
+    "regulated": false
+  },
+  {
+    "id": "datasci",
+    "name": "Data Science",
+    "regulated": false
+  },
+  {
+    "id": "business",
+    "name": "Business & Management",
+    "regulated": false
+  },
+  {
+    "id": "arts",
+    "name": "Arts, Design & Media",
+    "regulated": false
+  },
+  {
+    "id": "hospitality",
+    "name": "Hospitality & Hotel Management",
+    "regulated": false
+  },
+  {
+    "id": "culinary",
+    "name": "Culinary Arts",
+    "regulated": false
+  },
+  {
+    "id": "logistics",
+    "name": "Logistics & Supply Chain",
+    "regulated": false
+  },
+  {
+    "id": "biomed",
+    "name": "Biomedical Science",
+    "regulated": false
+  },
+  {
+    "id": "biotech",
+    "name": "Biotechnology",
+    "regulated": false
+  },
+  {
+    "id": "mls",
+    "name": "Medical Laboratory Science",
+    "regulated": true
+  },
+  {
+    "id": "physio",
+    "name": "Physiotherapy",
+    "regulated": true
+  },
+  {
+    "id": "actuarial",
+    "name": "Actuarial Science",
+    "regulated": false
+  },
+  {
+    "id": "qs",
+    "name": "Quantity Surveying",
+    "regulated": true
+  },
+  {
+    "id": "economics",
+    "name": "Economics",
+    "regulated": false
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "regulated": true
+  },
+  {
+    "id": "ece",
+    "name": "Early Childhood Education",
+    "regulated": false
+  }
+]

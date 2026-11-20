@@ -1,0 +1,272 @@
+{
+  "providers": {
+    "sunway": {
+      "a_level": "RM40k–52k · 1.5–2 yr",
+      "ausmat": "RM32k–46k · 1 yr",
+      "sace": null,
+      "cimp": "RM32k–46k · 1 yr",
+      "mufy": "RM40k · 1 yr",
+      "ibdp": null,
+      "foundation": "RM17k–30k · 1 yr (FIA/FIST)"
+    },
+    "taylors": {
+      "a_level": "RM40k–55k · 1.5 yr",
+      "ausmat": null,
+      "sace": "RM35k–50k · 1 yr",
+      "cimp": null,
+      "mufy": null,
+      "ibdp": "School-level (Taylor's Int'l School)",
+      "foundation": "RM28k–39k · 1 yr"
+    },
+    "monash": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": "RM40k · ~1 yr (via Sunway College)",
+      "ibdp": null,
+      "foundation": "MUFY is the pathway (no separate Foundation)"
+    },
+    "apu": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM22k–28k · 1 yr"
+    },
+    "imu": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "~RM31k · 1 yr (Foundation in Science)"
+    },
+    "uow": {
+      "a_level": "RM30k–45k · 1.5 yr (KDU heritage)",
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM11k–23k · 1 yr"
+    },
+    "help": {
+      "a_level": "RM30k–45k · 1.5 yr (HELP Academy)",
+      "ausmat": "RM28k–40k · 1 yr",
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM17k–26k · 1 yr"
+    },
+    "segi": {
+      "a_level": "RM28k–40k · 1.5 yr",
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM21k–24k · 1 yr"
+    },
+    "heriot": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM25k–28k · 1 yr (INTO / HW Foundation)"
+    },
+    "nottingham": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "~RM35k · 1 yr (Science/Eng/Arts pathways)"
+    },
+    "swinburne": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "~RM21k · 1 yr (Foundation streams)"
+    },
+    "curtin": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "~RM21k · 1 yr (UBridge Foundation)"
+    },
+    "raffles": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "~RM23k · 1 yr (Foundation in Design)"
+    },
+    "reading": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM30k–36k · 1 yr"
+    },
+    "southampton": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM28k–33k · 1 yr (Eng/Science Foundation)"
+    },
+    "utar": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM13k–20k · 1–1.5 yr"
+    },
+    "tarumt": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM11k–18k · 1 yr"
+    },
+    "utp": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM24k–30k · ~1.5 yr (Foundation in Science)"
+    },
+    "inti": {
+      "a_level": "RM25k–40k · 1.5 yr (INTI College)",
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": "Offered (INTI Int'l College) · 2 yr",
+      "foundation": "RM18k–28k · 1 yr"
+    },
+    "unitar": {
+      "a_level": null,
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": "RM12k–20k · 1 yr"
+    },
+    "mckl": {
+      "a_level": "RM20k · 1.5 yr",
+      "ausmat": null,
+      "sace": null,
+      "cimp": null,
+      "mufy": null,
+      "ibdp": null,
+      "foundation": null
+    }
+  },
+  "catalog": [
+    {
+      "id": "a_level",
+      "name": "A-Level",
+      "duration": "1.5–2 yr",
+      "origin": "UK/Cambridge",
+      "grading": "A*-E"
+    },
+    {
+      "id": "ibdp",
+      "name": "IBDP",
+      "duration": "2 yr",
+      "origin": "IB Geneva",
+      "grading": "/45"
+    },
+    {
+      "id": "ausmat",
+      "name": "AUSMAT",
+      "duration": "1 yr",
+      "origin": "Australia (WACE)",
+      "grading": "ATAR"
+    },
+    {
+      "id": "sace",
+      "name": "SACE/SAM",
+      "duration": "1 yr",
+      "origin": "South Australia",
+      "grading": "ATAR"
+    },
+    {
+      "id": "cimp",
+      "name": "CIMP",
+      "duration": "1 yr",
+      "origin": "Canada (Ontario)",
+      "grading": "%"
+    },
+    {
+      "id": "mufy",
+      "name": "MUFY",
+      "duration": "1 yr",
+      "origin": "Monash",
+      "grading": "%"
+    },
+    {
+      "id": "foundation",
+      "name": "Foundation",
+      "duration": "1–1.5 yr",
+      "origin": "University's own",
+      "grading": "CGPA/4.0"
+    },
+    {
+      "id": "stpm",
+      "name": "STPM",
+      "duration": "1.5 yr",
+      "origin": "Malaysia (gov)",
+      "grading": "CGPA/4.0"
+    },
+    {
+      "id": "matrikulasi",
+      "name": "Matrikulasi",
+      "duration": "1–2 yr",
+      "origin": "MOE Malaysia",
+      "grading": "CGPA/4.0"
+    },
+    {
+      "id": "uec",
+      "name": "UEC",
+      "duration": "school-based",
+      "origin": "Chinese ind. schools",
+      "grading": "A1-F9"
+    },
+    {
+      "id": "diploma",
+      "name": "Diploma",
+      "duration": "2–3 yr",
+      "origin": "MQA L4",
+      "grading": "CGPA/4.0"
+    }
+  ]
+}

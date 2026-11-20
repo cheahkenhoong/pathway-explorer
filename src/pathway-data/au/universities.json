@@ -1,0 +1,1116 @@
+[
+  {
+    "name": "University of Melbourne",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 19,
+      "qsWorld2026Display": "19",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Australian National University (ANU)",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "Australian Capital Territory",
+        "city": "Canberra"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 32,
+      "qsWorld2026Display": "32",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Sydney",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 25,
+      "qsWorld2026Display": "25",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Queensland (UQ)",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Brisbane"
+      },
+      {
+        "state": "Queensland",
+        "city": "Gatton"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 42,
+      "qsWorld2026Display": "42",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "UNSW Sydney",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      },
+      {
+        "state": "Australian Capital Territory",
+        "city": "Canberra"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 20,
+      "qsWorld2026Display": "20",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Monash University",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Clayton"
+      },
+      {
+        "state": "Victoria",
+        "city": "Caulfield"
+      },
+      {
+        "state": "Victoria",
+        "city": "Parkville"
+      },
+      {
+        "state": "Victoria",
+        "city": "Peninsula"
+      },
+      {
+        "state": "Victoria",
+        "city": "Berwick"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 36,
+      "qsWorld2026Display": "36",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Western Australia (UWA)",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "Western Australia",
+        "city": "Perth"
+      },
+      {
+        "state": "Western Australia",
+        "city": "Albany"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 77,
+      "qsWorld2026Display": "77",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Adelaide University",
+    "group": "Group of Eight",
+    "fee_tier": "Go8",
+    "go8": true,
+    "sector": "Public",
+    "scholarship_policy": "10-15% (Go8)",
+    "campuses": [
+      {
+        "state": "South Australia",
+        "city": "Adelaide"
+      },
+      {
+        "state": "South Australia",
+        "city": "Roseworthy"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 82,
+      "qsWorld2026Display": "82",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Technology Sydney (UTS)",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 96,
+      "qsWorld2026Display": "96",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "RMIT University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      },
+      {
+        "state": "Victoria",
+        "city": "Bundoora"
+      },
+      {
+        "state": "Victoria",
+        "city": "Brunswick"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 125,
+      "qsWorld2026Display": "125",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Wollongong",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Wollongong"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      },
+      {
+        "state": "New South Wales",
+        "city": "South Western Sydney"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 184,
+      "qsWorld2026Display": "184",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Newcastle",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Newcastle"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Central Coast"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 227,
+      "qsWorld2026Display": "227",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Macquarie University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 138,
+      "qsWorld2026Display": "138",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Queensland University of Technology (QUT)",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Brisbane"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 226,
+      "qsWorld2026Display": "226",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Curtin University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Western Australia",
+        "city": "Perth"
+      },
+      {
+        "state": "Western Australia",
+        "city": "Kalgoorlie"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 183,
+      "qsWorld2026Display": "183",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Deakin University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      },
+      {
+        "state": "Victoria",
+        "city": "Geelong"
+      },
+      {
+        "state": "Victoria",
+        "city": "Warrnambool"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 207,
+      "qsWorld2026Display": "207",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Griffith University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Gold Coast"
+      },
+      {
+        "state": "Queensland",
+        "city": "Nathan"
+      },
+      {
+        "state": "Queensland",
+        "city": "South Bank"
+      },
+      {
+        "state": "Queensland",
+        "city": "Logan"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 268,
+      "qsWorld2026Display": "268",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "La Trobe University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      },
+      {
+        "state": "Victoria",
+        "city": "Bendigo"
+      },
+      {
+        "state": "Victoria",
+        "city": "Albury-Wodonga"
+      },
+      {
+        "state": "Victoria",
+        "city": "Shepparton"
+      },
+      {
+        "state": "Victoria",
+        "city": "Mildura"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 233,
+      "qsWorld2026Display": "233",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Flinders University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "South Australia",
+        "city": "Adelaide"
+      },
+      {
+        "state": "South Australia",
+        "city": "Tonsley"
+      },
+      {
+        "state": "South Australia",
+        "city": "Bedford Park"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 387,
+      "qsWorld2026Display": "387",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Tasmania (UTAS)",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Tasmania",
+        "city": "Hobart"
+      },
+      {
+        "state": "Tasmania",
+        "city": "Launceston"
+      },
+      {
+        "state": "Tasmania",
+        "city": "Burnie"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 314,
+      "qsWorld2026Display": "314",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "James Cook University (JCU)",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Townsville"
+      },
+      {
+        "state": "Queensland",
+        "city": "Cairns"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 440,
+      "qsWorld2026Display": "440",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Western Sydney University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Parramatta"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Penrith"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Campbelltown"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Hawkesbury"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Bankstown"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Liverpool"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 400,
+      "qsWorld2026Display": "400",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Swinburne University of Technology",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      },
+      {
+        "state": "Victoria",
+        "city": "Hawthorn"
+      },
+      {
+        "state": "Victoria",
+        "city": "Wantirna"
+      },
+      {
+        "state": "Victoria",
+        "city": "Croydon"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 294,
+      "qsWorld2026Display": "294",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Edith Cowan University (ECU)",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Western Australia",
+        "city": "Joondalup"
+      },
+      {
+        "state": "Western Australia",
+        "city": "Mount Lawley"
+      },
+      {
+        "state": "Western Australia",
+        "city": "South West"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 487,
+      "qsWorld2026Display": "487",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Murdoch University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Western Australia",
+        "city": "Perth"
+      },
+      {
+        "state": "Western Australia",
+        "city": "Mandurah"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 423,
+      "qsWorld2026Display": "423",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Charles Darwin University (CDU)",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Northern Territory",
+        "city": "Darwin"
+      },
+      {
+        "state": "Northern Territory",
+        "city": "Palmerston"
+      },
+      {
+        "state": "Northern Territory",
+        "city": "Alice Springs"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 584,
+      "qsWorld2026Display": "584",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Charles Sturt University",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Bathurst"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Wagga Wagga"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Albury-Wodonga"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Orange"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Port Macquarie"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Dubbo"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 951,
+      "qsWorld2026Display": "951–1000",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Canberra",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Australian Capital Territory",
+        "city": "Canberra"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 494,
+      "qsWorld2026Display": "494",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Victoria University",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      },
+      {
+        "state": "Victoria",
+        "city": "Footscray"
+      },
+      {
+        "state": "Victoria",
+        "city": "St Albans"
+      },
+      {
+        "state": "Victoria",
+        "city": "Werribee"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 741,
+      "qsWorld2026Display": "741–750",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Southern Cross University",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Lismore"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Coffs Harbour"
+      },
+      {
+        "state": "Queensland",
+        "city": "Gold Coast"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 638,
+      "qsWorld2026Display": "638",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of New England (UNE)",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Armidale"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 1001,
+      "qsWorld2026Display": "1001–1200",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "CQUniversity",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Rockhampton"
+      },
+      {
+        "state": "Queensland",
+        "city": "Mackay"
+      },
+      {
+        "state": "Queensland",
+        "city": "Gladstone"
+      },
+      {
+        "state": "Queensland",
+        "city": "Bundaberg"
+      },
+      {
+        "state": "Queensland",
+        "city": "Cairns"
+      },
+      {
+        "state": "Queensland",
+        "city": "Townsville"
+      },
+      {
+        "state": "Queensland",
+        "city": "Brisbane"
+      },
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      },
+      {
+        "state": "Western Australia",
+        "city": "Perth"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 499,
+      "qsWorld2026Display": "499",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Federation University Australia",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Ballarat"
+      },
+      {
+        "state": "Victoria",
+        "city": "Berwick"
+      },
+      {
+        "state": "Victoria",
+        "city": "Gippsland"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of the Sunshine Coast (UniSC)",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Sippy Downs"
+      },
+      {
+        "state": "Queensland",
+        "city": "Moreton Bay"
+      },
+      {
+        "state": "Queensland",
+        "city": "Caboolture"
+      },
+      {
+        "state": "Queensland",
+        "city": "Fraser Coast"
+      },
+      {
+        "state": "Queensland",
+        "city": "Gympie"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Southern Queensland (UniSQ)",
+    "group": "Public",
+    "fee_tier": "Regional",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Toowoomba"
+      },
+      {
+        "state": "Queensland",
+        "city": "Springfield"
+      },
+      {
+        "state": "Queensland",
+        "city": "Ipswich"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 410,
+      "qsWorld2026Display": "410",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Australian Catholic University (ACU)",
+    "group": "Public",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "North Sydney"
+      },
+      {
+        "state": "Australian Capital Territory",
+        "city": "Canberra"
+      },
+      {
+        "state": "Queensland",
+        "city": "Brisbane"
+      },
+      {
+        "state": "Victoria",
+        "city": "Ballarat"
+      },
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 851,
+      "qsWorld2026Display": "851–900",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Divinity",
+    "group": "Public",
+    "fee_tier": "Specialist",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Avondale University",
+    "group": "Public",
+    "fee_tier": "Specialist",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "New South Wales",
+        "city": "Cooranbong"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Batchelor Institute (specialist public)",
+    "group": "Public",
+    "fee_tier": "Specialist",
+    "go8": false,
+    "sector": "Public",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Northern Territory",
+        "city": "Batchelor"
+      },
+      {
+        "state": "Northern Territory",
+        "city": "Darwin"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Bond University",
+    "group": "Private",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Private",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Queensland",
+        "city": "Gold Coast"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 591,
+      "qsWorld2026Display": "591",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Notre Dame Australia",
+    "group": "Private",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Private",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "Western Australia",
+        "city": "Fremantle"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 1201,
+      "qsWorld2026Display": "1201–1400",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Torrens University Australia",
+    "group": "Private",
+    "fee_tier": "Metro",
+    "go8": false,
+    "sector": "Private",
+    "scholarship_policy": "20-25%",
+    "campuses": [
+      {
+        "state": "South Australia",
+        "city": "Adelaide"
+      },
+      {
+        "state": "New South Wales",
+        "city": "Sydney"
+      },
+      {
+        "state": "Victoria",
+        "city": "Melbourne"
+      },
+      {
+        "state": "Queensland",
+        "city": "Brisbane"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  }
+]

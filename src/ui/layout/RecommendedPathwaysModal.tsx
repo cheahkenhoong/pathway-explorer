@@ -1,0 +1,229 @@
+import { useState } from 'react';
+import type { GraphIndex } from '../../graph/traversal';
+import type { ChainStep } from '../../graph/recommendedPathways';
+import { TRANSFER_CATEGORIES } from '../../graph/transferPathways';
+import { TransferPathwayPicker } from './TransferPathwayPicker';
+import { QsRankedScreen } from '../recommend/QsRankedScreen';
+import { QsSubjectScreen } from '../recommend/QsSubjectScreen';
+import { ReadyMadeScreen } from '../recommend/ReadyMadeScreen';
+import { TopFieldScreen } from '../recommend/TopFieldScreen';
+import { UniShowcaseScreen } from '../recommend/UniShowcaseScreen';
+import { PathwayLogo } from '../recommend/PathwayCard';
+import { RECOMMEND_CATEGORIES } from '../recommend/recommendMenu';
+import type { CategoryKey, MenuCategory, ScreenKey } from '../recommend/recommendMenu';
+import { topFieldListById } from '../../data/topLists';
+import { showcaseById } from '../../data/uniShowcases';
+import { WALL_GARDEN_EXEMPT_ATTR } from '../../hooks/useWallGarden';
+import { ModalDoneFooter } from './ModalDoneFooter';
+
+/** Every screen this modal renders opts its whole subtree out of the ambient click-budget wall —
+ * see WALL_GARDEN_EXEMPT_ATTR's doc comment for why a checkbox-heavy shortlist can't tolerate the
+ * gate popping up mid-selection. Spread onto each root `.modal-overlay` div below. */
+const WALL_GARDEN_EXEMPT_PROPS = { [WALL_GARDEN_EXEMPT_ATTR]: 'true' };
+
+const HIDE_ADDED_INFO_KEY = 'pathway-explorer:hideRecommendedPathwaysAddedInfo';
+
+/** Plain get/set on localStorage, no JSON envelope — this is a single boolean flag, not
+ * structured data, so it follows useTheme.ts's lighter direct-localStorage convention rather
+ * than persistence/localStorageAdapter.ts's versioned-envelope machinery (built for
+ * collections/records, overkill for one flag). Wrapped in try/catch like useTheme.ts — private
+ * browsing / storage-disabled contexts should degrade to "always show the message", not crash. */
+function getHideAddedInfo(): boolean {
+  try {
+    return localStorage.getItem(HIDE_ADDED_INFO_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+function setHideAddedInfo(): void {
+  try {
+    localStorage.setItem(HIDE_ADDED_INFO_KEY, 'true');
+  } catch {
+    // Storage unavailable — the message just reappears next time, no worse than not persisting.
+  }
+}
+
+interface RecommendedPathwaysModalProps {
+  index: GraphIndex;
+  /** The pathway's current root graph node id — the student's starting qualification, which decides
+   * which routes the recommendation screens can build. */
+  rootGraphNodeId: string;
+  /** Adds the chosen routes beside what is already on the canvas. Returns false when nothing was placed, so the modal
+   * stays open rather than closing on a no-op. */
+  onApply: (chains: ChainStep[][]) => boolean;
+  onClose: () => void;
+}
+
+/** Where the modal is: the home menu, one category's options, or a screen (remembering its category for Back). */
+type Place = { kind: 'home' } | { kind: 'category'; category: CategoryKey } | { kind: 'screen'; screen: ScreenKey; category: CategoryKey };
+
+/**
+ * "Uni Enrol's University Pathway Recommendations" — opens on a home menu of six
+ * categories (see ui/recommend/recommendMenu.ts). A category opens its list of options, each leading into its
+ * own screen; a category with a single option opens that screen straight away. Confirming places only the pathways the student actually ticked (never a bulk
+ * auto-populate) — see useGraphState.ts's applyRecommendedPathways, shared across every category.
+ * After a successful add, swaps to a one-time "what to do next" message (see `justAdded` below)
+ * instead of just closing, unless the student has previously dismissed it for good.
+ */
+export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onClose }: RecommendedPathwaysModalProps) {
+  const [place, setPlace] = useState<Place>({ kind: 'home' });
+  const [justAdded, setJustAdded] = useState(false);
+
+  /** Shared by every category's confirm button — checks getHideAddedInfo() so a student who's
+   * dismissed the message for good just closes straight back to the canvas regardless of which
+   * category placed the pathways. */
+  const handlePlaced = () => {
+    if (getHideAddedInfo()) onClose();
+    else setJustAdded(true);
+  };
+
+  // From inside a screen, the ✕ and Done step back to the menu; only the home menu's own ✕ and Done close the whole box.
+  const goHome = () => setPlace({ kind: 'home' });
+  const categoryOf = (key: CategoryKey) => RECOMMEND_CATEGORIES.find((c) => c.key === key)!;
+  const openCategory = (cat: MenuCategory) =>
+    setPlace(cat.options.length === 1 ? { kind: 'screen', screen: cat.options[0].screen, category: cat.key } : { kind: 'category', category: cat.key });
+  /** Back from a screen: to its category's options, or home when the category only has that one screen. */
+  const backFromScreen = () => {
+    if (place.kind !== 'screen') return goHome();
+    const cat = categoryOf(place.category);
+    setPlace(cat.options.length > 1 ? { kind: 'category', category: cat.key } : { kind: 'home' });
+  };
+
+  if (justAdded) {
+    return (
+      <div className="modal-overlay" onClick={onClose} {...WALL_GARDEN_EXEMPT_PROPS}>
+        <div className="modal-surface recommended-pathways-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-surface__header">
+            <span className="modal-surface__title">Pathway Added</span>
+            <button type="button" className="modal-surface__close" onClick={onClose} aria-label="Close">
+              ✕
+            </button>
+          </div>
+          <div className="modal-surface__body">
+            <ul className="recommended-pathways-modal__added-info">
+              <li>
+                Enter your results in <em>1. Enter … Results</em> to see scholarships and net fees
+              </li>
+              <li>
+                Then choose a specific course or change university in <em>2. Choose Uni &amp; Course</em>
+              </li>
+              <li>Feel free to modify your pathway and have fun!</li>
+            </ul>
+          </div>
+          <ModalDoneFooter onClose={onClose}>
+            <button
+              type="button"
+              className="recommended-pathways-modal__added-info-dismiss"
+              onClick={() => {
+                setHideAddedInfo();
+                onClose();
+              }}
+            >
+              Don't show this again
+            </button>
+          </ModalDoneFooter>
+        </div>
+      </div>
+    );
+  }
+
+  if (place.kind === 'home' || place.kind === 'category') {
+    const category = place.kind === 'category' ? categoryOf(place.category) : null;
+    return (
+      <div className="modal-overlay" onClick={onClose} {...WALL_GARDEN_EXEMPT_PROPS}>
+        <div className="modal-surface recommended-pathways-modal" onClick={(e) => e.stopPropagation()}>
+          <div className="modal-surface__header">
+            <span className="modal-surface__title">{category ? category.title : "Uni Enrol's University Pathway Recommendations"}</span>
+            <button type="button" className="modal-surface__close" onClick={category ? goHome : onClose} aria-label={category ? 'Back to all categories' : 'Close'}>
+              ✕
+            </button>
+          </div>
+          <div className="modal-surface__body">
+            {category ? (
+              <>
+                <div className="recommend-dashboard__toolbar">
+                  <button type="button" className="entry-point-selector__back" onClick={goHome}>
+                    ← All categories
+                  </button>
+                </div>
+                <p className="recommend-menu__intro">
+                  <span aria-hidden="true">{category.icon}</span> {category.hint}
+                </p>
+                <div className="recommend-menu__options">
+                  {category.options.map((o) => (
+                    <button
+                      key={o.screen}
+                      type="button"
+                      className={`recommend-menu__option recommend-menu__option--${category.key}${o.sponsored ? ' recommend-menu__option--sponsored' : ''}`}
+                      onClick={() => setPlace({ kind: 'screen', screen: o.screen, category: category.key })}
+                    >
+                      <span className="recommend-menu__option-icon" aria-hidden="true">
+                        {o.logo ? (
+                          o.logo.wordmarkUrl ? <img className="recommend-menu__wordmark" src={o.logo.wordmarkUrl} alt="" /> : <PathwayLogo name={o.logo.name} size="lg" />
+                        ) : (
+                          o.icon
+                        )}
+                      </span>
+                      <span className="recommend-menu__option-text">
+                        <span className="recommend-menu__option-title">
+                          {o.title}
+                          {o.sponsored && <span className="recommended-pathways-modal__sponsored-pill recommend-menu__pill">Sponsored</span>}
+                        </span>
+                        <span className="recommend-menu__option-hint">{o.hint}</span>
+                      </span>
+                      <span className="recommend-menu__chevron" aria-hidden="true">
+                        ›
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="recommended-pathways-modal__categories">
+                  {RECOMMEND_CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      className={`recommended-pathways-modal__category-option recommended-pathways-modal__category-option--${cat.key}`}
+                      onClick={() => openCategory(cat)}
+                    >
+                      <span className="recommended-pathways-modal__category-option-icon" aria-hidden="true">
+                        {cat.icon}
+                      </span>
+                      <span className="recommended-pathways-modal__category-option-title">{cat.title}</span>
+                      <span className="recommended-pathways-modal__category-option-hint">{cat.hint}</span>
+                      {cat.options.length > 1 && <span className="recommend-menu__count">{cat.options.length} options</span>}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+          <ModalDoneFooter onClose={category ? goHome : onClose} />
+        </div>
+      </div>
+    );
+  }
+
+  const common = { index, rootGraphNodeId, onBack: backFromScreen, onClose: backFromScreen, onApply, onPlaced: handlePlaced };
+
+  const screen = place.screen;
+  if (screen === 'fos-browse') return <ReadyMadeScreen {...common} />;
+  if (screen === 'qs-subject') return <QsSubjectScreen {...common} />;
+  if (screen === 'qs:MY' || screen === 'qs:UK' || screen === 'qs:AU') return <QsRankedScreen key={screen} {...common} dest={screen.slice(3) as 'MY' | 'UK' | 'AU'} topN={10} />;
+  if (screen.startsWith('top:')) {
+    const list = topFieldListById(screen.slice(4));
+    if (list) return <TopFieldScreen key={screen} {...common} list={list} />;
+  }
+  if (screen.startsWith('showcase:')) {
+    const uni = showcaseById(screen.slice(9));
+    if (uni) return <UniShowcaseScreen key={screen} {...common} uni={uni} />;
+  }
+
+  const categoryMeta = TRANSFER_CATEGORIES.find((c) => c.key === screen);
+  if (!categoryMeta) return null;
+  return (
+    <TransferPathwayPicker key={screen} categoryMeta={categoryMeta} index={index} onApply={onApply} onPlaced={handlePlaced} onBack={backFromScreen} onClose={backFromScreen} />
+  );
+}

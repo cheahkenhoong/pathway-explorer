@@ -1,0 +1,344 @@
+{
+  "University of Birmingham": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Bristol": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Cambridge": {
+    "offered": false
+  },
+  "Cardiff University": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "Durham University": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Edinburgh": {
+    "offered": true,
+    "annual_gbp": 26000,
+    "total_gbp": 26000,
+    "total_rm": 145600,
+    "scholarship_pct": 0,
+    "net_total_rm": 145600
+  },
+  "University of Exeter": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "Imperial College London": {
+    "offered": true,
+    "annual_gbp": 26000,
+    "total_gbp": 26000,
+    "total_rm": 145600,
+    "scholarship_pct": 0,
+    "net_total_rm": 145600
+  },
+  "University of Glasgow": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "King's College London": {
+    "offered": true,
+    "annual_gbp": 24000,
+    "total_gbp": 24000,
+    "total_rm": 134400,
+    "scholarship_pct": 0,
+    "net_total_rm": 134400
+  },
+  "London School of Economics": {
+    "offered": true,
+    "annual_gbp": 26000,
+    "total_gbp": 26000,
+    "total_rm": 145600,
+    "scholarship_pct": 0,
+    "net_total_rm": 145600
+  },
+  "University of Leeds": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Liverpool": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Manchester": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "Newcastle University": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Nottingham": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "Queen Mary University of London": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Oxford": {
+    "offered": false
+  },
+  "Queen's University Belfast": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Southampton": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Sheffield": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of Warwick": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University College London": {
+    "offered": true,
+    "annual_gbp": 26000,
+    "total_gbp": 26000,
+    "total_rm": 145600,
+    "scholarship_pct": 0,
+    "net_total_rm": 145600
+  },
+  "University of York": {
+    "offered": true,
+    "annual_gbp": 21000,
+    "total_gbp": 21000,
+    "total_rm": 117600,
+    "scholarship_pct": 0,
+    "net_total_rm": 117600
+  },
+  "University of West London": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 5,
+    "net_total_rm": 79800
+  },
+  "Robert Gordon University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 7,
+    "net_total_rm": 78120
+  },
+  "University of Derby": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 10,
+    "net_total_rm": 75600
+  },
+  "Middlesex University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 6,
+    "net_total_rm": 78960
+  },
+  "Anglia Ruskin University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 8,
+    "net_total_rm": 77280
+  },
+  "Birmingham City University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 7,
+    "net_total_rm": 78120
+  },
+  "University of Brighton": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 10,
+    "net_total_rm": 75600
+  },
+  "University of Greenwich": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 10,
+    "net_total_rm": 75600
+  },
+  "Coventry University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 5,
+    "net_total_rm": 79800
+  },
+  "UWE Bristol": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 8,
+    "net_total_rm": 77280
+  },
+  "Teesside University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 9,
+    "net_total_rm": 76440
+  },
+  "Kingston University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 8,
+    "net_total_rm": 77280
+  },
+  "Oxford Brookes University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 9,
+    "net_total_rm": 76440
+  },
+  "University of Hertfordshire": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 5,
+    "net_total_rm": 79800
+  },
+  "University of Sunderland": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 9,
+    "net_total_rm": 76440
+  },
+  "Liverpool John Moores University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 8,
+    "net_total_rm": 77280
+  },
+  "Abertay University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 9,
+    "net_total_rm": 76440
+  },
+  "University of Cumbria": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 7,
+    "net_total_rm": 78120
+  },
+  "London Metropolitan University": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 9,
+    "net_total_rm": 76440
+  },
+  "University of Lancashire": {
+    "offered": true,
+    "annual_gbp": 15000,
+    "total_gbp": 15000,
+    "total_rm": 84000,
+    "scholarship_pct": 9,
+    "net_total_rm": 76440
+  }
+}

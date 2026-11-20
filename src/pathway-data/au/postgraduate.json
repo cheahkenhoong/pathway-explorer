@@ -1,0 +1,380 @@
+{
+  "University of Melbourne": {
+    "masters_annual_aud": 48000,
+    "masters_total_rm": 223200,
+    "masters_scholarship_pct": 13,
+    "masters_net_rm": 194184,
+    "phd_annual_aud": 48000,
+    "phd_total_aud": 168000,
+    "phd_total_rm": 520800
+  },
+  "Australian National University (ANU)": {
+    "masters_annual_aud": 46000,
+    "masters_total_rm": 213900,
+    "masters_scholarship_pct": 10,
+    "masters_net_rm": 192510,
+    "phd_annual_aud": 46000,
+    "phd_total_aud": 161000,
+    "phd_total_rm": 499100
+  },
+  "University of Sydney": {
+    "masters_annual_aud": 48000,
+    "masters_total_rm": 223200,
+    "masters_scholarship_pct": 10,
+    "masters_net_rm": 200880,
+    "phd_annual_aud": 48000,
+    "phd_total_aud": 168000,
+    "phd_total_rm": 520800
+  },
+  "University of Queensland (UQ)": {
+    "masters_annual_aud": 46000,
+    "masters_total_rm": 213900,
+    "masters_scholarship_pct": 14,
+    "masters_net_rm": 183954,
+    "phd_annual_aud": 46000,
+    "phd_total_aud": 161000,
+    "phd_total_rm": 499100
+  },
+  "UNSW Sydney": {
+    "masters_annual_aud": 48000,
+    "masters_total_rm": 223200,
+    "masters_scholarship_pct": 10,
+    "masters_net_rm": 200880,
+    "phd_annual_aud": 48000,
+    "phd_total_aud": 168000,
+    "phd_total_rm": 520800
+  },
+  "Monash University": {
+    "masters_annual_aud": 48000,
+    "masters_total_rm": 223200,
+    "masters_scholarship_pct": 11,
+    "masters_net_rm": 198648,
+    "phd_annual_aud": 48000,
+    "phd_total_aud": 168000,
+    "phd_total_rm": 520800
+  },
+  "University of Western Australia (UWA)": {
+    "masters_annual_aud": 46000,
+    "masters_total_rm": 213900,
+    "masters_scholarship_pct": 10,
+    "masters_net_rm": 192510,
+    "phd_annual_aud": 46000,
+    "phd_total_aud": 161000,
+    "phd_total_rm": 499100
+  },
+  "Adelaide University": {
+    "masters_annual_aud": 46000,
+    "masters_total_rm": 213900,
+    "masters_scholarship_pct": 11,
+    "masters_net_rm": 190371,
+    "phd_annual_aud": 46000,
+    "phd_total_aud": 161000,
+    "phd_total_rm": 499100
+  },
+  "University of Technology Sydney (UTS)": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 22,
+    "masters_net_rm": 126945,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "RMIT University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 22,
+    "masters_net_rm": 126945,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "University of Wollongong": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 20,
+    "masters_net_rm": 130200,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "University of Newcastle": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 24,
+    "masters_net_rm": 123690,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Macquarie University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 24,
+    "masters_net_rm": 123690,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Queensland University of Technology (QUT)": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 20,
+    "masters_net_rm": 130200,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Curtin University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 24,
+    "masters_net_rm": 123690,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Deakin University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Griffith University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "La Trobe University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Flinders University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 20,
+    "masters_net_rm": 130200,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "University of Tasmania (UTAS)": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 20,
+    "masters_net_rm": 130200,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "James Cook University (JCU)": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 24,
+    "masters_net_rm": 109554,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "Western Sydney University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 23,
+    "masters_net_rm": 125318,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Swinburne University of Technology": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Edith Cowan University (ECU)": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Murdoch University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 22,
+    "masters_net_rm": 126945,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Charles Darwin University (CDU)": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 22,
+    "masters_net_rm": 112437,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "Charles Sturt University": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 24,
+    "masters_net_rm": 109554,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "University of Canberra": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Victoria University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Southern Cross University": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 23,
+    "masters_net_rm": 110996,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "University of New England (UNE)": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 21,
+    "masters_net_rm": 113878,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "CQUniversity": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 21,
+    "masters_net_rm": 113878,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "Federation University Australia": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 20,
+    "masters_net_rm": 115320,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "University of the Sunshine Coast (UniSC)": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 22,
+    "masters_net_rm": 112437,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "University of Southern Queensland (UniSQ)": {
+    "masters_annual_aud": 31000,
+    "masters_total_rm": 144150,
+    "masters_scholarship_pct": 20,
+    "masters_net_rm": 115320,
+    "phd_annual_aud": 31000,
+    "phd_total_aud": 108500,
+    "phd_total_rm": 336350
+  },
+  "Australian Catholic University (ACU)": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 24,
+    "masters_net_rm": 123690,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "University of Divinity": {
+    "masters_annual_aud": 28000,
+    "masters_total_rm": 130200,
+    "masters_scholarship_pct": 22,
+    "masters_net_rm": 101556,
+    "phd_annual_aud": 28000,
+    "phd_total_aud": 98000,
+    "phd_total_rm": 303800
+  },
+  "Avondale University": {
+    "masters_annual_aud": 28000,
+    "masters_total_rm": 130200,
+    "masters_scholarship_pct": 22,
+    "masters_net_rm": 101556,
+    "phd_annual_aud": 28000,
+    "phd_total_aud": 98000,
+    "phd_total_rm": 303800
+  },
+  "Batchelor Institute (specialist public)": {
+    "masters_annual_aud": 28000,
+    "masters_total_rm": 130200,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 97650,
+    "phd_annual_aud": 28000,
+    "phd_total_aud": 98000,
+    "phd_total_rm": 303800
+  },
+  "Bond University": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 21,
+    "masters_net_rm": 128572,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "University of Notre Dame Australia": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 25,
+    "masters_net_rm": 122062,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  },
+  "Torrens University Australia": {
+    "masters_annual_aud": 35000,
+    "masters_total_rm": 162750,
+    "masters_scholarship_pct": 24,
+    "masters_net_rm": 123690,
+    "phd_annual_aud": 35000,
+    "phd_total_aud": 122500,
+    "phd_total_rm": 379750
+  }
+}

@@ -1,0 +1,571 @@
+[
+  {
+    "id": "sunway",
+    "name": "Sunway University",
+    "sector": "Private",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Sunway Entrance Scholarship; Jeffrey Cheah Foundation; Sunway ACE (excl. MD)",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Bandar Sunway"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 410,
+      "qsWorld2026Display": "410",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "taylors",
+    "name": "Taylor's University",
+    "sector": "Private",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Taylor's Merit Scholarship (points: A+=5/A=4/A-=3); KLK/YSD/IOI bursaries",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Subang Jaya"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 253,
+      "qsWorld2026Display": "253",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "monash",
+    "name": "Monash University Malaysia",
+    "sector": "Branch (AUS)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Monash High Achiever Award; Monash Merit Scholarship",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Bandar Sunway"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 36,
+      "qsWorld2026Display": "36",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "apu",
+    "name": "APU (Asia Pacific University)",
+    "sector": "Private",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "APU Merit Scholarship; APU Achievement Award",
+    "campuses": [
+      {
+        "state": "Kuala Lumpur",
+        "city": "Bukit Jalil"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 597,
+      "qsWorld2026Display": "597",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "imu",
+    "name": "IMU University",
+    "sector": "Private (health)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "IMU Merit Scholarship; IMU Bursary (health programmes)",
+    "campuses": [
+      {
+        "state": "Kuala Lumpur",
+        "city": "Bukit Jalil"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "uow",
+    "name": "UOW Malaysia (KDU)",
+    "sector": "Private/Branch (AUS)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "UOW Malaysia Merit/KDU Excellence Scholarship",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Glenmarie"
+      },
+      {
+        "state": "Selangor",
+        "city": "Shah Alam"
+      },
+      {
+        "state": "Penang",
+        "city": "Batu Kawan"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 184,
+      "qsWorld2026Display": "184",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "help",
+    "name": "HELP University",
+    "sector": "Private",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "HELP Star / Academic Merit Scholarship",
+    "campuses": [
+      {
+        "state": "Kuala Lumpur",
+        "city": "Damansara Heights"
+      },
+      {
+        "state": "Selangor",
+        "city": "Subang"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "segi",
+    "name": "SEGi University",
+    "sector": "Private",
+    "scholarship_profile": "VALUE",
+    "schemes": "SEGi Scholarship / SEGi Merit Award",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Kota Damansara"
+      },
+      {
+        "state": "Sarawak",
+        "city": "Kuching"
+      },
+      {
+        "state": "Penang",
+        "city": "George Town"
+      },
+      {
+        "state": "Kuala Lumpur",
+        "city": "Kuala Lumpur"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 731,
+      "qsWorld2026Display": "731–740",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "heriot",
+    "name": "Heriot-Watt University Malaysia",
+    "sector": "Branch (UK)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Heriot-Watt Merit / Deans' Excellence Scholarship",
+    "campuses": [
+      {
+        "state": "Putrajaya",
+        "city": "Precinct 5"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 287,
+      "qsWorld2026Display": "287",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "nottingham",
+    "name": "University of Nottingham Malaysia",
+    "sector": "Branch (UK)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Nottingham High Achiever Prize; Developing Solutions (intl)",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Semenyih"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 97,
+      "qsWorld2026Display": "97",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "swinburne",
+    "name": "Swinburne University Sarawak",
+    "sector": "Branch (AUS)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Swinburne Sarawak Vice-Chancellor's / Merit Scholarship",
+    "campuses": [
+      {
+        "state": "Sarawak",
+        "city": "Kuching"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 294,
+      "qsWorld2026Display": "294",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "curtin",
+    "name": "Curtin University Malaysia",
+    "sector": "Branch (AUS)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Curtin Malaysia Merit / Excellence Scholarship; Sarawak scheme",
+    "campuses": [
+      {
+        "state": "Sarawak",
+        "city": "Miri"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 183,
+      "qsWorld2026Display": "183",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "raffles",
+    "name": "Raffles University",
+    "sector": "Private",
+    "scholarship_profile": "VALUE",
+    "schemes": "Raffles Merit Scholarship",
+    "campuses": [
+      {
+        "state": "Johor",
+        "city": "Iskandar Puteri"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "reading",
+    "name": "University of Reading Malaysia",
+    "sector": "Branch (UK)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Reading Malaysia Excellence Scholarship",
+    "campuses": [
+      {
+        "state": "Johor",
+        "city": "Iskandar Puteri"
+      },
+      {
+        "state": "Johor",
+        "city": "EduCity"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 194,
+      "qsWorld2026Display": "194",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "southampton",
+    "name": "University of Southampton Malaysia",
+    "sector": "Branch (UK)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "Southampton Malaysia Vice-Chancellor's Award / Merit",
+    "campuses": [
+      {
+        "state": "Johor",
+        "city": "Iskandar Puteri"
+      },
+      {
+        "state": "Johor",
+        "city": "EduCity"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 87,
+      "qsWorld2026Display": "87",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "utar",
+    "name": "UTAR",
+    "sector": "Private (NFP)",
+    "scholarship_profile": "VALUE",
+    "schemes": "UTAR Merit / President's Scholarship; UTAR Education Foundation",
+    "campuses": [
+      {
+        "state": "Perak",
+        "city": "Kampar"
+      },
+      {
+        "state": "Selangor",
+        "city": "Sungai Long"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "tarumt",
+    "name": "TAR UMT",
+    "sector": "Private (NFP)",
+    "scholarship_profile": "VALUE",
+    "schemes": "TAR UMT Merit Scholarship; TAR UMT Education Foundation",
+    "campuses": [
+      {
+        "state": "Kuala Lumpur",
+        "city": "Setapak"
+      },
+      {
+        "state": "Penang",
+        "city": "Tanjung Bungah"
+      },
+      {
+        "state": "Johor",
+        "city": "Batu Pahat"
+      },
+      {
+        "state": "Sabah",
+        "city": "Kota Kinabalu"
+      },
+      {
+        "state": "Sarawak",
+        "city": "Kuching"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "utp",
+    "name": "Universiti Teknologi PETRONAS",
+    "sector": "Private (Petronas)",
+    "scholarship_profile": "PREMIUM",
+    "schemes": "UTP Foundation Programme Scholarship; YTP/Petronas",
+    "campuses": [
+      {
+        "state": "Perak",
+        "city": "Seri Iskandar"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 251,
+      "qsWorld2026Display": "251",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "inti",
+    "name": "INTI International University",
+    "sector": "Private",
+    "scholarship_profile": "VALUE",
+    "schemes": "INTI Academic Excellence Scholarship (up to 100%)",
+    "campuses": [
+      {
+        "state": "Negeri Sembilan",
+        "city": "Nilai"
+      },
+      {
+        "state": "Selangor",
+        "city": "Subang Jaya"
+      },
+      {
+        "state": "Penang",
+        "city": "George Town"
+      },
+      {
+        "state": "Sabah",
+        "city": "Kota Kinabalu"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 509,
+      "qsWorld2026Display": "509",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "unitar",
+    "name": "UNITAR International University",
+    "sector": "Private",
+    "scholarship_profile": "VALUE",
+    "schemes": "UNITAR Merit Scholarship / Waiver",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Kelana Jaya"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "um",
+    "name": "Universiti Malaya (UM)",
+    "sector": "Public",
+    "scholarship_profile": "PUBLIC",
+    "schemes": "National: JPA, Yayasan, MARA; PTPTN loan (no tuition-% waiver)",
+    "researchUniversity": true,
+    "rankings": {
+      "qsWorld2026": 56,
+      "qsWorld2026Display": "56",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "usm",
+    "name": "Universiti Sains Malaysia (USM)",
+    "sector": "Public",
+    "scholarship_profile": "PUBLIC",
+    "schemes": "National: JPA, Yayasan, MARA; PTPTN loan",
+    "researchUniversity": true,
+    "rankings": {
+      "qsWorld2026": 128,
+      "qsWorld2026Display": "128",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "ukm",
+    "name": "Universiti Kebangsaan Malaysia (UKM)",
+    "sector": "Public",
+    "scholarship_profile": "PUBLIC",
+    "schemes": "National: JPA, Yayasan, MARA; PTPTN loan",
+    "researchUniversity": true,
+    "rankings": {
+      "qsWorld2026": 130,
+      "qsWorld2026Display": "130",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "upm",
+    "name": "Universiti Putra Malaysia (UPM)",
+    "sector": "Public",
+    "scholarship_profile": "PUBLIC",
+    "schemes": "National: JPA, Yayasan, MARA; PTPTN loan",
+    "researchUniversity": true,
+    "rankings": {
+      "qsWorld2026": 138,
+      "qsWorld2026Display": "138",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "utm",
+    "name": "Universiti Teknologi Malaysia (UTM)",
+    "sector": "Public",
+    "scholarship_profile": "PUBLIC",
+    "schemes": "National: JPA, Yayasan, MARA; PTPTN loan",
+    "researchUniversity": true,
+    "rankings": {
+      "qsWorld2026": 158,
+      "qsWorld2026Display": "158",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "mckl",
+    "name": "Methodist College KL (MCKL)",
+    "sector": "College (Pre-U/Dip)",
+    "scholarship_profile": "VALUE",
+    "schemes": "MCKL Academic Merit Scholarship / Methodist bursaries",
+    "campuses": [
+      {
+        "state": "Kuala Lumpur",
+        "city": "Brickfields"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "mmu",
+    "name": "Multimedia University (MMU)",
+    "sector": "Private (NFP)",
+    "scholarship_profile": "VALUE",
+    "schemes": "No university-specific merit-scholarship scheme sourced for this workbook; generic VALUE-profile tuition waiver tiers shown",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Cyberjaya"
+      },
+      {
+        "state": "Melaka",
+        "city": "Ayer Keroh"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 851,
+      "qsWorld2026Display": "851–900",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "xmum",
+    "name": "Xiamen University Malaysia (XMUM)",
+    "sector": "Branch (China)",
+    "scholarship_profile": "VALUE",
+    "schemes": "No university-specific merit-scholarship scheme sourced for this workbook; generic VALUE-profile tuition waiver tiers shown",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Sepang"
+      },
+      {
+        "state": "Selangor",
+        "city": "Salak Tinggi"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 341,
+      "qsWorld2026Display": "341",
+      "guardian2026": null
+    }
+  },
+  {
+    "id": "uniten",
+    "name": "Universiti Tenaga Nasional (UNITEN)",
+    "sector": "Private (NFP)",
+    "scholarship_profile": "VALUE",
+    "schemes": "PLACEHOLDER record added for the Top 10 AI list: no university-specific merit-scholarship scheme sourced; generic VALUE-profile tuition waiver tiers shown",
+    "campuses": [
+      {
+        "state": "Selangor",
+        "city": "Kajang"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  }
+]

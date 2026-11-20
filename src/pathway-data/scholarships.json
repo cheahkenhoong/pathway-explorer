@@ -1,0 +1,201 @@
+{
+  "profiles": [
+    "PREMIUM",
+    "VALUE",
+    "PUBLIC"
+  ],
+  "waiver_by_tier": {
+    "PREMIUM": {
+      "T1": "75–100%",
+      "T2": "50%",
+      "T3": "25%",
+      "T4": "15%",
+      "below": "—"
+    },
+    "VALUE": {
+      "T1": "80–100%",
+      "T2": "60%",
+      "T3": "40%",
+      "T4": "20%",
+      "below": "10%"
+    }
+  },
+  "tiers": [
+    "T1",
+    "T2",
+    "T3",
+    "T4",
+    "below"
+  ],
+  "tier_labels": {
+    "T1": "Tier 1 (top)",
+    "T2": "Tier 2",
+    "T3": "Tier 3",
+    "T4": "Tier 4 (entry merit)"
+  },
+  "cgpa_progression": {
+    "PREMIUM": {
+      "2.50": "—",
+      "3.00": "10%",
+      "3.50": "20%",
+      "4.00": "30–50%"
+    },
+    "VALUE": {
+      "2.50": "10%",
+      "3.00": "15%",
+      "3.50": "25%",
+      "4.00": "40–60%"
+    }
+  },
+  "diploma_to_degree_note": "CGPA 3.0+ ≈ 15–20% waiver for one year (credit-transfer entrants).",
+  "high_school_quals": {
+    "SPM": {
+      "T1": "9A+",
+      "T2": "8A",
+      "T3": "6–7A",
+      "T4": "5A",
+      "scale": "A+/A/A- counted as A"
+    },
+    "IGCSE": {
+      "T1": "9A*/A",
+      "T2": "8A*/A",
+      "T3": "6–7A*/A",
+      "T4": "5A*/A",
+      "scale": "A*/A counted; often points A*=4,A=3"
+    },
+    "IB MYP": {
+      "T1": "55–56 pts (7s)",
+      "T2": "50+ pts",
+      "T3": "45+ pts",
+      "T4": "40+ pts",
+      "scale": "MYP total /56; per-subject >=4"
+    },
+    "UEC (Junior/SM)": {
+      "T1": "5×A1",
+      "T2": "A1/A2 spread",
+      "T3": "mostly A2/B3",
+      "T4": "B-grades",
+      "scale": "top 5 subjects; A1 best"
+    }
+  },
+  "preu_quals": {
+    "A-Level": {
+      "T1": "AAA",
+      "T2": "AAB / ABB",
+      "T3": "BBB",
+      "T4": "BBC",
+      "scale": "grades, best 3"
+    },
+    "IBDP": {
+      "T1": "40+ pts",
+      "T2": "37–39 pts",
+      "T3": "33–36 pts",
+      "T4": "30–32 pts",
+      "scale": "/45; incl. core"
+    },
+    "STPM": {
+      "T1": "CGPA 3.90+",
+      "T2": "CGPA 3.70",
+      "T3": "CGPA 3.50",
+      "T4": "CGPA 3.00",
+      "scale": "CGPA /4.00"
+    },
+    "Foundation": {
+      "T1": "CGPA 3.90+",
+      "T2": "CGPA 3.70",
+      "T3": "CGPA 3.50",
+      "T4": "CGPA 3.00",
+      "scale": "CGPA /4.00 (or 85%+)"
+    },
+    "Matrikulasi (MOE)": {
+      "T1": "CGPA 3.90+",
+      "T2": "CGPA 3.70",
+      "T3": "CGPA 3.50",
+      "T4": "CGPA 3.00",
+      "scale": "CGPA /4.00"
+    },
+    "AUSMAT / SACE (ATAR)": {
+      "T1": "ATAR 95+",
+      "T2": "ATAR 91",
+      "T3": "ATAR 90",
+      "T4": "ATAR 80–85",
+      "scale": "ATAR /99.95"
+    },
+    "CIMP": {
+      "T1": "90%+ avg",
+      "T2": "85%+ avg",
+      "T3": "80%+ avg",
+      "T4": "75%+ avg",
+      "scale": "% average, best 6"
+    },
+    "MUFY": {
+      "T1": "90%+ avg",
+      "T2": "85%+ avg",
+      "T3": "80%+ avg",
+      "T4": "75%+ avg",
+      "scale": "% average"
+    },
+    "UEC (Senior)": {
+      "T1": "5×A1",
+      "T2": "strong A2s",
+      "T3": "mixed A/B",
+      "T4": "B-grades",
+      "scale": "best 5; A1 best"
+    },
+    "Degree": {
+      "T1": "CGPA 3.75+",
+      "T2": "CGPA 3.50",
+      "T3": "CGPA 3.30",
+      "T4": "CGPA 3.00",
+      "scale": "CGPA /4.00"
+    }
+  },
+  "equivalence": [
+    {
+      "Merit tier": "Tier 1 (top)",
+      "A-Level": "AAA",
+      "IBDP pts": "40+",
+      "STPM/Fdn CGPA": "3.90+",
+      "UEC": "5A1",
+      "ATAR": "95+",
+      "CIMP/MUFY %": "90%+"
+    },
+    {
+      "Merit tier": "Tier 2",
+      "A-Level": "AAB/ABB",
+      "IBDP pts": "37–39",
+      "STPM/Fdn CGPA": "3.70",
+      "UEC": "A2 spread",
+      "ATAR": "91",
+      "CIMP/MUFY %": "85%+"
+    },
+    {
+      "Merit tier": "Tier 3",
+      "A-Level": "BBB",
+      "IBDP pts": "33–36",
+      "STPM/Fdn CGPA": "3.50",
+      "UEC": "mixed A/B",
+      "ATAR": "90",
+      "CIMP/MUFY %": "80%+"
+    },
+    {
+      "Merit tier": "Tier 4 (entry merit)",
+      "A-Level": "BBC",
+      "IBDP pts": "30–32",
+      "STPM/Fdn CGPA": "3.00",
+      "UEC": "B grades",
+      "ATAR": "80–85",
+      "CIMP/MUFY %": "75%+"
+    }
+  ],
+  "exclusions": [
+    "Medicine (MBBS/MD) and Dentistry (BDS) usually excluded",
+    "branch-campus twinning degrees often excluded"
+  ],
+  "notes": [
+    "Tuition-only",
+    "standard duration",
+    "merit review yearly",
+    "public unis use national schemes JPA/MARA/Yayasan + PTPTN loan, not tuition-% waivers"
+  ]
+}

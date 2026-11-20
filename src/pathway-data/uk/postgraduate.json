@@ -1,0 +1,398 @@
+{
+  "University of Birmingham": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Bristol": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Cambridge": {
+    "masters_annual_gbp": 38000,
+    "masters_total_rm": 212800,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 212800,
+    "phd_annual_gbp": 38000,
+    "phd_total_gbp": 133000,
+    "phd_total_rm": 744800
+  },
+  "Cardiff University": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "Durham University": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Edinburgh": {
+    "masters_annual_gbp": 34000,
+    "masters_total_rm": 190400,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 190400,
+    "phd_annual_gbp": 34000,
+    "phd_total_gbp": 119000,
+    "phd_total_rm": 666400
+  },
+  "University of Exeter": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "Imperial College London": {
+    "masters_annual_gbp": 38000,
+    "masters_total_rm": 212800,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 212800,
+    "phd_annual_gbp": 38000,
+    "phd_total_gbp": 133000,
+    "phd_total_rm": 744800
+  },
+  "University of Glasgow": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "King's College London": {
+    "masters_annual_gbp": 34000,
+    "masters_total_rm": 190400,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 190400,
+    "phd_annual_gbp": 34000,
+    "phd_total_gbp": 119000,
+    "phd_total_rm": 666400
+  },
+  "London School of Economics": {
+    "masters_annual_gbp": 38000,
+    "masters_total_rm": 212800,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 212800,
+    "phd_annual_gbp": 38000,
+    "phd_total_gbp": 133000,
+    "phd_total_rm": 744800
+  },
+  "University of Leeds": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Liverpool": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Manchester": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "Newcastle University": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Nottingham": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "Queen Mary University of London": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Oxford": {
+    "masters_annual_gbp": 38000,
+    "masters_total_rm": 212800,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 212800,
+    "phd_annual_gbp": 38000,
+    "phd_total_gbp": 133000,
+    "phd_total_rm": 744800
+  },
+  "Queen's University Belfast": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Southampton": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Sheffield": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of Warwick": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University College London": {
+    "masters_annual_gbp": 34000,
+    "masters_total_rm": 190400,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 190400,
+    "phd_annual_gbp": 34000,
+    "phd_total_gbp": 119000,
+    "phd_total_rm": 666400
+  },
+  "University of York": {
+    "masters_annual_gbp": 26000,
+    "masters_total_rm": 145600,
+    "masters_scholarship_pct": 0,
+    "masters_net_rm": 145600,
+    "phd_annual_gbp": 26000,
+    "phd_total_gbp": 91000,
+    "phd_total_rm": 509600
+  },
+  "University of West London": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 8,
+    "masters_net_rm": 87584,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Robert Gordon University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 9,
+    "masters_net_rm": 86632,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "University of Derby": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 9,
+    "masters_net_rm": 86632,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Middlesex University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 10,
+    "masters_net_rm": 85680,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Anglia Ruskin University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 5,
+    "masters_net_rm": 90440,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Birmingham City University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 6,
+    "masters_net_rm": 89488,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "University of Brighton": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 8,
+    "masters_net_rm": 87584,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "University of Greenwich": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 6,
+    "masters_net_rm": 89488,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Coventry University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 7,
+    "masters_net_rm": 88536,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "UWE Bristol": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 5,
+    "masters_net_rm": 90440,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Teesside University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 6,
+    "masters_net_rm": 89488,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Kingston University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 5,
+    "masters_net_rm": 90440,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Oxford Brookes University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 9,
+    "masters_net_rm": 86632,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "University of Hertfordshire": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 5,
+    "masters_net_rm": 90440,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "University of Sunderland": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 5,
+    "masters_net_rm": 90440,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Liverpool John Moores University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 6,
+    "masters_net_rm": 89488,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "Abertay University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 9,
+    "masters_net_rm": 86632,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "University of Cumbria": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 10,
+    "masters_net_rm": 85680,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "London Metropolitan University": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 7,
+    "masters_net_rm": 88536,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  },
+  "University of Lancashire": {
+    "masters_annual_gbp": 17000,
+    "masters_total_rm": 95200,
+    "masters_scholarship_pct": 10,
+    "masters_net_rm": 85680,
+    "phd_annual_gbp": 17000,
+    "phd_total_gbp": 59500,
+    "phd_total_rm": 333200
+  }
+}

@@ -1,0 +1,830 @@
+[
+  {
+    "name": "University of Birmingham",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Birmingham"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 76,
+      "qsWorld2026Display": "76",
+      "guardian2026": 28
+    }
+  },
+  {
+    "name": "University of Bristol",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Bristol"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 51,
+      "qsWorld2026Display": "51",
+      "guardian2026": 15
+    }
+  },
+  {
+    "name": "University of Cambridge",
+    "group": "Russell Group",
+    "fee_tier": "Premium/London",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Cambridge"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 6,
+      "qsWorld2026Display": "6",
+      "guardian2026": 3
+    }
+  },
+  {
+    "name": "Cardiff University",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "Wales",
+        "city": "Cardiff"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 181,
+      "qsWorld2026Display": "181",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Durham University",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Durham"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 94,
+      "qsWorld2026Display": "94",
+      "guardian2026": 5
+    }
+  },
+  {
+    "name": "University of Edinburgh",
+    "group": "Russell Group",
+    "fee_tier": "Premium/London",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "Scotland",
+        "city": "Edinburgh"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 34,
+      "qsWorld2026Display": "34",
+      "guardian2026": 13
+    }
+  },
+  {
+    "name": "University of Exeter",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Exeter"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 155,
+      "qsWorld2026Display": "155",
+      "guardian2026": 17
+    }
+  },
+  {
+    "name": "Imperial College London",
+    "group": "Russell Group",
+    "fee_tier": "Premium/London",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 2,
+      "qsWorld2026Display": "2",
+      "guardian2026": 6
+    }
+  },
+  {
+    "name": "University of Glasgow",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "Scotland",
+        "city": "Glasgow"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 79,
+      "qsWorld2026Display": "79",
+      "guardian2026": 24
+    }
+  },
+  {
+    "name": "King's College London",
+    "group": "Russell Group",
+    "fee_tier": "Premium/London",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 31,
+      "qsWorld2026Display": "31",
+      "guardian2026": 21
+    }
+  },
+  {
+    "name": "London School of Economics",
+    "group": "Russell Group",
+    "fee_tier": "Premium/London",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 56,
+      "qsWorld2026Display": "56",
+      "guardian2026": 4
+    }
+  },
+  {
+    "name": "University of Leeds",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Leeds"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 86,
+      "qsWorld2026Display": "86",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Liverpool",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Liverpool"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 147,
+      "qsWorld2026Display": "147",
+      "guardian2026": 22
+    }
+  },
+  {
+    "name": "University of Manchester",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Manchester"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 35,
+      "qsWorld2026Display": "35",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Newcastle University",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Newcastle upon Tyne"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 137,
+      "qsWorld2026Display": "137",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Nottingham",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Nottingham"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 97,
+      "qsWorld2026Display": "97",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Queen Mary University of London",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 110,
+      "qsWorld2026Display": "110",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Oxford",
+    "group": "Russell Group",
+    "fee_tier": "Premium/London",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Oxford"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 4,
+      "qsWorld2026Display": "4",
+      "guardian2026": 1
+    }
+  },
+  {
+    "name": "Queen's University Belfast",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "Northern Ireland",
+        "city": "Belfast"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 199,
+      "qsWorld2026Display": "199",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Southampton",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Southampton"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 87,
+      "qsWorld2026Display": "87",
+      "guardian2026": 20
+    }
+  },
+  {
+    "name": "University of Sheffield",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Sheffield"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 92,
+      "qsWorld2026Display": "92",
+      "guardian2026": 16
+    }
+  },
+  {
+    "name": "University of Warwick",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Coventry"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 74,
+      "qsWorld2026Display": "74",
+      "guardian2026": 7
+    }
+  },
+  {
+    "name": "University College London",
+    "group": "Russell Group",
+    "fee_tier": "Premium/London",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 9,
+      "qsWorld2026Display": "9",
+      "guardian2026": 10
+    }
+  },
+  {
+    "name": "University of York",
+    "group": "Russell Group",
+    "fee_tier": "Russell",
+    "scholarship_policy": "No scholarship (Russell Group)",
+    "russell_group": true,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "York"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 169,
+      "qsWorld2026Display": "169",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of West London",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Robert Gordon University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "Scotland",
+        "city": "Aberdeen"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 951,
+      "qsWorld2026Display": "951",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Derby",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Derby"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Middlesex University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Anglia Ruskin University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Cambridge"
+      },
+      {
+        "state": "England",
+        "city": "Chelmsford"
+      },
+      {
+        "state": "England",
+        "city": "Peterborough"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Birmingham City University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Birmingham"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Brighton",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Brighton"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Greenwich",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      },
+      {
+        "state": "England",
+        "city": "Medway"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Coventry University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Coventry"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 558,
+      "qsWorld2026Display": "558",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "UWE Bristol",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Bristol"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Teesside University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Middlesbrough"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Kingston University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Kingston upon Thames"
+      },
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Oxford Brookes University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Oxford"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": 374,
+      "qsWorld2026Display": "374",
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Hertfordshire",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Hatfield"
+      },
+      {
+        "state": "England",
+        "city": "Hertford"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Sunderland",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Sunderland"
+      },
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Liverpool John Moores University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Liverpool"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "Abertay University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "Scotland",
+        "city": "Dundee"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Cumbria",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Carlisle"
+      },
+      {
+        "state": "England",
+        "city": "Lancaster"
+      },
+      {
+        "state": "England",
+        "city": "Ambleside"
+      },
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "London Metropolitan University",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "London"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  },
+  {
+    "name": "University of Lancashire",
+    "group": "Other",
+    "fee_tier": "Post-92/Modern",
+    "scholarship_policy": "5-10% fee waiver (varies by course)",
+    "russell_group": false,
+    "campuses": [
+      {
+        "state": "England",
+        "city": "Preston"
+      }
+    ],
+    "rankings": {
+      "qsWorld2026": null,
+      "qsWorld2026Display": null,
+      "guardian2026": null
+    }
+  }
+]

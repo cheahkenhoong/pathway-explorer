@@ -1,0 +1,200 @@
+[
+  {
+    "id": "medicine",
+    "name": "Medicine",
+    "typical_award": "MBBS/MD",
+    "regulated": true
+  },
+  {
+    "id": "dentistry",
+    "name": "Dentistry",
+    "typical_award": "BDS",
+    "regulated": true
+  },
+  {
+    "id": "health",
+    "name": "Health Sciences",
+    "typical_award": "Biomed/Nutrition/Physio",
+    "regulated": false
+  },
+  {
+    "id": "psychology",
+    "name": "Psychology",
+    "typical_award": "Psychology",
+    "regulated": false
+  },
+  {
+    "id": "pharmacy",
+    "name": "Pharmacy",
+    "typical_award": "BPharm",
+    "regulated": true
+  },
+  {
+    "id": "nursing",
+    "name": "Nursing",
+    "typical_award": "Nursing",
+    "regulated": true
+  },
+  {
+    "id": "law",
+    "name": "Law",
+    "typical_award": "LLB",
+    "regulated": true
+  },
+  {
+    "id": "engineering",
+    "name": "Engineering (General)",
+    "typical_award": "BEng",
+    "regulated": true
+  },
+  {
+    "id": "mech_eng",
+    "name": "Mechanical Engineering",
+    "typical_award": "BEng",
+    "regulated": true
+  },
+  {
+    "id": "ee_eng",
+    "name": "Electrical & Electronic Engineering",
+    "typical_award": "BEng",
+    "regulated": true
+  },
+  {
+    "id": "civil_eng",
+    "name": "Civil Engineering",
+    "typical_award": "BEng",
+    "regulated": true
+  },
+  {
+    "id": "architecture",
+    "name": "Architecture",
+    "typical_award": "BSc/BArch",
+    "regulated": true
+  },
+  {
+    "id": "accounting",
+    "name": "Accounting",
+    "typical_award": "BAcc",
+    "regulated": true
+  },
+  {
+    "id": "acca",
+    "name": "ACCA (Chartered Certified Accountant)",
+    "typical_award": "ACCA",
+    "regulated": true
+  },
+  {
+    "id": "compsci",
+    "name": "Computer Science",
+    "typical_award": "BSc CS",
+    "regulated": false
+  },
+  {
+    "id": "cyber",
+    "name": "Cyber Security",
+    "typical_award": "BSc Cyber",
+    "regulated": false
+  },
+  {
+    "id": "ai",
+    "name": "Artificial Intelligence",
+    "typical_award": "BSc AI",
+    "regulated": false
+  },
+  {
+    "id": "business",
+    "name": "Business",
+    "typical_award": "BBA",
+    "regulated": false
+  },
+  {
+    "id": "arts",
+    "name": "Arts, Design & Media",
+    "typical_award": "BA/BDes",
+    "regulated": false
+  },
+  {
+    "id": "hospitality",
+    "name": "Hospitality & Hotel Management",
+    "typical_award": "BSc/BA Hospitality Mgmt",
+    "regulated": false
+  },
+  {
+    "id": "culinary",
+    "name": "Culinary Arts",
+    "typical_award": "Dip/BA Culinary Arts",
+    "regulated": false
+  },
+  {
+    "id": "logistics",
+    "name": "Logistics & Supply Chain",
+    "typical_award": "BSc/BBA Logistics",
+    "regulated": false
+  },
+  {
+    "id": "vetmed",
+    "name": "Veterinary Medicine",
+    "typical_award": "DVM",
+    "regulated": true
+  },
+  {
+    "id": "biomed",
+    "name": "Biomedical Science",
+    "typical_award": "BSc Biomed Sci",
+    "regulated": false
+  },
+  {
+    "id": "biotech",
+    "name": "Biotechnology",
+    "typical_award": "BSc Biotech",
+    "regulated": false
+  },
+  {
+    "id": "mls",
+    "name": "Medical Laboratory Science",
+    "typical_award": "BSc MLS",
+    "regulated": true
+  },
+  {
+    "id": "physio",
+    "name": "Physiotherapy",
+    "typical_award": "BSc Physio",
+    "regulated": true
+  },
+  {
+    "id": "datasci",
+    "name": "Data Science",
+    "typical_award": "BSc Data Science",
+    "regulated": false
+  },
+  {
+    "id": "actuarial",
+    "name": "Actuarial Science",
+    "typical_award": "BSc Actuarial Sci",
+    "regulated": false
+  },
+  {
+    "id": "qs",
+    "name": "Quantity Surveying",
+    "typical_award": "BSc/BQS",
+    "regulated": true
+  },
+  {
+    "id": "economics",
+    "name": "Economics",
+    "typical_award": "BEcons",
+    "regulated": false
+  },
+  {
+    "id": "education",
+    "name": "Education",
+    "typical_award": "BEd",
+    "regulated": true
+  },
+  {
+    "id": "ece",
+    "name": "Early Childhood Education",
+    "typical_award": "BEd (ECE)",
+    "regulated": true
+  }
+]

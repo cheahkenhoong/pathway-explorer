@@ -1,0 +1,97 @@
+{
+  "source": "PTPTN_Eligibility_Rules_and_Loan_Amounts_2026.xlsx",
+  "notes": [
+    "All amounts are annual RM figures — the app multiplies by the programme's rounded number of years for a total-programme estimate.",
+    "Do not assume every programme at an IPTA/IPTS is PTPTN-approved; check the exact programme.",
+    "Gross parent/guardian income minus RM250 per dependant must be <= RM50,000 (basic eligibility) — separate from the RM8,000 funding-tier test.",
+    "STR status determines the maximum (100%) funding tier under current PTPTN rules.",
+    "IPTS MBBS has a special RM50,000 maximum annual category.",
+    "IPTS Pharmacy, Dentistry and Health Sciences have a separate higher loan category.",
+    "PTPTN also requires: Malaysian citizenship, age <= 45, no existing PTPTN debt with an APH, admission meeting KPT/MQA entry requirements, programme approved/registered with PTPTN, >=1 semester remaining, and an SSPN account — this simulation checks family-income tier and programme/study-level eligibility only.",
+    "Biasiswa Anak eKasih (BAeK) 2026 is a separate initiative (IPTA full-time Diploma/Bachelor's + eKasih poverty classification) and is not modelled here."
+  ],
+  "income": {
+    "deductionPerDependantMYR": 250,
+    "adjustedIncomeCeilingMYR": 50000,
+    "fundingTierThresholdMYR": 8000
+  },
+  "loanTables": {
+    "IPTA": {
+      "foundation": null,
+      "diploma": {
+        "max": 4750,
+        "tier75": 3560,
+        "tier50": 2380
+      },
+      "diploma_health": null,
+      "bachelor_science": {
+        "max": 6650,
+        "tier75": 4990,
+        "tier50": 3330
+      },
+      "bachelor_arts": {
+        "max": 6180,
+        "tier75": 4630,
+        "tier50": 3090
+      },
+      "bachelor_health": null,
+      "bachelor_medicine": null,
+      "masters": {
+        "max": 9500,
+        "tier75": 7130,
+        "tier50": 4750
+      },
+      "phd": {
+        "max": 24700,
+        "tier75": 18530,
+        "tier50": 12350
+      }
+    },
+    "IPTS": {
+      "foundation": {
+        "max": 6800,
+        "tier75": 5100,
+        "tier50": 3400
+      },
+      "diploma": {
+        "max": 6800,
+        "tier75": 5100,
+        "tier50": 3400
+      },
+      "diploma_health": {
+        "max": 12750,
+        "tier75": 9560,
+        "tier50": 6380
+      },
+      "bachelor_science": {
+        "max": 14030,
+        "tier75": 10520,
+        "tier50": 7010
+      },
+      "bachelor_arts": {
+        "max": 13600,
+        "tier75": 10200,
+        "tier50": 6800
+      },
+      "bachelor_health": {
+        "max": 17000,
+        "tier75": 12750,
+        "tier50": 8500
+      },
+      "bachelor_medicine": {
+        "max": 50000,
+        "tier75": 37500,
+        "tier50": 30000
+      },
+      "masters": null,
+      "phd": null
+    }
+  },
+  "foundationIptsWhitelistInstitutionIds": [
+    "utar",
+    "inti",
+    "unitar",
+    "mmu"
+  ],
+  "foundationIptsWhitelistNote": "XMUM (Xiamen University Malaysia) also offers Foundation, but its PTPTN listing is not verified, so it is treated as not funded until confirmed."
+}

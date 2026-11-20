@@ -1,0 +1,136 @@
+import { useWorkingPathway } from '../../graph/store';
+import { activePathwayChildId, chainFromTop, defaultPathwayLabel, ownPathwayCount } from '../../graph/pathwayBranches';
+import { stageTypeLabel } from '../../graph/buildSavedPathwaySnapshot';
+import type { PathwayActions } from '../../hooks/useGraphState';
+import { AddNextStepMenu } from '../graph/AddNextStepMenu';
+import { TransferBuilderSlot } from '../graph/TransferBuilderSlot';
+import { MobileJourneyHeader } from './MobileJourneyHeader';
+import { MobileStageCard } from './MobileStageCard';
+
+const COUNTRY_LONG = {
+  MY: 'Malaysia',
+  UK: 'United Kingdom',
+  AU: 'Australia',
+} as const;
+
+const PIN = (
+  <svg
+    width="18"
+    height="18"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.4"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M12 21s7-6.2 7-11a7 7 0 00-14 0c0 4.8 7 11 7 11z" />
+    <circle cx="12" cy="10" r="2.5" />
+  </svg>
+);
+const PLUS = (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+/** Bachelor's level and onwards: recommended pathways no longer apply (same rule as the desktop canvas). */
+function isBachelorOrBeyond(graphNodeId: string): boolean {
+  return /^(uk-|au-)?(degree|master|phd)-/.test(graphNodeId) || graphNodeId.startsWith('transfer-') || graphNodeId.startsWith('synth-');
+}
+
+/**
+ * The mobile "Your journey" screen (handoff mock-up Main.dc.html): the pinned pathway chips + Discover More tray, then a
+ * vertical timeline: the starting point, one card per stage of the pathway on show, and "Add next stage". Everything comes
+ * from the same pathway tree and actions as the desktop canvas.
+ */
+export function MobileJourney({
+  actions,
+  onOpenStartingPoint,
+  onOpenRecommended,
+  onApply,
+  workspace,
+}: {
+  actions: PathwayActions;
+  workspace: 'student' | 'counsellor';
+  onOpenStartingPoint: () => void;
+  onOpenRecommended: () => void;
+  onApply: () => void;
+}) {
+  const pathway = useWorkingPathway();
+  const index = actions.index;
+  const root = pathway.nodes[pathway.rootId];
+  const rootGraphNode = root ? index.graph.nodes[root.graphNodeId] : undefined;
+  const rootLabel = rootGraphNode ? stageTypeLabel(rootGraphNode) : '';
+  const activeTopId = activePathwayChildId(pathway);
+  const chain = activeTopId ? chainFromTop(pathway, activeTopId) : [];
+  const last = chain.at(-1) ?? root;
+  const lastGraphNode = last ? index.graph.nodes[last.graphNodeId] : undefined;
+
+  return (
+    <div className="m-journey">
+      <MobileJourneyHeader pathway={pathway} index={index} actions={actions} workspace={workspace} onApply={onApply} />
+      <div className="m-timeline">
+        <div className="m-stage">
+          <div className="m-rail">
+            <div className="m-rail__marker m-rail__marker--start">{PIN}</div>
+            <div className="m-rail__line" />
+          </div>
+          <div className="m-stage__body">
+            <div className="m-start-card">
+              <div className="m-start-card__text">
+                <div className="m-start-card__kicker">STARTING POINT</div>
+                <div className="m-start-card__name">{rootGraphNode?.name ?? 'Start'}</div>
+                <div className="m-start-card__sub">
+                  {rootGraphNode
+                    ? `${COUNTRY_LONG[rootGraphNode.countryDestination]} · ${rootLabel === 'Qualification' ? 'Your starting qualification' : rootLabel}`
+                    : ''}
+                </div>
+              </div>
+              <button type="button" className="m-start-card__change" onClick={onOpenStartingPoint}>
+                Change
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {chain.length === 0 && (
+          <div className="m-stage">
+            <div className="m-rail">
+              <div className="m-rail__line" />
+            </div>
+            <div className="m-stage__body">
+              <div className="m-empty-hint">
+                <strong>{activeTopId ? 'This pathway' : `${defaultPathwayLabel(ownPathwayCount(pathway) + 1)} starts empty.`}</strong> Add your first stage
+                below, or copy a pathway you&apos;ve already built.
+              </div>
+            </div>
+          </div>
+        )}
+
+        {chain.map((node) => (
+          <MobileStageCard key={node.id} treeNodeId={node.id} pathway={pathway} index={index} actions={actions} />
+        ))}
+
+        {last && (
+          <div className="m-stage m-stage--add">
+            <div className="m-rail">
+              <div className="m-rail__marker m-rail__marker--add">{PLUS}</div>
+            </div>
+            <div className="m-stage__body m-add-row">
+              <AddNextStepMenu
+                options={actions.nextStepsFor(last.id)}
+                index={index}
+                onPick={(option, institutionId, courseId) => actions.expand(last.id, option, institutionId, courseId)}
+                label="Add next stage"
+                onRecommended={lastGraphNode && isBachelorOrBeyond(lastGraphNode.id) ? undefined : onOpenRecommended}
+              />
+              {last !== root && lastGraphNode && <TransferBuilderSlot treeNode={last} graphNode={lastGraphNode} index={index} actions={actions} />}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

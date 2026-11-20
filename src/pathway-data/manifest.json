@@ -1,0 +1,30 @@
+{
+  "data_version": "2026-08-14",
+  "generated_for": "Interactive Education Pathway module",
+  "currency": "MYR (RM)",
+  "fee_basis": "Malaysian student, indicative midpoint of researched ranges",
+  "levels": [
+    "foundation",
+    "diploma",
+    "degree",
+    "master",
+    "phd"
+  ],
+  "files": {
+    "universities.json": "25 unis + MCKL + MMU + XMUM: id,name,sector,scholarship_profile,schemes",
+    "fields.json": "32 fields of study",
+    "fees.json": "field->uni->level: {fee{value_rm,status,note},duration,course_name}",
+    "preu_programmes.json": "pre-U catalog + provider availability",
+    "entry_rules.json": "machine-checkable entry pre-reqs per field",
+    "scholarships.json": "tier system, waiver%, cross-qualification equivalence",
+    "durations.json": "per-field level durations"
+  },
+  "status_values": {
+    "ok": "has value",
+    "na": "not offered",
+    "unknown": "offered-status/fee unclear (also covers genuinely variable specialty fees)",
+    "subsidised": "public subsidised rate",
+    "descriptive": "non-numeric",
+    "floor": "value is a minimum (RMx+)"
+  }
+}

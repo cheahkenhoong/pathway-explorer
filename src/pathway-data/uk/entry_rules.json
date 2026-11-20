@@ -1,0 +1,67 @@
+{
+  "foundation_route": {
+    "from": [
+      "SPM",
+      "IGCSE/O-Level",
+      "IB MYP"
+    ],
+    "SPM": "5 credits (C+) incl. English & Maths",
+    "IGCSE": "5 subjects A*-C incl. English & Maths",
+    "IB_MYP": "Completion with good grades (Year 11 equiv)",
+    "english": "IELTS UKVI 4.5-5.5",
+    "progression": "60-70% to Year 1 of degree",
+    "note": "Oxbridge do NOT run foundation years"
+  },
+  "direct_degree": {
+    "A-Level": {
+      "typical": "BBB-ABB",
+      "competitive": "AAA"
+    },
+    "STPM": {
+      "typical": "BBB-ABB (=A-Level)",
+      "competitive": "AAA incl. required subjects"
+    },
+    "IBDP": {
+      "typical": "28-34 pts",
+      "competitive": "36-40+ pts"
+    },
+    "UEC": {
+      "typical": "AABBB-ABBBB (best 5)",
+      "competitive": "AAAAB/5xA1",
+      "note": "UEC English not accepted for proficiency"
+    },
+    "SACE/AUSMAT": {
+      "typical": "ATAR 80-90",
+      "competitive": "ATAR 93-95+"
+    },
+    "Malaysian_Diploma": {
+      "typical": "Direct to Year 2 (advanced standing)",
+      "competitive": "GPA 3.3-3.5"
+    },
+    "Malaysian_Degree": {
+      "typical": "Transfer Yr1/2 with credit (case-by-case)"
+    },
+    "english": "IELTS 6.0-6.5 (7.0+ Medicine/Law)"
+  },
+  "postgraduate": {
+    "masters_competitive": {
+      "uk": "2:1",
+      "cgpa": "3.30-3.50"
+    },
+    "masters_standard": {
+      "uk": "2:2",
+      "cgpa": "2.70-3.00"
+    },
+    "phd": {
+      "needs": "relevant Master's (merit/distinction) + proposal + supervisor",
+      "cgpa": "3.30+"
+    },
+    "english": "IELTS 6.5-7.0",
+    "classification_to_cgpa": {
+      "First": "3.67-4.00",
+      "2:1": "3.30-3.66",
+      "2:2": "2.70-3.29",
+      "Third": "2.00-2.69"
+    }
+  }
+}

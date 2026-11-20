@@ -1,0 +1,27 @@
+{
+  "country": "United Kingdom (for Malaysian students)",
+  "currency_primary": "GBP",
+  "currency_secondary": "MYR (RM)",
+  "fx_rate_simulation": 5.6,
+  "data_version": "2025.1",
+  "fee_basis": "International student, annual fee x duration, indicative banded + anchored",
+  "fields_count": 32,
+  "universities_count": 44,
+  "routes": [
+    "UK Foundation Year",
+    "Direct degree (Malaysian pre-U)",
+    "Diploma->Year2",
+    "Degree transfer",
+    "Postgraduate (Master's/PhD)"
+  ],
+  "files": {
+    "fees.json": "UG field->uni->{annual_gbp,total_gbp,total_rm,scholarship_pct,net_total_rm,programme,offered}",
+    "universities.json": "44 unis: name,group,fee_tier,russell_group,scholarship_policy",
+    "fields.json": "32 fields",
+    "foundation.json": "IFY per uni",
+    "postgraduate.json": "Master's & PhD fees per uni",
+    "entry_rules.json": "entry reqs from Malaysian quals (foundation/direct/PG)",
+    "scholarships.json": "RG=none, others 5-10%"
+  },
+  "note": "Fees indicative (banded by tier + anchors). Vet/Medicine limited to real schools. See SPEC_UK.md."
+}

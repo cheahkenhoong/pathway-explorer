@@ -1,0 +1,10 @@
+{
+  "rule": "Russell Group = none; all others = 5-10% tuition waiver (fixed per uni per field)",
+  "russell_group_waiver": 0,
+  "other_waiver_range": [
+    5,
+    10
+  ],
+  "applies_to": "tuition",
+  "note": "Simulation rule per project spec, not actual university scholarship schemes."
+}

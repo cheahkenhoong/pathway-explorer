@@ -1,0 +1,310 @@
+[
+  {
+    "field": "Medicine",
+    "spm": "Biology + Chemistry + Physics OR Mathematics",
+    "igcse": "Biology + Chemistry + Physics OR Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Dentistry",
+    "spm": "Biology + Chemistry + Physics OR Mathematics",
+    "igcse": "Biology + Chemistry + Physics OR Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Pharmacy",
+    "spm": "Biology + Chemistry + Physics OR Mathematics; Chemistry especially important",
+    "igcse": "Biology + Chemistry + Physics OR Mathematics; Chemistry especially important",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Veterinary Medicine",
+    "spm": "Biology + Chemistry; Mathematics/Physics strongly relevant",
+    "igcse": "Biology + Chemistry; Mathematics/Physics strongly relevant",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Biomedical Science",
+    "spm": "Biology + Chemistry + Physics/Mathematics",
+    "igcse": "Biology + Chemistry + Physics/Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Biotechnology",
+    "spm": "Biology + Chemistry + Mathematics/Physics",
+    "igcse": "Biology + Chemistry + Mathematics/Physics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Medical Laboratory Science",
+    "spm": "Biology + Chemistry + Physics/Mathematics",
+    "igcse": "Biology + Chemistry + Physics/Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Physiotherapy",
+    "spm": "Biology/Science + Mathematics",
+    "igcse": "Biology/Science + Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Occupational Therapy",
+    "spm": "Biology/Science + Mathematics",
+    "igcse": "Biology/Science + Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Nursing",
+    "spm": "Science; Biology/Chemistry/Physics as required + Mathematics",
+    "igcse": "Science; Biology/Chemistry/Physics as required + Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Radiography / Medical Imaging",
+    "spm": "Physics + Mathematics + Science",
+    "igcse": "Physics + Mathematics + Science",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Engineering",
+    "spm": "Mathematics + Physics/Science; Additional Mathematics commonly relevant",
+    "igcse": "Mathematics + Physics/Science; Additional Mathematics commonly relevant",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Chemical Engineering",
+    "spm": "Mathematics + Chemistry + Physics/Science",
+    "igcse": "Mathematics + Chemistry + Physics/Science",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Computer Engineering",
+    "spm": "Mathematics/Additional Mathematics + Physics/Science",
+    "igcse": "Mathematics/Additional Mathematics + Physics/Science",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Computer Science",
+    "spm": "Additional Mathematics OR Mathematics + Science/Technology/Engineering subject",
+    "igcse": "Additional Mathematics OR Mathematics + Science/Technology/Engineering subject",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Data Science",
+    "spm": "Additional Mathematics OR Mathematics + Science/Technology/Engineering subject",
+    "igcse": "Additional Mathematics OR Mathematics + Science/Technology/Engineering subject",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Statistics",
+    "spm": "Strong Mathematics/Additional Mathematics",
+    "igcse": "Strong Mathematics/Additional Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Actuarial Science",
+    "spm": "Strong Mathematics/Additional Mathematics",
+    "igcse": "Strong Mathematics/Additional Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Architecture",
+    "spm": "Mathematics; relevant science/design useful",
+    "igcse": "Mathematics; relevant science/design useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Quantity Surveying",
+    "spm": "Mathematics; technical/science useful",
+    "igcse": "Mathematics; technical/science useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Building Surveying",
+    "spm": "Mathematics; science/technical useful",
+    "igcse": "Mathematics; science/technical useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Geomatics / Land Surveying",
+    "spm": "Mathematics; Physics/Science useful",
+    "igcse": "Mathematics; Physics/Science useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Accounting",
+    "spm": "Mathematics; English; Accounting/Economics useful",
+    "igcse": "Mathematics; English; Accounting/Economics useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Economics",
+    "spm": "Mathematics recommended; stronger Maths for quantitative programmes",
+    "igcse": "Mathematics recommended; stronger Maths for quantitative programmes",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Law",
+    "spm": "English/language competency; no universal science prerequisite",
+    "igcse": "English/language competency; no universal science prerequisite",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Psychology",
+    "spm": "Mathematics + Biology/Physics/Chemistry/General Science/Applied Science where required",
+    "igcse": "Mathematics + Biology/Physics/Chemistry/General Science/Applied Science where required",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Education (Science)",
+    "spm": "Relevant science subject(s)",
+    "igcse": "Relevant science subject(s)",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Education (Maths)",
+    "spm": "Mathematics",
+    "igcse": "Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Pure Physics",
+    "spm": "Physics + Mathematics",
+    "igcse": "Physics + Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Pure Chemistry",
+    "spm": "Chemistry + Mathematics; Physics useful",
+    "igcse": "Chemistry + Mathematics; Physics useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Pure Biology",
+    "spm": "Biology + Chemistry; Mathematics/Physics useful",
+    "igcse": "Biology + Chemistry; Mathematics/Physics useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Environmental Science",
+    "spm": "Science; Biology/Chemistry/Physics/Mathematics relevant",
+    "igcse": "Science; Biology/Chemistry/Physics/Mathematics relevant",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Health Sciences",
+    "spm": "Biology + Chemistry + Physics/Mathematics",
+    "igcse": "Biology + Chemistry + Physics/Mathematics",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Civil Engineering",
+    "spm": "Mathematics + Physics/Science",
+    "igcse": "Mathematics + Physics/Science",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Mechanical Engineering",
+    "spm": "Mathematics + Physics/Science",
+    "igcse": "Mathematics + Physics/Science",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Electrical & Electronics Engineering",
+    "spm": "Mathematics + Physics/Science",
+    "igcse": "Mathematics + Physics/Science",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Cyber Security",
+    "spm": "Additional Mathematics OR Mathematics + Science/Technology/Engineering subject",
+    "igcse": "Additional Mathematics OR Mathematics + Science/Technology/Engineering subject",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Artificial Intelligence",
+    "spm": "Mathematics/Additional Mathematics + science/technology/engineering subject",
+    "igcse": "Mathematics/Additional Mathematics + science/technology/engineering subject",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Business",
+    "spm": "Mathematics and English may be required by specific business standards",
+    "igcse": "Mathematics and English may be required by specific business standards",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Arts, Design and Media",
+    "spm": "Relevant arts/design subjects useful; portfolio/drawing/interview may apply",
+    "igcse": "Relevant arts/design subjects useful; portfolio/drawing/interview may apply",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Hospitality",
+    "spm": "No universal science prerequisite",
+    "igcse": "No universal science prerequisite",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Culinary Arts",
+    "spm": "No universal science prerequisite; food-related subjects useful",
+    "igcse": "No universal science prerequisite; food-related subjects useful",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Logistics and Supply Chain Management",
+    "spm": "Mathematics/English may be relevant",
+    "igcse": "Mathematics/English may be relevant",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  },
+  {
+    "field": "Early Childhood Education",
+    "spm": "No universal science prerequisite; language competency relevant",
+    "igcse": "No universal science prerequisite; language competency relevant",
+    "ibMyp": "Readiness in relevant MYP subject groups; not direct degree entry",
+    "purpose": "Preserve future degree route"
+  }
+]

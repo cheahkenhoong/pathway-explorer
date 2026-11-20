@@ -1,0 +1,1448 @@
+/*
+ * The mobile "Your journey" screen, built to the handoff mock-up (Main.dc.html + SPEC.md section 1 tokens).
+ * Everything is scoped to :root[data-view='mobile'] like mobile.css, so desktop is untouched.
+ */
+
+:root[data-view='mobile'] {
+  --m-col-left: max(0px, calc((100vw - 430px) / 2));
+  --m-red: #b52436;
+  --m-red-dark: #8f1a2a;
+  --m-red-tint: #fde8eb;
+  --m-purple: #6d3bff;
+  --m-purple-deep: #4a21c9;
+  --m-purple-link: #5b2ee0;
+  --m-purple-tint: #efeaff;
+  --m-tray: #f4f0ff;
+  --m-green: #0f9d63;
+  --m-green-dark: #0b7a4c;
+  --m-green-tint: #e0f4ea;
+  --m-ink: #16151a;
+  --m-body: #3f3d45;
+  --m-muted: #6b6875;
+  --m-disabled: #8a8794;
+  --m-page: #f6f4f8;
+  --m-line: #e6e3ec;
+  --m-line-soft: #eceaf1;
+  --m-appbar-h: 64px;
+  color-scheme: light;
+}
+
+:root[data-view='mobile'] body,
+:root[data-view='mobile'] .app-shell {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+:root[data-view='mobile'] .app-shell {
+  background: var(--m-page);
+  color: var(--m-body);
+}
+
+/* The page itself scrolls (not the canvas), so the pathway bar and tray can stick under the app bar. */
+:root[data-view='mobile'] .app-main__canvas-column,
+:root[data-view='mobile'] .graph-canvas.graph-canvas--mobile {
+  overflow: visible;
+}
+
+:root[data-view='mobile'] .graph-canvas.graph-canvas--mobile {
+  padding: 0 0 120px;
+}
+
+/* Desktop-only furniture: the apply line (replaced by the floating bar) and the floating round buttons. */
+:root[data-view='mobile'] .app-main__apply-case,
+:root[data-view='mobile'] .share-menu--floating,
+:root[data-view='mobile'] .apply-promo-trigger {
+  display: none;
+}
+
+:root[data-view='mobile'] .app-main__apply-line {
+  padding: 8px 16px 0;
+  justify-content: center;
+}
+
+/* ---- App bar subtitle ---- */
+
+:root[data-view='mobile'] .app-shell__title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-view='mobile'] .app-shell__title-wrap .app-shell__title--mobile {
+  display: block;
+  line-height: 1.15;
+}
+
+:root[data-view='mobile'] .app-shell__subtitle {
+  display: block;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---- Pinned header: pathway chips + Discover More tray ---- */
+
+:root[data-view='mobile'] .m-journey-header {
+  position: sticky;
+  top: var(--m-appbar-h);
+  z-index: 50;
+}
+
+:root[data-view='mobile'] .m-pathbar {
+  background: #fff;
+  padding: 10px 12px 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:root[data-view='mobile'] .m-pathbar__chips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:root[data-view='mobile'] .m-pathbar__chips::-webkit-scrollbar,
+:root[data-view='mobile'] .m-tray__track::-webkit-scrollbar {
+  display: none;
+}
+
+:root[data-view='mobile'] .m-chip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  border-radius: 22px;
+  border: 2px solid var(--m-red);
+  background: #fff;
+}
+
+:root[data-view='mobile'] .m-chip--on {
+  border-color: var(--m-red);
+  background: var(--m-purple-tint);
+}
+
+:root[data-view='mobile'] .m-chip__label {
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--m-body);
+  white-space: nowrap;
+}
+
+:root[data-view='mobile'] .m-chip--on .m-chip__label {
+  color: var(--m-purple-deep);
+}
+
+:root[data-view='mobile'] .m-chip__close {
+  width: 40px;
+  height: 44px;
+  margin-left: -4px;
+  border: 0;
+  background: none;
+  color: var(--m-purple-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-view='mobile'] .m-chip-add {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px dashed #9b8bd6;
+  background: #fff;
+  color: var(--m-purple-link);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+:root[data-view='mobile'] .m-tray {
+  position: relative;
+  background: var(--m-tray);
+  border-top: 1.5px solid var(--m-purple);
+  border-bottom: 1px solid #e0d8f7;
+}
+
+:root[data-view='mobile'] .m-tray__notch {
+  position: absolute;
+  top: -8px;
+  width: 14px;
+  height: 14px;
+  background: var(--m-tray);
+  border-top: 1.5px solid var(--m-purple);
+  border-left: 1.5px solid var(--m-purple);
+  border-radius: 3px 0 0 0;
+  transform: rotate(45deg);
+  transition: left 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
+  z-index: 3;
+}
+
+:root[data-view='mobile'] .m-tray__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  color: var(--m-muted);
+}
+
+:root[data-view='mobile'] .m-tray__name {
+  color: var(--m-purple-deep);
+}
+
+:root[data-view='mobile'] .m-tray__track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 16px;
+  padding: 6px 16px 10px;
+  cursor: grab;
+  scrollbar-width: none;
+}
+
+:root[data-view='mobile'] .m-tile {
+  flex: none;
+  scroll-snap-align: start;
+  width: 156px;
+  min-height: 48px;
+  padding: 7px 10px;
+  border-radius: 14px;
+  border: 1px solid #e2dbf6;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-align: left;
+  user-select: none;
+}
+
+:root[data-view='mobile'] .m-tile__icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-view='mobile'] .m-tile__label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--m-ink);
+  line-height: 1.2;
+}
+
+:root[data-view='mobile'] .m-tile--counsellor {
+  border-color: var(--m-green-dark);
+  background: var(--m-green-dark);
+  box-shadow: 0 3px 10px rgba(11, 122, 76, 0.35);
+}
+
+:root[data-view='mobile'] .m-tile--counsellor .m-tile__icon {
+  background: #fff;
+  color: var(--m-green-dark);
+}
+
+:root[data-view='mobile'] .m-tile--counsellor .m-tile__icon:has(.m-tile__photo) {
+  width: 32px;
+  height: 32px;
+  margin: -1px 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+:root[data-view='mobile'] .m-tile__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+:root[data-view='mobile'] .m-tile--counsellor .m-tile__label {
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-tile--life .m-tile__icon {
+  background: #f6a73c;
+}
+
+:root[data-view='mobile'] .m-tile--info .m-tile__icon {
+  background: #d1425a;
+}
+
+:root[data-view='mobile'] .m-tile--cost .m-tile__icon {
+  background: #3b5bdb;
+}
+
+:root[data-view='mobile'] .m-tile--compare .m-tile__icon {
+  background: var(--m-purple);
+}
+
+:root[data-view='mobile'] .m-tray__fade {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 56px;
+  height: 62px;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(244, 240, 255, 0), var(--m-tray) 85%);
+}
+
+:root[data-view='mobile'] .m-tray__arrow {
+  position: absolute;
+  bottom: 15px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e0dce9;
+  background: #fff;
+  color: var(--m-purple-deep);
+  box-shadow: 0 2px 8px rgba(40, 30, 70, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+:root[data-view='mobile'] .m-tray__arrow--left {
+  left: 6px;
+}
+
+:root[data-view='mobile'] .m-tray__arrow--right {
+  right: 6px;
+}
+
+:root[data-view='mobile'] .m-tray__hint {
+  padding: 0 16px 10px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8a5a00;
+}
+
+/* The real buttons behind the tiles/steps: kept mounted (they own the pop-ups) but out of sight. Fixed pop-ups inside
+ * still show, because overflow only clips what it contains. */
+:root[data-view='mobile'] .m-hidden-host {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---- Timeline ---- */
+
+:root[data-view='mobile'] .m-timeline {
+  padding: 18px 16px 0;
+}
+
+:root[data-view='mobile'] .m-stage {
+  display: flex;
+  gap: 12px;
+}
+
+:root[data-view='mobile'] .m-rail {
+  width: 40px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+:root[data-view='mobile'] .m-rail__marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--m-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(181, 36, 54, 0.35);
+}
+
+:root[data-view='mobile'] .m-rail__marker--start {
+  background: #fff;
+  border: 3px solid var(--m-purple);
+  color: var(--m-purple);
+  box-shadow: none;
+}
+
+:root[data-view='mobile'] .m-rail__marker--add {
+  background: #fff;
+  border: 2px dashed #9b8bd6;
+  color: var(--m-purple);
+  box-shadow: none;
+}
+
+:root[data-view='mobile'] .m-rail__line {
+  flex: 1;
+  width: 2px;
+  min-height: 16px;
+  background: #d9d3e8;
+}
+
+:root[data-view='mobile'] .m-stage__body {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 16px;
+}
+
+:root[data-view='mobile'] .m-stage--add .m-stage__body {
+  padding-bottom: 0;
+}
+
+:root[data-view='mobile'] .m-start-card {
+  background: #fff;
+  border: 1px solid var(--m-line);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:root[data-view='mobile'] .m-start-card__text {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-view='mobile'] .m-start-card__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--m-muted);
+}
+
+:root[data-view='mobile'] .m-start-card__name {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--m-ink);
+  letter-spacing: -0.01em;
+}
+
+:root[data-view='mobile'] .m-start-card__sub {
+  font-size: 13px;
+  color: var(--m-muted);
+  font-weight: 500;
+}
+
+:root[data-view='mobile'] .m-start-card__change {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--m-purple-link);
+}
+
+:root[data-view='mobile'] .m-empty-hint {
+  padding: 14px;
+  border-radius: 18px;
+  background: #f4f1fb;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--m-body);
+  font-weight: 500;
+}
+
+:root[data-view='mobile'] .m-empty-hint strong {
+  color: var(--m-ink);
+}
+
+:root[data-view='mobile'] .m-abroad-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--m-red-tint);
+  color: var(--m-red-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ---- Stage card ---- */
+
+:root[data-view='mobile'] .m-card {
+  background: #fff;
+  border: 1px solid var(--m-line);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(40, 30, 70, 0.08);
+}
+
+:root[data-view='mobile'] .m-card--pending {
+  border: 2px dashed #b9b2cf;
+}
+
+:root[data-view='mobile'] .m-card__banner {
+  height: 176px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #25356b 0%, #5b2ee0 62%, #b52436 130%) center / cover;
+}
+
+:root[data-view='mobile'] .m-card__banner--pending {
+  background: repeating-linear-gradient(135deg, #ebe8f2 0 12px, #f3f1f8 12px 24px);
+}
+
+:root[data-view='mobile'] .m-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root[data-view='mobile'] .m-card__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(22, 21, 26, 0.28) 0%, rgba(22, 21, 26, 0) 38%, rgba(22, 21, 26, 0.7) 100%);
+}
+
+:root[data-view='mobile'] .m-card__open {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+:root[data-view='mobile'] .m-card__tags,
+:root[data-view='mobile'] .m-pill,
+:root[data-view='mobile'] .m-card__uni,
+:root[data-view='mobile'] .m-card__cue {
+  pointer-events: none;
+}
+
+:root[data-view='mobile'] .m-card__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1c1b22;
+  font-size: 24px;
+  line-height: 1;
+  padding: 0 0 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-view='mobile'] .m-card__arrow--prev {
+  left: 8px;
+}
+
+:root[data-view='mobile'] .m-card__arrow--next {
+  right: 8px;
+}
+
+:root[data-view='mobile'] .m-card__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52px;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+:root[data-view='mobile'] .m-card__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+:root[data-view='mobile'] .m-card__dot--on {
+  background: #fff;
+}
+
+:root[data-view='mobile'] .m-card__cue {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--m-purple-deep);
+  font-size: 11.5px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-view='mobile'] .m-card__tags {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+:root[data-view='mobile'] .m-tag {
+  padding: 4px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+}
+
+:root[data-view='mobile'] .m-tag--light {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--m-ink);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+:root[data-view='mobile'] .m-tag--dark {
+  background: rgba(22, 21, 26, 0.55);
+  color: #fff;
+  font-weight: 700;
+}
+
+:root[data-view='mobile'] .m-pill {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+:root[data-view='mobile'] .m-pill--green {
+  background: var(--m-green-tint);
+  color: var(--m-green-dark);
+}
+
+:root[data-view='mobile'] .m-pill--grey {
+  background: #ecebf1;
+  color: #4f4c58;
+}
+
+:root[data-view='mobile'] .m-card__uni {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 40px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-view='mobile'] .m-card__banner--pending .m-card__uni {
+  color: #4f4c58;
+  text-shadow: none;
+}
+
+:root[data-view='mobile'] .m-card__content {
+  padding: 14px;
+}
+
+:root[data-view='mobile'] .m-card__title {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--m-ink);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+:root[data-view='mobile'] .m-card__meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+:root[data-view='mobile'] .m-card__duration {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--m-muted);
+}
+
+:root[data-view='mobile'] .m-card__price {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--m-ink);
+}
+
+:root[data-view='mobile'] .m-card__gross {
+  font-size: 13px;
+  color: var(--m-disabled);
+  text-decoration: line-through;
+}
+
+:root[data-view='mobile'] .m-card__saved {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--m-green-dark);
+}
+
+:root[data-view='mobile'] .m-card__steps-head {
+  margin-top: 14px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--m-muted);
+}
+
+:root[data-view='mobile'] .m-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+:root[data-view='mobile'] .m-step {
+  min-height: 54px;
+  border-radius: 14px;
+  padding: 6px 12px 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1.5px solid var(--m-line-soft);
+  text-align: left;
+  width: 100%;
+}
+
+:root[data-view='mobile'] .m-step--current {
+  background: rgba(209, 66, 90, 0.1);
+  border-color: rgba(209, 66, 90, 0.45);
+}
+
+:root[data-view='mobile'] .m-step--done {
+  background: rgba(15, 157, 99, 0.1);
+  border-color: rgba(15, 157, 99, 0.35);
+}
+
+:root[data-view='mobile'] .m-step--partial {
+  background: rgba(179, 134, 27, 0.1);
+  border-color: rgba(179, 134, 27, 0.4);
+}
+
+:root[data-view='mobile'] .m-step--partial .m-step__circle {
+  background: #b3861b;
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-step--partial .m-step__sub,
+:root[data-view='mobile'] .m-step--partial .m-step__right {
+  color: #7a5800;
+}
+
+:root[data-view='mobile'] .m-step:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+:root[data-view='mobile'] .m-step__circle {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  background: #e1deea;
+  color: #5d5a66;
+}
+
+:root[data-view='mobile'] .m-step--done .m-step__circle {
+  background: var(--m-green);
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-step--current .m-step__circle {
+  background: #d1425a;
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-step__text {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-view='mobile'] .m-step__label {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--m-ink);
+  line-height: 1.25;
+}
+
+:root[data-view='mobile'] .m-step--locked .m-step__label {
+  color: var(--m-muted);
+}
+
+:root[data-view='mobile'] .m-step__sub {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-disabled);
+}
+
+:root[data-view='mobile'] .m-step--done .m-step__sub,
+:root[data-view='mobile'] .m-step--done .m-step__right {
+  color: var(--m-green-dark);
+}
+
+:root[data-view='mobile'] .m-step--current .m-step__sub,
+:root[data-view='mobile'] .m-step--current .m-step__right {
+  color: #b3261e;
+}
+
+:root[data-view='mobile'] .m-step__right {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--m-disabled);
+}
+
+:root[data-view='mobile'] .m-card__footer {
+  margin-top: 6px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+:root[data-view='mobile'] .m-card__close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--m-line);
+  background: #fff;
+  color: var(--m-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+:root[data-view='mobile'] .m-card__close:active {
+  background: var(--m-red-tint);
+  border-color: var(--m-red);
+  color: var(--m-red-dark);
+}
+
+/* ---- Add next stage: the existing menu's button, drawn as the mock-up's dashed row ---- */
+
+:root[data-view='mobile'] .m-add-row .add-next-step {
+  display: block;
+  width: 100%;
+}
+
+:root[data-view='mobile'] .m-add-row .add-next-step__trigger {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 16px;
+  border: 2px dashed #9b8bd6;
+  background: #fff;
+  color: var(--m-purple-deep);
+  font-size: 15px;
+  font-weight: 800;
+  text-align: left;
+  padding: 0 16px;
+}
+
+/* ---- Floating Apply bar ---- */
+
+:root[data-view='mobile'] .m-apply-bar {
+  position: fixed;
+  z-index: 55;
+  bottom: 18px;
+  /* Sits to the right of the round counsellor button, inside the phone column. */
+  left: calc(var(--m-col-left) + 72px);
+  width: calc(min(100vw, 430px) - 84px);
+  min-height: 54px;
+  border: 0;
+  border-radius: 27px;
+  background: var(--m-ink);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px 0 6px;
+  box-shadow: 0 8px 22px rgba(22, 21, 26, 0.35);
+  text-align: left;
+}
+
+:root[data-view='mobile'] .m-apply-bar__apply {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 19px;
+  background: var(--m-red);
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 800;
+  font-style: italic;
+}
+
+:root[data-view='mobile'] .m-apply-bar__text {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:root[data-view='mobile'] .m-apply-bar__go {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Small sheets (Add a pathway, Close a pathway) ---- */
+
+:root[data-view='mobile'] .m-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+}
+
+:root[data-view='mobile'] .m-sheet-overlay__scrim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(22, 21, 26, 0.55);
+}
+
+:root[data-view='mobile'] .m-sheet {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  background: #fff;
+  border-radius: 26px 26px 0 0;
+  padding: 10px 16px max(28px, env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 30px rgba(22, 21, 26, 0.25);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+:root[data-view='mobile'] .m-sheet__grab {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d4d0dc;
+  margin: 0 auto 14px;
+}
+
+:root[data-view='mobile'] .m-sheet__title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--m-ink);
+  letter-spacing: -0.01em;
+}
+
+:root[data-view='mobile'] .m-sheet__sub {
+  font-size: 14px;
+  color: var(--m-muted);
+  margin: 2px 0 14px;
+  line-height: 1.45;
+}
+
+:root[data-view='mobile'] .m-sheet__text {
+  font-size: 14px;
+  color: #4f4c58;
+  margin: 6px 0 18px;
+  line-height: 1.5;
+}
+
+:root[data-view='mobile'] .m-sheet__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:root[data-view='mobile'] .m-choice {
+  min-height: 68px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  border: 2px solid var(--m-line);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+
+:root[data-view='mobile'] .m-choice--primary {
+  border-color: var(--m-purple);
+  background: #faf8ff;
+}
+
+:root[data-view='mobile'] .m-choice__icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--m-purple);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-view='mobile'] .m-choice__icon--soft {
+  background: var(--m-purple-tint);
+  color: var(--m-purple-link);
+}
+
+:root[data-view='mobile'] .m-choice__name {
+  display: block;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--m-ink);
+}
+
+:root[data-view='mobile'] .m-choice__note {
+  display: block;
+  font-size: 13px;
+  color: var(--m-muted);
+  font-weight: 500;
+}
+
+:root[data-view='mobile'] .m-btn {
+  width: 100%;
+  border: 0;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+:root[data-view='mobile'] .m-btn--danger {
+  min-height: 54px;
+  border-radius: 27px;
+  background: var(--m-red);
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-btn--quiet {
+  margin-top: 8px;
+  min-height: 50px;
+  border-radius: 25px;
+  background: #f1eff5;
+  color: var(--m-body);
+  font-size: 15px;
+}
+
+/* Save and Share, stacked beside the pathway on show, each with its word so the call to action is obvious. */
+:root[data-view='mobile'] .m-pathbar__actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save,
+:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger {
+  width: auto;
+  min-width: 84px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 17px;
+  border: 1.5px solid var(--m-line);
+  background: #fff;
+  color: var(--m-purple-deep);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  font-size: 0;
+  line-height: 1;
+  box-shadow: none;
+}
+
+:root[data-view='mobile'] .m-pathbar .m-share {
+  position: static;
+}
+
+:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger svg {
+  width: 16px;
+  height: 16px;
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::after,
+:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger::after {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::after {
+  content: 'Save';
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save--saved::after {
+  content: 'Saved';
+}
+
+:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger::after {
+  content: 'Share';
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save--saved {
+  background: var(--m-purple-tint);
+  border-color: var(--m-purple);
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save--saved::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
+}
+
+/* Tray arrows only show when there is something to slide to. */
+:root[data-view='mobile'] .m-tray__arrow[hidden],
+:root[data-view='mobile'] .m-tray__fade[hidden] {
+  display: none;
+}
+
+/* "+ Build a transfer", under Add next stage: a quieter dashed row of the same shape. */
+:root[data-view='mobile'] .m-add-row .transfer-builder {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+:root[data-view='mobile'] .m-add-row .transfer-builder__trigger {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 16px;
+  border: 2px dashed #d9b86a;
+  background: #fff;
+  color: #7a5800;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: left;
+  padding: 0 16px;
+}
+
+:root[data-view='mobile'] .m-add-row .transfer-builder__trigger--disabled {
+  border-color: #d9d5e2;
+  color: var(--m-disabled);
+}
+
+:root[data-view='mobile'] .m-add-row .transfer-builder__disabled-note {
+  margin: 4px 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-muted);
+}
+
+/* A step row that is information only (a transfer's fixed university): not tappable, so no chevron or button look. */
+:root[data-view='mobile'] .m-step--info {
+  background: rgba(15, 157, 99, 0.1);
+  border-color: rgba(15, 157, 99, 0.35);
+  cursor: default;
+}
+
+:root[data-view='mobile'] .m-step--info .m-step__circle {
+  background: var(--m-green);
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-step--info .m-step__sub {
+  color: var(--m-green-dark);
+}
+
+/* ---- The two floating CTAs: Ask Counsellor (Kit's face) and Apply ---- */
+
+:root[data-view='mobile'] .ask-counsellor-menu--floating {
+  position: static;
+  /* A flex item with a z-index makes its own stacking context, which would trap the sheet under the Apply bar. */
+  z-index: auto;
+}
+
+/* Only the round button is fixed (not its wrapper), so the sheet it opens is an ordinary fixed element. */
+:root[data-view='mobile'] .ask-counsellor-menu__trigger--floating {
+  position: fixed;
+  z-index: 55;
+  bottom: 18px;
+  left: calc(var(--m-col-left) + 12px);
+  width: 54px;
+  height: 54px;
+  border: 3px solid #fff;
+  background: var(--m-green-dark);
+  box-shadow: 0 0 0 2px var(--m-green-dark), 0 8px 22px rgba(11, 122, 76, 0.4);
+}
+
+:root[data-view='mobile'] .m-apply-bar__text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 430px) {
+  :root[data-view='mobile'] .m-apply-bar__go {
+    display: none;
+  }
+}
+
+/* ---- Rotating offers inside the mobile Apply bar (words only, no logos) ---- */
+
+:root[data-view='mobile'] .m-apply-bar__text {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+:root[data-view='mobile'] .m-apply-bar__apply {
+  padding: 0 13px;
+  font-size: 14px;
+}
+
+:root[data-view='mobile'] .apply-offer--compact {
+  gap: 8px;
+}
+
+:root[data-view='mobile'] .apply-offer--compact .apply-offer__headline {
+  font-size: 12.5px;
+  color: #fff;
+}
+
+:root[data-view='mobile'] .apply-offer--compact .apply-offer__detail {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* The original "with Uni Enrol when ready" slide: one plain line. */
+:root[data-view='mobile'] .apply-offer--plain .apply-offer__headline {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+:root[data-view='mobile'] .m-card--tappable {
+  cursor: pointer;
+}
+
+:root[data-view='mobile'] .m-card--tappable .m-step,
+:root[data-view='mobile'] .m-card--tappable .m-card__close {
+  cursor: pointer;
+}
+
+/* ---- A more compact pinned top: slimmer app bar, pathway bar and Discover More tray; the tray tucks away while scrolling down ---- */
+
+:root[data-view='mobile'] {
+  --m-appbar-h: 54px;
+}
+
+:root[data-view='mobile'] .app-shell__top-bar--mobile {
+  padding: 8px 12px;
+  padding-top: max(8px, env(safe-area-inset-top));
+  gap: 8px;
+}
+
+:root[data-view='mobile'] .app-shell__logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+:root[data-view='mobile'] .app-shell__title--mobile {
+  font-size: 16px;
+}
+
+:root[data-view='mobile'] .app-shell__subtitle {
+  font-size: 11px;
+}
+
+:root[data-view='mobile'] .view-switch--icon,
+:root[data-view='mobile'] .app-shell__menu-btn {
+  width: 38px;
+  height: 38px;
+}
+
+:root[data-view='mobile'] .m-pathbar {
+  position: relative;
+  z-index: 2;
+  padding: 6px 12px 6px 14px;
+  gap: 6px;
+}
+
+:root[data-view='mobile'] .m-chip,
+:root[data-view='mobile'] .m-chip-add {
+  height: 40px;
+}
+
+:root[data-view='mobile'] .m-chip-add {
+  width: 40px;
+}
+
+:root[data-view='mobile'] .m-chip__label {
+  font-size: 13.5px;
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save,
+:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger {
+  height: 28px;
+  min-width: 78px;
+  padding: 0 10px;
+  border-radius: 14px;
+}
+
+:root[data-view='mobile'] .m-pathbar__actions {
+  gap: 3px;
+}
+
+:root[data-view='mobile'] .m-tray {
+  z-index: 1;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
+}
+
+:root[data-view='mobile'] .m-tray--hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-view='mobile'] .m-tray__head {
+  padding: 5px 16px 0;
+  font-size: 10px;
+}
+
+:root[data-view='mobile'] .m-tray__track {
+  padding: 4px 16px 7px;
+}
+
+:root[data-view='mobile'] .m-tile {
+  min-height: 40px;
+  padding: 4px 9px;
+  gap: 8px;
+}
+
+:root[data-view='mobile'] .m-tile__icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+
+:root[data-view='mobile'] .m-tile__label {
+  font-size: 12.5px;
+}
+
+:root[data-view='mobile'] .m-tile--counsellor .m-tile__icon:has(.m-tile__photo) {
+  width: 30px;
+  height: 30px;
+}
+
+:root[data-view='mobile'] .m-tray__arrow {
+  width: 30px;
+  height: 30px;
+  bottom: 10px;
+}
+
+:root[data-view='mobile'] .m-tray__fade {
+  height: 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-view='mobile'] .m-tray {
+    transition: none;
+  }
+}
+
+/* The header's own box stays the same height when the tray tucks away; it must not catch taps meant for the cards showing through. */
+:root[data-view='mobile'] .m-journey-header {
+  pointer-events: none;
+}
+
+:root[data-view='mobile'] .m-pathbar,
+:root[data-view='mobile'] .m-tray:not(.m-tray--hidden) {
+  pointer-events: auto;
+}
+
+/* The arrow beside the active Pathway name: opens/closes the Discover More tray. Down while it shows, up once it is tucked away. */
+:root[data-view='mobile'] .m-chip__arrow {
+  flex: none;
+  width: 28px;
+  height: 100%;
+  border: 0;
+  background: none;
+  color: var(--m-purple-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+:root[data-view='mobile'] .m-chip__arrow svg {
+  transition: transform 0.2s ease;
+}
+
+:root[data-view='mobile'] .m-chip__arrow--up svg {
+  transform: rotate(180deg);
+}
+
+:root[data-view='mobile'] .m-chip--on .m-chip__label {
+  font-size: 12.5px;
+}
+
+:root[data-view='mobile'] .m-chip__close {
+  width: 34px;
+  margin-left: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-view='mobile'] .m-chip__arrow svg {
+    transition: none;
+  }
+}

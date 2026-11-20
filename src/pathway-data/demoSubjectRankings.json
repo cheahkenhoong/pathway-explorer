@@ -1,0 +1,468 @@
+{
+  "_disclaimer": "SIMULATED / FABRICATED DATA. These per-subject rank numbers are randomly generated and do NOT reflect real QS World University Rankings by Subject results. Provided only to demonstrate the subject-ranking filter/sort mechanism in the UI. The real, sparse, sourced QS 2026 subject data (02_QS_2026_Subject_Rankings in the source workbook) covers only 2 of the institutions in this app and should replace this file entirely before any real use.",
+  "MY": {
+    "apu": {
+      "accounting": 229,
+      "datasci": 143,
+      "cyber": 105
+    },
+    "curtin": {
+      "psychology": 33,
+      "architecture": 31,
+      "mech_eng": 96
+    },
+    "help": {
+      "hospitality": 617
+    },
+    "imu": {
+      "psychology": 559
+    },
+    "inti": {
+      "education": 285,
+      "hospitality": 7
+    },
+    "mckl": {
+      "civil_eng": 285,
+      "health": 160,
+      "ece": 221
+    },
+    "mmu": {
+      "cyber": 368,
+      "ai": 353,
+      "law": 619,
+      "datasci": 271,
+      "accounting": 45
+    },
+    "monash": {
+      "law": 81,
+      "architecture": 566,
+      "dentistry": 301
+    },
+    "nottingham": {
+      "medicine": 72,
+      "datasci": 47,
+      "mech_eng": 678,
+      "biotech": 234
+    },
+    "raffles": {
+      "architecture": 390,
+      "cyber": 285,
+      "arts": 465
+    },
+    "reading": {
+      "engineering": 364,
+      "civil_eng": 215,
+      "qs": 687
+    },
+    "segi": {
+      "mech_eng": 664
+    },
+    "sunway": {
+      "law": 168,
+      "psychology": 474,
+      "compsci": 389
+    },
+    "swinburne": {
+      "psychology": 225
+    },
+    "tarumt": {
+      "qs": 33,
+      "ai": 324,
+      "culinary": 411
+    },
+    "taylors": {
+      "biotech": 581
+    },
+    "ukm": {
+      "datasci": 406,
+      "business": 659,
+      "medicine": 470,
+      "ee_eng": 147
+    },
+    "um": {
+      "business": 575
+    },
+    "unitar": {
+      "medicine": 598,
+      "health": 409
+    },
+    "uow": {
+      "business": 506,
+      "medicine": 94
+    },
+    "upm": {
+      "arts": 164,
+      "biomed": 697,
+      "medicine": 433
+    },
+    "usm": {
+      "dentistry": 480,
+      "law": 542
+    },
+    "utar": {
+      "law": 12
+    },
+    "utm": {
+      "arts": 274,
+      "psychology": 657,
+      "mech_eng": 349
+    },
+    "xmum": {
+      "datasci": 270,
+      "accounting": 513
+    }
+  },
+  "UK": {
+    "Abertay University": {
+      "logistics": 655,
+      "biomed": 520,
+      "datasci": 624
+    },
+    "Anglia Ruskin University": {
+      "economics": 166
+    },
+    "Birmingham City University": {
+      "nursing": 1,
+      "ee_eng": 614
+    },
+    "Cardiff University": {
+      "accounting": 115
+    },
+    "Coventry University": {
+      "qs": 81,
+      "cyber": 88,
+      "civil_eng": 498,
+      "ai": 71,
+      "law": 546
+    },
+    "Durham University": {
+      "biotech": 170,
+      "hospitality": 272,
+      "logistics": 541
+    },
+    "Imperial College London": {
+      "engineering": 206,
+      "business": 320,
+      "logistics": 409,
+      "psychology": 688
+    },
+    "King's College London": {
+      "ee_eng": 254,
+      "health": 231,
+      "architecture": 66
+    },
+    "Kingston University": {
+      "hospitality": 568
+    },
+    "Liverpool John Moores University": {
+      "civil_eng": 8
+    },
+    "London School of Economics": {
+      "biotech": 339,
+      "actuarial": 73,
+      "accounting": 527
+    },
+    "Middlesex University": {
+      "nursing": 498
+    },
+    "Newcastle University": {
+      "biomed": 585
+    },
+    "Oxford Brookes University": {
+      "civil_eng": 485,
+      "psychology": 417
+    },
+    "Queen Mary University of London": {
+      "architecture": 675
+    },
+    "Queen's University Belfast": {
+      "ee_eng": 56,
+      "engineering": 690
+    },
+    "Robert Gordon University": {
+      "pharmacy": 413,
+      "arts": 348,
+      "ai": 112
+    },
+    "Teesside University": {
+      "business": 550
+    },
+    "UWE Bristol": {
+      "engineering": 286,
+      "biotech": 474
+    },
+    "University College London": {
+      "architecture": 454
+    },
+    "University of Birmingham": {
+      "health": 554,
+      "arts": 16,
+      "ai": 96,
+      "logistics": 243
+    },
+    "University of Brighton": {
+      "engineering": 493
+    },
+    "University of Bristol": {
+      "economics": 61
+    },
+    "University of Cambridge": {
+      "accounting": 400
+    },
+    "University of Cumbria": {
+      "nursing": 293
+    },
+    "University of Derby": {
+      "pharmacy": 678,
+      "health": 499
+    },
+    "University of Edinburgh": {
+      "cyber": 223
+    },
+    "University of Exeter": {
+      "mech_eng": 515,
+      "logistics": 544,
+      "ai": 162,
+      "datasci": 59,
+      "hospitality": 521
+    },
+    "University of Greenwich": {
+      "logistics": 70
+    },
+    "University of Hertfordshire": {
+      "business": 584,
+      "datasci": 253,
+      "architecture": 593
+    },
+    "University of Lancashire": {
+      "medicine": 430,
+      "architecture": 674
+    },
+    "University of Leeds": {
+      "health": 268,
+      "cyber": 210
+    },
+    "University of Liverpool": {
+      "datasci": 406,
+      "civil_eng": 135,
+      "compsci": 688
+    },
+    "University of Manchester": {
+      "ee_eng": 75,
+      "cyber": 10,
+      "physio": 470
+    },
+    "University of Nottingham": {
+      "logistics": 551,
+      "arts": 219,
+      "architecture": 519
+    },
+    "University of Oxford": {
+      "economics": 71
+    },
+    "University of Sheffield": {
+      "dentistry": 557,
+      "cyber": 310,
+      "biotech": 627,
+      "ee_eng": 670
+    },
+    "University of Southampton": {
+      "nursing": 307,
+      "law": 680
+    },
+    "University of Warwick": {
+      "cyber": 279,
+      "biomed": 289,
+      "mech_eng": 620,
+      "biotech": 216
+    },
+    "University of West London": {
+      "business": 271,
+      "pharmacy": 518,
+      "nursing": 501
+    },
+    "University of York": {
+      "actuarial": 95
+    }
+  },
+  "AU": {
+    "Adelaide University": {
+      "ee_eng": 342,
+      "ai": 134,
+      "accounting": 653
+    },
+    "Australian Catholic University (ACU)": {
+      "business": 115,
+      "law": 78,
+      "nursing": 153,
+      "hospitality": 559,
+      "accounting": 37
+    },
+    "Australian National University (ANU)": {
+      "health": 131,
+      "engineering": 43,
+      "arts": 316,
+      "ece": 374
+    },
+    "Avondale University": {
+      "arts": 256,
+      "ece": 683,
+      "business": 106,
+      "nursing": 363
+    },
+    "Batchelor Institute (specialist public)": {
+      "nursing": 243,
+      "education": 167,
+      "arts": 182
+    },
+    "Bond University": {
+      "accounting": 341,
+      "biomed": 422,
+      "medicine": 686,
+      "qs": 255
+    },
+    "CQUniversity": {
+      "pharmacy": 111
+    },
+    "Charles Darwin University (CDU)": {
+      "actuarial": 482,
+      "psychology": 228
+    },
+    "Charles Sturt University": {
+      "vetmed": 472
+    },
+    "Curtin University": {
+      "pharmacy": 234
+    },
+    "Deakin University": {
+      "logistics": 198
+    },
+    "Edith Cowan University (ECU)": {
+      "civil_eng": 72,
+      "psychology": 286
+    },
+    "Federation University Australia": {
+      "ee_eng": 696,
+      "datasci": 550
+    },
+    "Flinders University": {
+      "accounting": 119
+    },
+    "Griffith University": {
+      "civil_eng": 272,
+      "biomed": 40,
+      "engineering": 112,
+      "qs": 611
+    },
+    "James Cook University (JCU)": {
+      "hospitality": 621,
+      "pharmacy": 524
+    },
+    "Macquarie University": {
+      "biotech": 447,
+      "civil_eng": 2,
+      "actuarial": 533,
+      "mech_eng": 552
+    },
+    "Monash University": {
+      "medicine": 373,
+      "logistics": 442,
+      "biotech": 72
+    },
+    "Murdoch University": {
+      "vetmed": 128,
+      "culinary": 308,
+      "hospitality": 520,
+      "logistics": 317,
+      "psychology": 683
+    },
+    "Queensland University of Technology (QUT)": {
+      "datasci": 303,
+      "mech_eng": 568
+    },
+    "Southern Cross University": {
+      "datasci": 179,
+      "logistics": 631
+    },
+    "Swinburne University of Technology": {
+      "datasci": 1,
+      "engineering": 312
+    },
+    "Torrens University Australia": {
+      "ece": 594
+    },
+    "UNSW Sydney": {
+      "culinary": 219,
+      "economics": 524,
+      "logistics": 485
+    },
+    "University of Canberra": {
+      "pharmacy": 675,
+      "mls": 87,
+      "biomed": 291
+    },
+    "University of Divinity": {
+      "psychology": 96,
+      "education": 241
+    },
+    "University of Melbourne": {
+      "ece": 26,
+      "datasci": 48,
+      "compsci": 251
+    },
+    "University of New England (UNE)": {
+      "hospitality": 425,
+      "physio": 645,
+      "mls": 590,
+      "ai": 200,
+      "economics": 394
+    },
+    "University of Newcastle": {
+      "business": 672,
+      "arts": 6
+    },
+    "University of Notre Dame Australia": {
+      "physio": 436,
+      "mls": 225,
+      "psychology": 181,
+      "architecture": 531
+    },
+    "University of Queensland (UQ)": {
+      "economics": 468,
+      "business": 137
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "logistics": 325,
+      "ee_eng": 454,
+      "engineering": 628,
+      "hospitality": 517
+    },
+    "University of Sydney": {
+      "physio": 487,
+      "culinary": 461
+    },
+    "University of Tasmania (UTAS)": {
+      "business": 653
+    },
+    "University of Technology Sydney (UTS)": {
+      "nursing": 534
+    },
+    "University of Western Australia (UWA)": {
+      "business": 451,
+      "civil_eng": 80
+    },
+    "University of Wollongong": {
+      "business": 328,
+      "civil_eng": 554,
+      "culinary": 83
+    },
+    "Victoria University": {
+      "mech_eng": 157
+    },
+    "Western Sydney University": {
+      "ai": 556,
+      "ece": 478,
+      "culinary": 426
+    }
+  }
+}

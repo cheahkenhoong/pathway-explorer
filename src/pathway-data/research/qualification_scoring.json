@@ -1,0 +1,100 @@
+[
+  {
+    "qualification": "SPM",
+    "overallScore": "No universal aggregate",
+    "subjectScale": "A+, A, A-, B+, B, C+, C, D, E, G",
+    "capture": "Subjects + raw grades + year",
+    "engineNote": "Use credit/pass/grade gates"
+  },
+  {
+    "qualification": "IGCSE",
+    "overallScore": "No universal aggregate",
+    "subjectScale": "A*–G or 9–1 depending syllabus",
+    "capture": "Board + syllabus + subjects + grades",
+    "engineNote": "Do not invent SPM equivalency"
+  },
+  {
+    "qualification": "IB MYP",
+    "overallScore": "0–56 certificate",
+    "subjectScale": "1–7",
+    "capture": "Subject groups + grades + eAssessment",
+    "engineNote": "Readiness layer"
+  },
+  {
+    "qualification": "A-Level",
+    "overallScore": "No universal aggregate",
+    "subjectScale": "A*, A, B, C, D, E, U",
+    "capture": "Board + AS/A2 + subjects + grades",
+    "engineNote": "MQA FAQ: D is generic equivalent of STPM C for bachelor's"
+  },
+  {
+    "qualification": "AUSMAT",
+    "overallScore": "ATAR + subject results",
+    "subjectScale": "Provider-native",
+    "capture": "ATAR + subjects + results",
+    "engineNote": "ATAR is rank, not percentage"
+  },
+  {
+    "qualification": "SACE",
+    "overallScore": "ATAR + Stage results",
+    "subjectScale": "Provider-native",
+    "capture": "ATAR + Stage + subjects",
+    "engineNote": "Institution conversion"
+  },
+  {
+    "qualification": "CIMP",
+    "overallScore": "Average/course %",
+    "subjectScale": "Course %/grade",
+    "capture": "Course code + level + % + average",
+    "engineNote": "Medicine professional rule uses 80% in specified sciences"
+  },
+  {
+    "qualification": "MUFY",
+    "overallScore": "Provider-specific",
+    "subjectScale": "Provider-specific",
+    "capture": "Provider + subjects + results",
+    "engineNote": "No single universal MUFY scale"
+  },
+  {
+    "qualification": "IBDP",
+    "overallScore": "0–45",
+    "subjectScale": "1–7; HL/SL",
+    "capture": "6 subjects + levels + grades + core + total",
+    "engineNote": "Preserve native total"
+  },
+  {
+    "qualification": "UEC",
+    "overallScore": "No universal aggregate",
+    "subjectScale": "1A–9F",
+    "capture": "Subjects + native grades",
+    "engineNote": "Institution/professional equivalency"
+  },
+  {
+    "qualification": "STPM",
+    "overallScore": "CGPA 0–4",
+    "subjectScale": "A to F bands",
+    "capture": "Subjects + grades + CGPA",
+    "engineNote": "Preserve native CGPA"
+  },
+  {
+    "qualification": "Foundation",
+    "overallScore": "Provider-specific",
+    "subjectScale": "CGPA/%/grade",
+    "capture": "Provider + foundation type + modules",
+    "engineNote": "No universal Foundation scale"
+  },
+  {
+    "qualification": "Matrikulasi",
+    "overallScore": "CGPA 0–4",
+    "subjectScale": "Native grades",
+    "capture": "Stream + subjects + CGPA",
+    "engineNote": "Stream matters"
+  },
+  {
+    "qualification": "Diploma",
+    "overallScore": "Provider CGPA/%/grade",
+    "subjectScale": "Module grades",
+    "capture": "Field + provider + CGPA + modules + credits",
+    "engineNote": "Related field + CGPA + credit transfer separate"
+  }
+]
