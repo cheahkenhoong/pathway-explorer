@@ -747,7 +747,15 @@ export function FeesScholarshipsButton({ treeNodeId, actions, treeNode, node, in
                                 ) : undefined
                               }
                               name={ukAuFeeBreakdown ? 'less Tuition Scholarship' : 'less Merit Scholarship'}
-                              chip={meritPending ? 'Enter results' : 'See scheme'}
+                              chip={
+                                meritPending
+                                  ? 'Enter results'
+                                  : !activeFeeBreakdown || activeFeeBreakdown.deductionMYR.max <= 0
+                                    ? 'None apply'
+                                    : meritScholarshipIncluded
+                                      ? '1 applied'
+                                      : 'See scheme'
+                              }
                               chipTone={
                                 meritPending
                                   ? 'todo'
