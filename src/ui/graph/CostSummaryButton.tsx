@@ -11,6 +11,7 @@ import type { PathwayActions } from '../../hooks/useGraphState';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 import { UniLogo } from '../media/UniLogo';
 import { openFeesScholarshipsPopup, setReturnAfterPopup } from './scrollToCard';
+import { DiscoverTitleIcon } from './DiscoverTitleIcon';
 
 const NOTE_TEXT: Record<CostSummaryNote, string> = {
   'choose-university': 'Choose a university & course to see this stage’s fees.',
@@ -243,7 +244,10 @@ export function CostSummaryButton({ treeNodeId, pathway, index, actions }: CostS
           <div className="modal-overlay" onClick={close}>
             <div className="modal-surface cost-summary-modal" onClick={(e) => e.stopPropagation()}>
               <div className="modal-surface__header">
-                <span className="modal-surface__title">Cost Summary</span>
+                <span className="modal-surface__title discover-title">
+                  <DiscoverTitleIcon kind="cost" />
+                  Cost Summary
+                </span>
                 <button type="button" className="modal-surface__close" onClick={close} aria-label="Close">
                   ✕
                 </button>

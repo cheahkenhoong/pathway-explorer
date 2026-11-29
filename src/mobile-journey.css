@@ -842,80 +842,6 @@
   font-size: 15px;
 }
 
-/* Save and Share, stacked beside the pathway on show, each with its word so the call to action is obvious. */
-:root[data-view='mobile'] .m-pathbar__actions {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save,
-:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger {
-  width: auto;
-  min-width: 84px;
-  height: 34px;
-  padding: 0 12px;
-  border-radius: 17px;
-  border: 1.5px solid var(--m-line);
-  background: #fff;
-  color: var(--m-purple-deep);
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 7px;
-  font-size: 0;
-  line-height: 1;
-  box-shadow: none;
-}
-
-:root[data-view='mobile'] .m-pathbar .m-share {
-  position: static;
-}
-
-:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger svg {
-  width: 16px;
-  height: 16px;
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::after,
-:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger::after {
-  font-size: 13px;
-  font-weight: 800;
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::after {
-  content: 'Save';
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save--saved::after {
-  content: 'Saved';
-}
-
-:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger::after {
-  content: 'Share';
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::before {
-  content: '';
-  flex: none;
-  width: 16px;
-  height: 16px;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save--saved {
-  background: var(--m-purple-tint);
-  border-color: var(--m-purple);
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save--saved::before {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
-}
-
 /* "+ Build a transfer", under Add next stage: a quieter dashed row of the same shape. */
 :root[data-view='mobile'] .m-add-row .transfer-builder {
   display: block;
@@ -1088,19 +1014,7 @@
   width: 40px;
 }
 
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save,
-:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger {
-  height: 28px;
-  min-width: 78px;
-  padding: 0 10px;
-  border-radius: 14px;
-}
-
-:root[data-view='mobile'] .m-pathbar__actions {
-  gap: 3px;
-}
-
-/* ---- One pinned section: the pathway switcher on the left (+ beside it, Save/Share under it) and the Discover More icons in a row on the right ---- */
+/* ---- One pinned section: the pathway switcher on the left (+ beside it; Save and Share live in its summary) and the Discover More icons in a row on the right ---- */
 
 :root[data-view='mobile'] .m-pathbar {
   display: grid;
@@ -1294,29 +1208,6 @@
   gap: 4px;
 }
 
-:root[data-view='mobile'] .m-pathbar__actions {
-  flex: none;
-  flex-direction: row;
-  gap: 4px;
-}
-
-/* Save and Share beside +: round icons only (their names stay in the tooltip and for screen readers). */
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save,
-:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger {
-  width: 32px;
-  min-width: 0;
-  height: 32px;
-  padding: 0;
-  border-radius: 50%;
-  justify-content: center;
-  gap: 0;
-}
-
-:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::after,
-:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger::after {
-  content: none;
-}
-
 :root[data-view='mobile'] .m-tool {
   position: relative;
   width: 32px;
@@ -1417,4 +1308,258 @@
 /* The starting card's own steps (a starting programme: enter its results, choose its university), under the card. */
 :root[data-view='mobile'] .m-start-steps {
   position: relative;
+}
+
+/* The pathway switcher drops down the same "Your pathways" summary as desktop, across the header's width. */
+:root[data-view='mobile'] .m-switch__menu--summary {
+  width: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  box-shadow: none;
+  animation: none;
+}
+:root[data-view='mobile'] .m-switch__menu--summary .pw-sum {
+  width: min(406px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+}
+
+/* ---- Phone-sized header: two rows with full-size touch targets (about 44px) ----
+ * Row 1: the pathway button across the width, + beside it. Row 2: the four Discover More tools as equal tiles, each an icon with a
+ * short label. The tools' colours stay on their icons (the same colours as desktop). */
+:root[data-view='mobile'] .m-pathbar {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'switch'
+    'tools'
+    'hint';
+  gap: 8px;
+  padding: 8px 12px 10px;
+}
+:root[data-view='mobile'] .m-pathbar__switch {
+  gap: 8px;
+}
+:root[data-view='mobile'] .m-switch {
+  flex: 1;
+  height: 44px;
+  padding: 0 12px 0 16px;
+  border-radius: 22px;
+  gap: 6px;
+  font-size: 15px;
+}
+:root[data-view='mobile'] .m-switch__name {
+  flex: 1;
+  text-align: left;
+}
+:root[data-view='mobile'] .m-switch__count {
+  right: 2px;
+  font-size: 10.5px;
+}
+:root[data-view='mobile'] .m-pathbar__switch .m-chip-add {
+  width: 44px;
+  height: 44px;
+}
+:root[data-view='mobile'] .m-pathbar__tools {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+:root[data-view='mobile'] .m-tool,
+:root[data-view='mobile'] .m-tool--counsellor,
+:root[data-view='mobile'] .m-tool--info,
+:root[data-view='mobile'] .m-tool--cost,
+:root[data-view='mobile'] .m-tool--compare {
+  width: auto;
+  height: auto;
+  min-height: 58px;
+  padding: 7px 2px 6px;
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 12px;
+  border: 1px solid #e6e0f3;
+  background: #fff;
+  color: var(--m-ink);
+  box-shadow: none;
+  overflow: visible;
+}
+:root[data-view='mobile'] .m-tool:active {
+  background: #f6f2ff;
+}
+:root[data-view='mobile'] .m-tool__icon {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+:root[data-view='mobile'] .m-tool--counsellor .m-tool__icon {
+  background: #0f9d63;
+  overflow: hidden;
+}
+:root[data-view='mobile'] .m-tool--info .m-tool__icon {
+  background: #ffd43b;
+  color: #4d3b00;
+  box-shadow: inset 0 0 0 1.5px #e0b000;
+}
+:root[data-view='mobile'] .m-tool--cost .m-tool__icon {
+  background: #ff9c9c;
+  color: #5c0d0d;
+  box-shadow: inset 0 0 0 1.5px #ef6f6f;
+}
+:root[data-view='mobile'] .m-tool--compare .m-tool__icon {
+  background: #2f6feb;
+}
+:root[data-view='mobile'] .m-tool__dollars {
+  font-size: 19px;
+}
+:root[data-view='mobile'] .m-tool__label {
+  max-width: 100%;
+  font-size: 11.5px;
+  font-weight: 800;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+:root[data-view='mobile'] .m-tool__count {
+  top: -7px;
+  right: -10px;
+}
+
+/* "Your pathways" on a phone: each card's Save, Share and Delete sit in a row under its details, as full-size buttons. */
+:root[data-view='mobile'] .pw-card {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+}
+:root[data-view='mobile'] .pw-card__actions {
+  flex-direction: row;
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+:root[data-view='mobile'] .pw-card__actions > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+:root[data-view='mobile'] .pw-card__actions .pathway-tabs__save,
+:root[data-view='mobile'] .pw-card__actions .pw-card__share .share-menu__trigger,
+:root[data-view='mobile'] .pw-card__actions .pw-card__delete,
+:root[data-view='mobile'] .pw-card__actions .pw-card__cancel {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  border-radius: 20px;
+  justify-content: center;
+}
+:root[data-view='mobile'] .pw-card__actions .pathway-tabs__save::after,
+:root[data-view='mobile'] .pw-card__actions .pw-card__share .share-menu__trigger::after,
+:root[data-view='mobile'] .pw-card__actions .pw-card__delete::after,
+:root[data-view='mobile'] .pw-card__actions .pw-card__cancel {
+  font-size: 13px;
+}
+/* A card's share panel is the usual bottom sheet (mobile.css); while the summary is open the header is lifted above the floating
+ * Apply bar so the sheet is never covered by it. */
+:root[data-view='mobile'] .pw-card__share .share-menu__panel--inline {
+  left: 0;
+  right: 0;
+}
+:root[data-view='mobile'] .m-journey-header:has(.m-switch__menu) {
+  z-index: 95;
+}
+:root[data-view='mobile'] .pw-card__main {
+  padding: 12px 12px 10px;
+}
+
+/* ---- One row again (user's choice), still phone-sized: the pathway button takes the free width, then + and the four tools as
+ * 40px icon squares (their names in the tooltip and for screen readers). Overrides the two-row layout above. ---- */
+:root[data-view='mobile'] .m-pathbar {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'switch tools'
+    'hint hint';
+  gap: 8px;
+  padding: 8px 12px;
+}
+:root[data-view='mobile'] .m-pathbar__switch {
+  gap: 6px;
+}
+:root[data-view='mobile'] .m-switch {
+  height: 40px;
+  padding: 0 8px 0 12px;
+  border-radius: 20px;
+  gap: 4px;
+  font-size: 14px;
+}
+:root[data-view='mobile'] .m-pathbar__switch .m-chip-add {
+  width: 40px;
+  height: 40px;
+}
+:root[data-view='mobile'] .m-pathbar__tools {
+  display: flex;
+  gap: 5px;
+}
+:root[data-view='mobile'] .m-tool,
+:root[data-view='mobile'] .m-tool--counsellor,
+:root[data-view='mobile'] .m-tool--info,
+:root[data-view='mobile'] .m-tool--cost,
+:root[data-view='mobile'] .m-tool--compare {
+  width: 40px;
+  height: 40px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+}
+:root[data-view='mobile'] .m-tool:active {
+  background: none;
+  transform: scale(0.95);
+}
+:root[data-view='mobile'] .m-tool__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  box-shadow: 0 2px 6px rgba(40, 30, 70, 0.16);
+}
+:root[data-view='mobile'] .m-tool__label {
+  display: none;
+}
+:root[data-view='mobile'] .m-tool__dollars {
+  font-size: 22px;
+}
+:root[data-view='mobile'] .m-tool__count {
+  top: -6px;
+  right: -6px;
+}
+/* Narrow phones (360px class): slightly smaller squares and gaps so "Pathway N" still fits in full. */
+@media (max-width: 380px) {
+  :root[data-view='mobile'] .m-pathbar {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  :root[data-view='mobile'] .m-pathbar__switch {
+    gap: 5px;
+  }
+  :root[data-view='mobile'] .m-switch {
+    height: 38px;
+    padding: 0 6px 0 10px;
+    font-size: 13.5px;
+  }
+  :root[data-view='mobile'] .m-pathbar__switch .m-chip-add,
+  :root[data-view='mobile'] .m-tool,
+  :root[data-view='mobile'] .m-tool--counsellor,
+  :root[data-view='mobile'] .m-tool--info,
+  :root[data-view='mobile'] .m-tool--cost,
+  :root[data-view='mobile'] .m-tool--compare,
+  :root[data-view='mobile'] .m-tool__icon {
+    width: 38px;
+    height: 38px;
+  }
+  :root[data-view='mobile'] .m-pathbar__tools {
+    gap: 4px;
+  }
 }

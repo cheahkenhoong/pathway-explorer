@@ -11,6 +11,7 @@ import { ProgrammeInfoPanel } from './ProgrammeInfoPanel';
 import { StudentLifePane, useStudentLife } from './StudentLifePane';
 import { UniLogo } from '../media/UniLogo';
 import { openUniversitiesCoursesPopup } from './scrollToCard';
+import { DiscoverTitleIcon } from './DiscoverTitleIcon';
 
 type InfoTab = 'university' | 'programme' | 'life';
 
@@ -143,7 +144,10 @@ export function CourseDetailsButton({ treeNodeId, pathway, index, actions }: { t
               onClick={(e) => e.stopPropagation()}
             >
               <div className="modal-surface__header">
-                <span className="modal-surface__title">Uni, Course, Life</span>
+                <span className="modal-surface__title discover-title">
+                  <DiscoverTitleIcon kind="info" />
+                  Uni, Course, Life
+                </span>
                 <button type="button" className="modal-surface__close" onClick={close} aria-label="Close">
                   ✕
                 </button>

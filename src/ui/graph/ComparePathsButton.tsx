@@ -14,7 +14,13 @@ export function ComparePathsButton() {
             <path d="M3 9.5h18M3 14.75h18M10 4v16" />
           </svg>
         </span>
-        Save &amp; Compare ({snapshots.length})
+        Save &amp; Compare
+        {/* How many pathways are saved: a red corner bubble, as on the mobile icon (only once there is one). */}
+        {snapshots.length > 0 && (
+          <span className="trigger-count" aria-label={`${snapshots.length} saved`}>
+            {snapshots.length}
+          </span>
+        )}
       </button>
     </div>
   );

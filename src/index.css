@@ -13880,3 +13880,467 @@ a.recommend-article:hover {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ---- "Your pathways": the pathway button's drop-down summary (PathwaysSummary.tsx), desktop and mobile ---- */
+.pw-sum {
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(72vh, 640px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 14px 38px rgba(40, 30, 70, 0.24);
+  overflow: hidden;
+  text-align: left;
+  animation: pw-sum-in 0.16s ease-out;
+}
+@keyframes pw-sum-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.pw-sum__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.pw-sum__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text);
+}
+.pw-sum__counts {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.pw-sum__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* One pathway: the summary (tap to show it) on the left, its Save / Share / Delete on the right. */
+.pw-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.pw-card:hover {
+  border-color: #b9a6f5;
+}
+.pw-card--on {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.pw-card__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+div.pw-card__main {
+  cursor: default;
+}
+.pw-card__main:focus-visible {
+  outline: 2px solid #6d3bff;
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+.pw-card__top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pw-card__radio {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #c9bfe6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.pw-card--on .pw-card__radio {
+  border-color: #6d3bff;
+  background: #6d3bff;
+}
+.pw-card__name {
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-right: 2px;
+}
+.pw-card__tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+.pw-card__tag--on {
+  background: #6d3bff;
+  color: #fff;
+}
+.pw-card__tag--saved {
+  background: #e3f6ec;
+  color: #0b7a4c;
+}
+
+/* The route, top to bottom: the starting point, then each stage with its university, joined by a thin line. */
+.pw-card__route {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pw-card__stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
+.pw-card__stage::before {
+  content: '';
+  position: absolute;
+  left: -19px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6d3bff;
+}
+.pw-card__stage:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: 12px;
+  bottom: -9px;
+  width: 1.5px;
+  background: #d8cff3;
+}
+.pw-card__stage--start {
+  color: var(--text-muted);
+  font-weight: 700;
+}
+.pw-card__stage--start::before {
+  background: #c9bfe6;
+}
+.pw-card__stage-name {
+  font-weight: 800;
+}
+.pw-card__uni {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.pw-card__uni--todo {
+  color: #a86b00;
+  font-style: italic;
+}
+.pw-card__empty {
+  padding-left: 26px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* The totals: length, fees (net of scholarships), scholarships, then whether the student meets the entry requirements. */
+.pw-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 6px 16px;
+  padding: 7px 0 0 26px;
+  border-top: 1px dashed var(--border);
+  font-size: 13px;
+  font-weight: 800;
+}
+.pw-card__fact {
+  display: flex;
+  flex-direction: column;
+}
+.pw-card__fact-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+.pw-card__fact--good {
+  color: #0b7a4c;
+}
+.pw-card__elig {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.pw-card__elig--ok {
+  background: #e3f6ec;
+  color: #0b7a4c;
+}
+.pw-card__elig--maybe {
+  background: #fff4d6;
+  color: #8a5a00;
+}
+.pw-card__elig--no {
+  background: #fde8ea;
+  color: #b52436;
+}
+.pw-card__elig--unknown {
+  background: #f1eff5;
+  color: var(--text-muted);
+}
+
+/* Save, Share and Delete for this pathway: small labelled buttons stacked on the card's right. */
+.pw-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 10px 10px 0;
+}
+.pw-card__actions .pathway-tabs__save,
+.pw-card__actions .pw-card__share .share-menu__trigger,
+.pw-card__actions .pw-card__delete,
+.pw-card__actions .pw-card__cancel {
+  width: auto;
+  min-width: 82px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 15px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: #4b2bb8;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 0;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: none;
+}
+.pw-card__actions .pathway-tabs__save:hover,
+.pw-card__actions .pw-card__share .share-menu__trigger:hover {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+  color: #4b2bb8;
+}
+.pw-card__actions .pathway-tabs__save::after,
+.pw-card__actions .pw-card__share .share-menu__trigger::after,
+.pw-card__actions .pw-card__delete::after,
+.pw-card__actions .pw-card__cancel {
+  font-size: 12px;
+  font-weight: 800;
+}
+.pw-card__actions .pathway-tabs__save::after {
+  content: 'Save';
+}
+.pw-card__actions .pathway-tabs__save--saved::after {
+  content: 'Saved';
+}
+.pw-card__actions .pw-card__share .share-menu__trigger::after {
+  content: 'Share';
+}
+.pw-card__actions .pw-card__delete::after {
+  content: 'Delete';
+}
+/* The 💾 is replaced by a bookmark, outlined until the pathway is saved, then filled. */
+.pw-card__actions .pathway-tabs__save::before {
+  content: '';
+  flex: none;
+  width: 15px;
+  height: 15px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.pw-card__actions .pathway-tabs__save--saved {
+  border-color: #0b7a4c;
+  background: #e3f6ec;
+  color: #0b7a4c;
+}
+.pw-card__actions .pathway-tabs__save--saved::before {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
+}
+.pw-card__actions .pw-card__share .share-menu__trigger svg {
+  width: 15px;
+  height: 15px;
+}
+.pw-card__actions .pw-card__delete {
+  color: #b52436;
+}
+.pw-card__actions .pw-card__delete:hover {
+  border-color: #b52436;
+  background: #fde8ea;
+}
+.pw-card__actions .pw-card__cancel {
+  justify-content: center;
+  color: var(--text-muted);
+}
+.pw-card__share {
+  position: relative;
+}
+/* The share panel opens leftwards, over the card, so it stays inside the summary. */
+.pw-card__share .share-menu__panel--inline {
+  left: auto;
+  right: 0;
+  z-index: 5;
+}
+
+/* Desktop: the summary hangs under the pathway button. */
+.pathway-tabs__summary {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 45;
+}
+
+/* Desktop: "1/3" on the pathway button and the saved count on Save & Compare are corner bubbles, as on mobile. */
+.app-main__pathway-bar .pathway-tabs__tab {
+  position: relative;
+  overflow: visible;
+}
+.app-main__pathway-bar .pathway-tabs__select {
+  padding-right: 10px;
+}
+.pathway-tabs__count {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  border: 1.5px solid #fff;
+  background: #6d3bff;
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.trigger-count {
+  position: absolute;
+  top: -8px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 10px;
+  border: 1.5px solid #fff;
+  background: #b52436;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 16px;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pw-sum {
+    animation: none;
+  }
+}
+/* Inside the summary the toolbar's own ordering of save/share does not apply: Save, Share, then Delete. */
+.app-main__pathway-bar .pw-card__actions > * {
+  order: 0;
+}
+/* Once the toolbar wraps (narrower windows) the pathway button sits mid-row, so the summary is centred under it. */
+@media (max-width: 1100px) {
+  .pathway-tabs__summary {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* Desktop "+" (Add Pathway): a round dashed button like mobile's; the menu it opens is titled "Add Pathway". */
+.app-main__pathway-bar .pathway-tabs .pathway-tabs__new--icon {
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px dashed #9b8bd6;
+  background: var(--surface);
+  color: #5b2ee0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.app-main__pathway-bar .pathway-tabs .pathway-tabs__new--icon:hover,
+.app-main__pathway-bar .pathway-tabs .pathway-tabs__new--icon[aria-expanded='true'] {
+  border-style: solid;
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.pathway-tabs__menu--add {
+  min-width: 190px;
+}
+.pathway-tabs__menu-title {
+  padding: 6px 10px 6px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Discover More pop-up titles carry the icon of the button that opened them (DiscoverTitleIcon.tsx): the same filled squares as
+ * the mobile tiles, in the shared colours, on desktop and mobile. */
+.discover-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.discover-title-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(40, 30, 70, 0.16);
+}
+.discover-title-icon--info {
+  background: #ffd43b;
+  color: #4d3b00;
+  box-shadow: inset 0 0 0 1.5px #e0b000;
+}
+.discover-title-icon--cost {
+  background: #ff9c9c;
+  color: #5c0d0d;
+  box-shadow: inset 0 0 0 1.5px #ef6f6f;
+}
+.discover-title-icon--compare {
+  background: #2f6feb;
+}
+.discover-title-icon__dollar {
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}

@@ -15,6 +15,7 @@ import { showsNamedCounsellor, useDemoView } from '../../hooks/useDemoCounsellor
 import { ASSIGNED_COUNSELLOR } from '../../data/assignedCounsellor';
 import { levelsInUse, stagesAtLevel } from './compareRoute';
 import type { LevelInfo } from './compareRoute';
+import { DiscoverTitleIcon } from '../graph/DiscoverTitleIcon';
 
 interface CompareTableProps {
   snapshots: SavedPathwaySnapshot[];
@@ -265,7 +266,10 @@ export function CompareTable({
             <button type="button" className="compare-table__back" onClick={onBack}>
               ← Back
             </button>
-            <span className="modal-surface__title">Compare Pathways</span>
+            <span className="modal-surface__title discover-title">
+              <DiscoverTitleIcon kind="compare" />
+              Compare Pathways
+            </span>
           </span>
           <span className="modal-surface__header-actions">
             <button type="button" className="modal-surface__close" onClick={onClose} aria-label="Close">

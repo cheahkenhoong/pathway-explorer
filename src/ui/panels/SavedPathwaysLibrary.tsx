@@ -3,6 +3,7 @@ import { useSavedPathways } from '../../hooks/useSavedPathways';
 import { formatCost, formatDuration } from '../../utils/format';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 import { SampleBadgeForSnapshot } from './SampleResultsNote';
+import { DiscoverTitleIcon } from '../graph/DiscoverTitleIcon';
 
 interface SavedPathwaysLibraryProps {
   onCompare: (ids: string[]) => void;
@@ -22,7 +23,10 @@ export function SavedPathwaysLibrary({ onCompare, onClose }: SavedPathwaysLibrar
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-surface" onClick={(e) => e.stopPropagation()}>
         <div className="modal-surface__header">
-          <span className="modal-surface__title">Compare Your Pathways</span>
+          <span className="modal-surface__title discover-title">
+            <DiscoverTitleIcon kind="compare" />
+            Compare Your Pathways
+          </span>
           <button type="button" className="modal-surface__close" onClick={onClose} aria-label="Close">
             ✕
           </button>

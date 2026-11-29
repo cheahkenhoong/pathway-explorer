@@ -4,8 +4,8 @@ import { WALL_GARDEN_EXEMPT_ATTR } from '../../hooks/useWallGarden';
 import { activePathwayChildId, defaultPathwayLabel, ownPathwayCount, pathwayLabelFor, pathwayTopIds } from '../../graph/pathwayBranches';
 import type { PathwayActions } from '../../hooks/useGraphState';
 import type { Pathway } from '../../types/pathway';
-import { PathwaySaveControl } from './PathwaySaveControl';
-import { ShareMenu } from '../layout/ShareMenu';
+import { PathwaysSummary } from './PathwaysSummary';
+import { pressedInsideCardPopup } from './cardPopupPress';
 
 const WALL_GARDEN_EXEMPT_PROPS = { [WALL_GARDEN_EXEMPT_ATTR]: 'true' };
 
@@ -19,9 +19,9 @@ interface Props {
 }
 
 /**
- * The pathway list under the starting qualification. Only ONE pathway button is shown at a time, the one on show (it can be
- * deleted; its name is fixed). With more than one pathway, its name is followed by how many there are, "Pathway 1 (2)", and
- * clicking it opens a dropdown of every pathway to switch to. "+ Add Pathway" offers to start clean or copy an existing one.
+ * The pathway bar. Only ONE pathway button is shown at a time, the one on show, with a "1/3" corner bubble once there are several.
+ * Clicking it drops down "Your pathways" (PathwaysSummary): a card per pathway with its route and totals, to switch to, save,
+ * share or delete. "+ Add Pathway" offers to start clean or copy an existing one.
  */
 export function PathwayTabs({ pathway, actions, workspace, onActionsSlot }: Props) {
   const tops = pathwayTopIds(pathway);
@@ -30,14 +30,28 @@ export function PathwayTabs({ pathway, actions, workspace, onActionsSlot }: Prop
   /** The pathway the student has asked to delete, awaiting their Yes/No. */
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  /** The open menu together with the button that opens it (the pathway summary or the Add Pathway menu). */
+  const switchRef = useRef<HTMLDivElement | null>(null);
+  const addRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!menu) return;
-    const close = (e: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setMenu(null);
+    // Any press outside the open menu and its own button closes it (the rest of the toolbar and the canvas included). Listened for
+    // as a pointerdown in the capture phase, because the canvas cancels the mouse events of its own presses.
+    const close = (e: PointerEvent) => {
+      const box = menu === 'switch' ? switchRef.current : addRef.current;
+      // A press inside the save box a pathway card opened keeps the summary open behind it.
+      if (box && !box.contains(e.target as Node) && !pressedInsideCardPopup(e.target)) setMenu(null);
     };
-    document.addEventListener('mousedown', close);
-    return () => document.removeEventListener('mousedown', close);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenu(null);
+    };
+    document.addEventListener('pointerdown', close, true);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', close, true);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [menu]);
 
   if (tops.length === 0) return null;
@@ -52,25 +66,37 @@ export function PathwayTabs({ pathway, actions, workspace, onActionsSlot }: Prop
     actions.selectPathway(id);
     setMenu(null);
   };
+  // The pathway button drops down a summary of every pathway, each with its own Save, Share and Delete.
+  const summary = (
+    <div className="pathway-tabs__summary">
+      <PathwaysSummary
+        pathway={pathway}
+        actions={actions}
+        workspace={workspace}
+        activeId={active}
+        pendingName={defaultPathwayLabel(ownPathwayCount(pathway) + 1)}
+        onSelect={select}
+        onDelete={askDelete}
+        onCancelNew={() => {
+          setMenu(null);
+          const back = tops.at(-1);
+          if (back) actions.selectPathway(back);
+        }}
+      />
+    </div>
+  );
 
   return (
     <div className="pathway-tabs" ref={rootRef} aria-label="Pathways">
       {active !== null && (
         <>
-          {/* The save and share icons sit just outside the button, to its right, so they read as their own things to click. */}
           <div className="pathway-tabs__row">
-            <div className="pathway-tabs__switch">
+            <div className="pathway-tabs__switch" ref={switchRef}>
               <div className="pathway-tabs__tab pathway-tabs__tab--active">
-                <PathwayButton name={label(active)} total={tops.length} open={menu === 'switch'} onToggle={() => setMenu(menu === 'switch' ? null : 'switch')} />
-                <span className="pathway-tabs__fill" aria-hidden="true" />
-                <button type="button" className="pathway-tabs__delete" title="Delete this pathway" aria-label={`Delete ${label(active)}`} onClick={() => askDelete(active)}>
-                  ✕
-                </button>
+                <PathwayButton name={label(active)} position={tops.indexOf(active) + 1} total={tops.length} open={menu === 'switch'} onToggle={() => setMenu(menu === 'switch' ? null : 'switch')} />
               </div>
-              {menu === 'switch' && <SwitchMenu ids={tops} activeId={active} label={label} onSelect={select} onDelete={askDelete} />}
+              {menu === 'switch' && summary}
             </div>
-            <PathwaySaveControl pathway={pathway} actions={actions} pathwayTopId={active} workspace={workspace} />
-            <ShareMenu variant="inline" className="share-menu--pathway" shareLabel="pathway" triggerTitle="Share this pathway" />
           </div>
           {/* This pathway's Ask Counsellor and Discover More buttons are drawn here, indented under its button. */}
           <div className="pathway-tabs__sub" ref={onActionsSlot} />
@@ -79,30 +105,41 @@ export function PathwayTabs({ pathway, actions, workspace, onActionsSlot }: Prop
 
       {active === null && (
         // A new pathway shows as the next numbered button straight away; it only becomes a saved pathway once its
-        // first step is chosen, and choosing another pathway or the ✕ drops it.
-        <div className="pathway-tabs__switch">
+        // first step is chosen, and choosing another pathway (or Cancel in the summary) drops it.
+        <div className="pathway-tabs__switch" ref={switchRef}>
           <div className="pathway-tabs__tab pathway-tabs__tab--active">
             <PathwayButton
               name={defaultPathwayLabel(ownPathwayCount(pathway) + 1)}
+              position={tops.length + 1}
               total={tops.length + 1}
               open={menu === 'switch'}
               onToggle={() => setMenu(menu === 'switch' ? null : 'switch')}
             />
-            <span className="pathway-tabs__fill" aria-hidden="true" />
-            <button type="button" className="pathway-tabs__delete" title="Cancel this new pathway" aria-label="Cancel this new pathway" onClick={() => actions.selectPathway(tops[tops.length - 1])}>
-              ✕
-            </button>
           </div>
-          {menu === 'switch' && <SwitchMenu ids={tops} activeId={null} label={label} onSelect={select} onDelete={askDelete} />}
+          {menu === 'switch' && summary}
         </div>
       )}
 
-      <div className="pathway-tabs__menu-wrap">
-        <button type="button" className="pathway-tabs__new" aria-expanded={menu === 'new'} onClick={() => setMenu(menu === 'new' ? null : 'new')}>
-          + Add Pathway
+      <div className="pathway-tabs__menu-wrap" ref={addRef}>
+        {/* Just "+", like mobile; its name is in the tooltip and as the title of the menu it opens. */}
+        <button
+          type="button"
+          className="pathway-tabs__new pathway-tabs__new--icon"
+          aria-haspopup="menu"
+          aria-expanded={menu === 'new'}
+          aria-label="Add Pathway"
+          title="Add Pathway"
+          onClick={() => setMenu(menu === 'new' ? null : 'new')}
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
         </button>
         {menu === 'new' && (
-          <div className="pathway-tabs__menu" role="menu">
+          <div className="pathway-tabs__menu pathway-tabs__menu--add" role="menu" aria-label="Add Pathway">
+            <div className="pathway-tabs__menu-title" aria-hidden="true">
+              Add Pathway
+            </div>
             <button
               type="button"
               role="menuitem"
@@ -155,46 +192,25 @@ export function PathwayTabs({ pathway, actions, workspace, onActionsSlot }: Prop
   );
 }
 
-/** The pathway's name, followed by how many pathways there are once there is more than one: "Pathway 1 (2) ▾". With more than one it opens the switch menu. */
-function PathwayButton({ name, total, open, onToggle }: { name: string; total: number; open: boolean; onToggle: () => void }) {
-  const several = total > 1;
+/** The pathway's name and a caret; it drops down the summary of every pathway. With more than one, a corner bubble says which one is
+ * on show out of how many ("1/3"), as on mobile. */
+function PathwayButton({ name, position, total, open, onToggle }: { name: string; position: number; total: number; open: boolean; onToggle: () => void }) {
   return (
     <button
       type="button"
       className="pathway-tabs__select"
-      aria-haspopup={several ? 'menu' : undefined}
-      aria-expanded={several ? open : undefined}
-      onClick={several ? onToggle : undefined}
-      title={several ? 'Switch pathway' : undefined}
+      aria-haspopup="dialog"
+      aria-expanded={open}
+      aria-label={total > 1 ? `${name}, ${position} of ${total}. See all pathways` : `${name}. See pathway summary`}
+      onClick={onToggle}
+      title="See your pathways"
     >
-      {name}
-      {several && (
-        <>
-          {' '}
-          ({total}) <span className="pathway-tabs__caret" aria-hidden="true" />
-        </>
+      {name} <span className="pathway-tabs__caret" aria-hidden="true" />
+      {total > 1 && (
+        <span className="pathway-tabs__count" aria-hidden="true">
+          {position}/{total}
+        </span>
       )}
     </button>
-  );
-}
-
-/** Every pathway, to switch to; the one on show is marked. Each other pathway can also be deleted from here. */
-function SwitchMenu({ ids, activeId, label, onSelect, onDelete }: { ids: string[]; activeId: string | null; label: (id: string) => string; onSelect: (id: string) => void; onDelete: (id: string) => void }) {
-  return (
-    <div className="pathway-tabs__menu" role="menu">
-      {ids.map((id) => (
-        <div key={id} className="pathway-tabs__menu-row">
-          <button type="button" role="menuitem" className={id === activeId ? 'pathway-tabs__menu-item--active' : undefined} aria-current={id === activeId ? 'true' : undefined} onClick={() => onSelect(id)}>
-            {id === activeId ? '✓ ' : ''}
-            {label(id)}
-          </button>
-          {id !== activeId && (
-            <button type="button" className="pathway-tabs__menu-delete" title="Delete this pathway" aria-label={`Delete ${label(id)}`} onClick={() => onDelete(id)}>
-              ✕
-            </button>
-          )}
-        </div>
-      ))}
-    </div>
   );
 }
