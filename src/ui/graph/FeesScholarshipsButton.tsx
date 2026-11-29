@@ -695,7 +695,11 @@ export function FeesScholarshipsButton({ treeNodeId, actions, treeNode, node, in
         title={locked ? 'Complete 1. Enter Results and 2. Choose Uni & Course first' : undefined}
         onClick={() => setOpen(true)}
       >
-        <span>3. See Fees & Scholarships</span>
+        <span className="card-popup-button__label">
+          <span>3. See Fees & Scholarships</span>
+          {/* The scholarships and waivers counted so far (not the PTPTN loan, which is borrowed). */}
+          {!locked && totalSavedMYR > 0 && <span className="card-popup-button__summary">{formatSmallMYR(totalSavedMYR)} in scholarships</span>}
+        </span>
         <span className={`card-popup-button__status card-popup-button__status--${locked ? 'locked' : feesFillState}`}>
           {locked ? '🔒' : `${feesCounts.filled}/${feesCounts.total}`}
         </span>
@@ -744,7 +748,13 @@ export function FeesScholarshipsButton({ treeNodeId, actions, treeNode, node, in
                               }
                               name={ukAuFeeBreakdown ? 'less Tuition Scholarship' : 'less Merit Scholarship'}
                               chip={meritPending ? 'Enter results' : 'See scheme'}
-                              chipTone={meritPending ? 'todo' : 'view'}
+                              chipTone={
+                                meritPending
+                                  ? 'todo'
+                                  : meritScholarshipIncluded && activeFeeBreakdown && activeFeeBreakdown.deductionMYR.max > 0
+                                    ? 'done'
+                                    : 'view'
+                              }
                               amount={
                                 meritPending
                                   ? 'RM??'

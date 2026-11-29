@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PathwayActionsSlotContext } from './PathwayActionsSlotContext';
+import { StartingResultsButton, isProgrammeStart } from './StartingResultsButton';
 import { UNSET_ROOT_GRAPH_NODE_ID, useWorkingPathway } from '../../graph/store';
 import { getAncestorChain } from '../../graph/summary';
 import type { PathwayActions } from '../../hooks/useGraphState';
@@ -45,9 +46,12 @@ interface GraphCanvasProps {
   onOpenRecommended: () => void;
   /** Opens the canvas-wide Ready To Apply box (see App.tsx); the mobile journey's Ask Counsellor panel offers it. */
   onApply: () => void;
+  /** Desktop: the row under the Apply bar (see App.tsx) where the pathway button, its Discover More buttons and "+ Add Pathway"
+   * are drawn. Until it exists they stay under the starting card. */
+  pathwayBarSlot?: HTMLElement | null;
 }
 
-export function GraphCanvas({ selectedTreeNodeId, actions, workspace, onOpenStartingPoint, onOpenRecommended, onApply }: GraphCanvasProps) {
+export function GraphCanvas({ selectedTreeNodeId, actions, workspace, onOpenStartingPoint, onOpenRecommended, onApply, pathwayBarSlot = null }: GraphCanvasProps) {
   const pathway = useWorkingPathway();
   const isMobile = useIsMobileView();
   const rootGraphNodeId = pathway.nodes[pathway.rootId]?.graphNodeId;
@@ -91,6 +95,7 @@ export function GraphCanvas({ selectedTreeNodeId, actions, workspace, onOpenStar
         workspace={workspace}
         onOpenStartingPoint={onOpenStartingPoint}
         onOpenRecommended={onOpenRecommended}
+        pathwayBarSlot={pathwayBarSlot}
       />
     </div>
   );
@@ -105,6 +110,8 @@ interface PathwayBranchProps {
   workspace: 'student' | 'counsellor';
   onOpenStartingPoint: () => void;
   onOpenRecommended: () => void;
+  /** Root only: where the pathway bar goes (see GraphCanvasProps). */
+  pathwayBarSlot?: HTMLElement | null;
 }
 
 /** Bachelor's level and onwards (degree, master's, PhD, and the transfer years inside them): recommended pathways no longer apply. */
@@ -112,7 +119,17 @@ function isBachelorOrBeyond(graphNodeId: string): boolean {
   return /^(uk-|au-)?(degree|master|phd)-/.test(graphNodeId) || graphNodeId.startsWith('transfer-') || graphNodeId.startsWith('synth-');
 }
 
-function PathwayBranch({ treeNodeId, pathway, index, selectedTreeNodeId, actions, workspace, onOpenStartingPoint, onOpenRecommended }: PathwayBranchProps) {
+function PathwayBranch({
+  treeNodeId,
+  pathway,
+  index,
+  selectedTreeNodeId,
+  actions,
+  workspace,
+  onOpenStartingPoint,
+  onOpenRecommended,
+  pathwayBarSlot = null,
+}: PathwayBranchProps) {
   const [applyModalOpen, setApplyModalOpen] = useState(false);
   const [confirmRemove, setConfirmRemove] = useState(false);
   // The starting card owns the slot under the pathway button; the pathway's last card draws its action buttons into it.
@@ -250,6 +267,7 @@ function PathwayBranch({ treeNodeId, pathway, index, selectedTreeNodeId, actions
           eligibility={eligibility}
           selected={selectedTreeNodeId === treeNodeId}
           isRoot={isRoot}
+          hideFees={isRoot}
           institutionName={institutionName}
           institutionIsReal={!treeNode.customInstitutionName && Boolean(treeNode.selectedInstitutionId ?? transferTargetId)}
           fixedOffering={fixedOffering}
@@ -259,9 +277,13 @@ function PathwayBranch({ treeNodeId, pathway, index, selectedTreeNodeId, actions
           onRemove={() => (impact.kind === 'stage' ? actions.removeBranch(treeNodeId) : setConfirmRemove(true))}
         />
         <div ref={setSavingsSlot} className="card-savings-slot" />
-        {isRoot && <PathwayTabs pathway={pathway} actions={actions} workspace={workspace} onActionsSlot={setActionsSlot} />}
-        {/* The tutorial video stays under the starting card until the first stage is added. */}
-        {isRoot && workspace === 'student' && !hasChildren && <TutorialCard />}
+        {/* The pathway bar (pathway button, its Discover More buttons, "+ Add Pathway") is drawn in the row under the Apply bar. */}
+        {isRoot &&
+          (pathwayBarSlot ? (
+            createPortal(<PathwayTabs pathway={pathway} actions={actions} workspace={workspace} onActionsSlot={setActionsSlot} />, pathwayBarSlot)
+          ) : (
+            <PathwayTabs pathway={pathway} actions={actions} workspace={workspace} onActionsSlot={setActionsSlot} />
+          ))}
         {!treeNode.minimized && (
           <>
             <ProgrammeInfoButton
@@ -284,6 +306,10 @@ function PathwayBranch({ treeNodeId, pathway, index, selectedTreeNodeId, actions
               treeNode={treeNode}
               onConfirmResults={() => actions.confirmResults(treeNodeId)}
             />
+            {/* A starting programme the student is already in: its own results (what the next stages are checked against) come first. */}
+            {isRoot && isProgrammeStart(graphNode) && (
+              <StartingResultsButton treeNode={treeNode} graphNode={graphNode} onConfirm={() => actions.confirmResults(treeNodeId)} />
+            )}
             {treeNode.transfer ? (
               <TransferStepButton treeNode={treeNode} pathway={pathway} index={index} actions={actions} />
             ) : (
@@ -297,10 +323,12 @@ function PathwayBranch({ treeNodeId, pathway, index, selectedTreeNodeId, actions
                 meritTier={meritTier}
                 ukAuScholarshipPercent={ukAuScholarshipPercent}
                 instantStudent={instantStudent}
-                locked={uniStepLocked}
+                locked={isRoot ? false : uniStepLocked}
+                hideFees={isRoot}
               />
             )}
-            {graphNode.id.startsWith('transfer-') ? (
+            {/* The starting point is where the student already is: its fees are settled, so it has no fees step. */}
+            {isRoot ? null : graphNode.id.startsWith('transfer-') ? (
               <TransferFeeButton graphNodeId={graphNode.id} index={index} />
             ) : (
               <FeesScholarshipsButton
@@ -348,6 +376,8 @@ function PathwayBranch({ treeNodeId, pathway, index, selectedTreeNodeId, actions
             )}
           </>
         )}
+        {/* The tutorial video stays under the starting card (below its steps) until the first stage is added. */}
+        {isRoot && workspace === 'student' && !hasChildren && <TutorialCard />}
       </div>
       <div className="pathway-branch__children">
         {visibleChildIds.map((childId) => (

@@ -47,8 +47,8 @@ export function ResultsEntryModal({ levelId, qualificationName, treeNodeId, onCl
   const gradeKind = subjectGradeKindFor(levelId);
   const grades = subjectGradeOptionsFor(levelId);
   const subjects = subjectListFor(levelId);
-  // A degree's own subjects are never read by anything, so only its overall score is asked for.
-  const asksSubjects = kind !== 'none' && !levelId.startsWith('degree-');
+  // A degree's (or Master's) own subjects are never read by anything, so only its overall score is asked for.
+  const asksSubjects = kind !== 'none' && !levelId.startsWith('degree-') && !levelId.startsWith('master-');
 
   // With no card to judge a sample against (not opened from a card), only the actual-results form is offered.
   const canSample = treeNodeId !== undefined && kind !== 'none';
@@ -155,7 +155,7 @@ export function ResultsEntryModal({ levelId, qualificationName, treeNodeId, onCl
               <button type="button" className="results-choice__card results-choice__card--sample" onClick={() => switchTo('sample')}>
                 <span className="results-choice__icon" aria-hidden="true">🧭</span>
                 <span className="results-choice__text">
-                  <strong>No actual or trial results yet? Just pick a sample</strong>
+                  <strong>Pick a sample results</strong>
                   <small>Pick any sample results first, just to see your net fees. You can change them any time.</small>
                   {savedSource?.kind === 'sample' && <small className="results-choice__saved">✓ Currently saved: {savedSource.label}</small>}
                 </span>

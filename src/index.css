@@ -13698,3 +13698,185 @@ a.recommend-article:hover {
 .fee-receipt__total--net > span:last-child {
   font-size: 18px;
 }
+
+/* ---- Desktop: "See Our Free Services" above the Apply bar, and the pathway bar in a row under it ---- */
+
+/* "See Our Free Services" keeps its plain underlined-link look (see .app-main__free-services): small, above the Apply bar. */
+.app-main__pathway-bar {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 6px;
+}
+.app-main__pathway-bar:empty {
+  display: none;
+}
+
+/* One toolbar: [Pathway ▾ ✕][+ Add Pathway][save][share] | Ask Counsellor, Uni Course Life, Cost Summary, Save & Compare */
+.app-main__pathway-bar .pathway-tabs {
+  width: auto;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 2px 10px rgba(40, 30, 70, 0.07);
+}
+.app-main__pathway-bar .pathway-tabs__row > .pathway-tabs__switch {
+  flex: none;
+  min-width: 150px;
+}
+.app-main__pathway-bar .pathway-tabs__switch {
+  position: relative;
+  z-index: 30;
+}
+/* The pathway button as a pill, the same height as the buttons beside it. */
+.app-main__pathway-bar .pathway-tabs__tab {
+  min-height: 36px;
+  border-radius: 999px;
+  padding: 0 4px 0 6px;
+  align-items: center;
+}
+.app-main__pathway-bar .pathway-tabs__select {
+  font-size: 13px;
+  font-weight: 700;
+}
+.app-main__pathway-bar .pathway-tabs__delete {
+  position: static;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.app-main__pathway-bar .pathway-tabs__menu {
+  z-index: 40;
+}
+
+/* The pathway's Discover More buttons, side by side between thin dividers instead of a dotted tree under the card. */
+.app-main__pathway-bar .pathway-tabs__sub {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0 0 0 12px;
+  border-left: 1px solid var(--border);
+}
+.app-main__pathway-bar .pathway-tabs__sub > * {
+  flex: none;
+  width: auto;
+}
+.app-main__pathway-bar .pathway-tabs__sub > *::before {
+  content: none;
+}
+.app-main__pathway-bar .pathway-tabs__sub .ask-counsellor-menu__trigger--compact,
+.app-main__pathway-bar .pathway-tabs__sub .course-details-trigger__button,
+.app-main__pathway-bar .pathway-tabs__sub .cost-summary-trigger__button,
+.app-main__pathway-bar .pathway-tabs__sub .compare-paths-trigger__button {
+  width: auto;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px 6px 7px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+/* Their icons sit inside the pill, upright, instead of popping off the corner. */
+.app-main__pathway-bar .pathway-tabs__sub .trigger-badge,
+.app-main__pathway-bar .pathway-tabs__sub .ask-counsellor-menu__face {
+  position: static;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  transform: none;
+  box-shadow: none;
+}
+
+.app-main__pathway-bar .pathway-tabs__menu-wrap {
+  width: auto;
+  flex: none;
+}
+
+/* "+ Add Pathway" sits right beside the pathway button, then save and share, then the Discover More buttons:
+ * the row's own box is dissolved so its pieces can be ordered alongside the others. */
+.app-main__pathway-bar .pathway-tabs__row {
+  display: contents;
+}
+.app-main__pathway-bar .pathway-tabs__switch {
+  order: 1;
+}
+.app-main__pathway-bar .pathway-tabs__menu-wrap {
+  order: 2;
+  margin-right: 2px;
+}
+.app-main__pathway-bar .pathway-tabs__save,
+.app-main__pathway-bar .share-menu--pathway {
+  order: 3;
+}
+.app-main__pathway-bar .pathway-tabs__sub {
+  order: 4;
+  margin-left: 4px;
+}
+.app-main__pathway-bar .pathway-tabs .pathway-tabs__new {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* With the pathway bar above the canvas, the cards only need a little room above them. */
+.app-main__canvas-column:has(.app-main__pathway-bar:not(:empty)) .graph-canvas > .pathway-branch {
+  margin-top: 4px;
+}
+
+/* When the bar wraps onto more lines (narrower windows), the dividers would sit at odd places, so they go. */
+@media (max-width: 1100px) {
+  .app-main__pathway-bar .pathway-tabs__sub {
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+  /* Once it wraps onto its own line, it spans the bar so its buttons centre under the pathway button. */
+  .app-main__pathway-bar .pathway-tabs__sub:not(:empty) {
+    flex-basis: 100%;
+  }
+}
+
+
+/* "$" in the Cost Summary badge (the same mark as the mobile tile): big and heavy so it reads as clearly as the icons. */
+.trigger-badge__text {
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--badge-color);
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+/* A step button's label with, once that step is done, what was given underneath: "5A 2B", the university, the scholarships. */
+.card-popup-button__label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.card-popup-button__summary {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--text-h);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

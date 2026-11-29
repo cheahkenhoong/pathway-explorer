@@ -50,6 +50,8 @@ interface NodeCardProps {
   eligibility: EligibilityState | null;
   selected: boolean;
   isRoot: boolean;
+  /** The starting card: the student is already there, so no fee is shown. */
+  hideFees?: boolean;
   institutionName?: string | null;
   /** True when `institutionName` is a real university from the data (not a student-typed custom name),
    * so a campus photo can be looked up for it. */
@@ -77,6 +79,7 @@ export function NodeCard({
   eligibility,
   selected,
   isRoot,
+  hideFees = false,
   institutionName,
   institutionIsReal = false,
   fixedOffering,
@@ -165,7 +168,7 @@ export function NodeCard({
         ) : (
           node.duration && <span className="node-card__meta">{formatDuration(node.duration)}</span>
         )}
-        {feeBreakdown ? (
+        {hideFees ? null : feeBreakdown ? (
           <span className="node-card__meta node-card__fee">
             <s className="node-card__fee-gross">{formatCost({ minMYR: feeBreakdown.grossMYR.min, maxMYR: feeBreakdown.grossMYR.max })}</s>
             <span className="node-card__fee-net">{formatCost({ minMYR: feeBreakdown.netMYR.min, maxMYR: feeBreakdown.netMYR.max })}</span>

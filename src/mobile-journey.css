@@ -12,7 +12,6 @@
   --m-purple-deep: #4a21c9;
   --m-purple-link: #5b2ee0;
   --m-purple-tint: #efeaff;
-  --m-tray: #f4f0ff;
   --m-green: #0f9d63;
   --m-green-dark: #0b7a4c;
   --m-green-tint: #e0f4ea;
@@ -37,7 +36,7 @@
   color: var(--m-body);
 }
 
-/* The page itself scrolls (not the canvas), so the pathway bar and tray can stick under the app bar. */
+/* The page itself scrolls (not the canvas), so the pathway section can stick under the app bar. */
 :root[data-view='mobile'] .app-main__canvas-column,
 :root[data-view='mobile'] .graph-canvas.graph-canvas--mobile {
   overflow: visible;
@@ -78,7 +77,7 @@
   font-weight: 600;
 }
 
-/* ---- Pinned header: pathway chips + Discover More tray ---- */
+/* ---- Pinned header: pathway chips, Save/Share and the Discover More icons in one section ---- */
 
 :root[data-view='mobile'] .m-journey-header {
   position: sticky;
@@ -94,64 +93,6 @@
   gap: 8px;
 }
 
-:root[data-view='mobile'] .m-pathbar__chips {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-:root[data-view='mobile'] .m-pathbar__chips::-webkit-scrollbar,
-:root[data-view='mobile'] .m-tray__track::-webkit-scrollbar {
-  display: none;
-}
-
-:root[data-view='mobile'] .m-chip {
-  flex: none;
-  display: flex;
-  align-items: center;
-  height: 44px;
-  border-radius: 22px;
-  border: 2px solid var(--m-red);
-  background: #fff;
-}
-
-:root[data-view='mobile'] .m-chip--on {
-  border-color: var(--m-red);
-  background: var(--m-purple-tint);
-}
-
-:root[data-view='mobile'] .m-chip__label {
-  height: 100%;
-  padding: 0 16px;
-  border: 0;
-  background: none;
-  border-radius: 22px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--m-body);
-  white-space: nowrap;
-}
-
-:root[data-view='mobile'] .m-chip--on .m-chip__label {
-  color: var(--m-purple-deep);
-}
-
-:root[data-view='mobile'] .m-chip__close {
-  width: 40px;
-  height: 44px;
-  margin-left: -4px;
-  border: 0;
-  background: none;
-  color: var(--m-purple-deep);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 :root[data-view='mobile'] .m-chip-add {
   flex: none;
   width: 44px;
@@ -164,177 +105,6 @@
   align-items: center;
   justify-content: center;
   padding: 0;
-}
-
-:root[data-view='mobile'] .m-tray {
-  position: relative;
-  background: var(--m-tray);
-  border-top: 1.5px solid var(--m-purple);
-  border-bottom: 1px solid #e0d8f7;
-}
-
-:root[data-view='mobile'] .m-tray__notch {
-  position: absolute;
-  top: -8px;
-  width: 14px;
-  height: 14px;
-  background: var(--m-tray);
-  border-top: 1.5px solid var(--m-purple);
-  border-left: 1.5px solid var(--m-purple);
-  border-radius: 3px 0 0 0;
-  transform: rotate(45deg);
-  transition: left 0.28s cubic-bezier(0.3, 0.7, 0.2, 1);
-  z-index: 3;
-}
-
-:root[data-view='mobile'] .m-tray__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 16px 0;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  color: var(--m-muted);
-}
-
-:root[data-view='mobile'] .m-tray__name {
-  color: var(--m-purple-deep);
-}
-
-:root[data-view='mobile'] .m-tray__track {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 16px;
-  padding: 6px 16px 10px;
-  cursor: grab;
-  scrollbar-width: none;
-}
-
-:root[data-view='mobile'] .m-tile {
-  flex: none;
-  scroll-snap-align: start;
-  width: 156px;
-  min-height: 48px;
-  padding: 7px 10px;
-  border-radius: 14px;
-  border: 1px solid #e2dbf6;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  text-align: left;
-  user-select: none;
-}
-
-:root[data-view='mobile'] .m-tile__icon {
-  flex: none;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-:root[data-view='mobile'] .m-tile__label {
-  font-size: 13px;
-  font-weight: 800;
-  color: var(--m-ink);
-  line-height: 1.2;
-}
-
-:root[data-view='mobile'] .m-tile--counsellor {
-  border-color: var(--m-green-dark);
-  background: var(--m-green-dark);
-  box-shadow: 0 3px 10px rgba(11, 122, 76, 0.35);
-}
-
-:root[data-view='mobile'] .m-tile--counsellor .m-tile__icon {
-  background: #fff;
-  color: var(--m-green-dark);
-}
-
-:root[data-view='mobile'] .m-tile--counsellor .m-tile__icon:has(.m-tile__photo) {
-  width: 32px;
-  height: 32px;
-  margin: -1px 0;
-  border-radius: 50%;
-  overflow: hidden;
-  background: #fff;
-  box-shadow: 0 0 0 2px #fff;
-}
-
-:root[data-view='mobile'] .m-tile__photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
-}
-
-:root[data-view='mobile'] .m-tile--counsellor .m-tile__label {
-  color: #fff;
-}
-
-:root[data-view='mobile'] .m-tile--life .m-tile__icon {
-  background: #f6a73c;
-}
-
-:root[data-view='mobile'] .m-tile--info .m-tile__icon {
-  background: #d1425a;
-}
-
-:root[data-view='mobile'] .m-tile--cost .m-tile__icon {
-  background: #3b5bdb;
-}
-
-:root[data-view='mobile'] .m-tile--compare .m-tile__icon {
-  background: var(--m-purple);
-}
-
-:root[data-view='mobile'] .m-tray__fade {
-  position: absolute;
-  right: 0;
-  bottom: 1px;
-  width: 56px;
-  height: 62px;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(244, 240, 255, 0), var(--m-tray) 85%);
-}
-
-:root[data-view='mobile'] .m-tray__arrow {
-  position: absolute;
-  bottom: 15px;
-  z-index: 2;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid #e0dce9;
-  background: #fff;
-  color: var(--m-purple-deep);
-  box-shadow: 0 2px 8px rgba(40, 30, 70, 0.18);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-
-:root[data-view='mobile'] .m-tray__arrow--left {
-  left: 6px;
-}
-
-:root[data-view='mobile'] .m-tray__arrow--right {
-  right: 6px;
-}
-
-:root[data-view='mobile'] .m-tray__hint {
-  padding: 0 16px 10px;
-  font-size: 12.5px;
-  font-weight: 700;
-  color: #8a5a00;
 }
 
 /* The real buttons behind the tiles/steps: kept mounted (they own the pop-ups) but out of sight. Fixed pop-ups inside
@@ -1146,12 +916,6 @@
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
 }
 
-/* Tray arrows only show when there is something to slide to. */
-:root[data-view='mobile'] .m-tray__arrow[hidden],
-:root[data-view='mobile'] .m-tray__fade[hidden] {
-  display: none;
-}
-
 /* "+ Build a transfer", under Add next stage: a quieter dashed row of the same shape. */
 :root[data-view='mobile'] .m-add-row .transfer-builder {
   display: block;
@@ -1276,7 +1040,7 @@
   cursor: pointer;
 }
 
-/* ---- A more compact pinned top: slimmer app bar, pathway bar and Discover More tray; the tray tucks away while scrolling down ---- */
+/* ---- A more compact pinned top: slimmer app bar and pathway section ---- */
 
 :root[data-view='mobile'] {
   --m-appbar-h: 54px;
@@ -1316,17 +1080,12 @@
   gap: 6px;
 }
 
-:root[data-view='mobile'] .m-chip,
 :root[data-view='mobile'] .m-chip-add {
   height: 40px;
 }
 
 :root[data-view='mobile'] .m-chip-add {
   width: 40px;
-}
-
-:root[data-view='mobile'] .m-chip__label {
-  font-size: 13.5px;
 }
 
 :root[data-view='mobile'] .m-pathbar .pathway-tabs__save,
@@ -1341,108 +1100,321 @@
   gap: 3px;
 }
 
-:root[data-view='mobile'] .m-tray {
-  z-index: 1;
-  transition:
-    transform 0.25s ease,
-    opacity 0.2s ease;
+/* ---- One pinned section: the pathway switcher on the left (+ beside it, Save/Share under it) and the Discover More icons in a row on the right ---- */
+
+:root[data-view='mobile'] .m-pathbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'switch tools'
+    'hint hint';
+  align-items: center;
+  gap: 6px 6px;
+  padding: 8px 10px 8px 12px;
+  border-bottom: 1px solid #e0d8f7;
+  box-shadow: 0 2px 8px rgba(40, 30, 70, 0.06);
 }
 
-:root[data-view='mobile'] .m-tray--hidden {
-  transform: translateY(-100%);
-  opacity: 0;
-  pointer-events: none;
+:root[data-view='mobile'] .m-pathbar__switch {
+  grid-area: switch;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-:root[data-view='mobile'] .m-tray__head {
-  padding: 5px 16px 0;
-  font-size: 10px;
-}
-
-:root[data-view='mobile'] .m-tray__track {
-  padding: 4px 16px 7px;
-}
-
-:root[data-view='mobile'] .m-tile {
-  min-height: 40px;
-  padding: 4px 9px;
-  gap: 8px;
-}
-
-:root[data-view='mobile'] .m-tile__icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-}
-
-:root[data-view='mobile'] .m-tile__label {
-  font-size: 12.5px;
-}
-
-:root[data-view='mobile'] .m-tile--counsellor .m-tile__icon:has(.m-tile__photo) {
-  width: 30px;
-  height: 30px;
-}
-
-:root[data-view='mobile'] .m-tray__arrow {
-  width: 30px;
-  height: 30px;
-  bottom: 10px;
-}
-
-:root[data-view='mobile'] .m-tray__fade {
-  height: 48px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root[data-view='mobile'] .m-tray {
-    transition: none;
-  }
-}
-
-/* The header's own box stays the same height when the tray tucks away; it must not catch taps meant for the cards showing through. */
-:root[data-view='mobile'] .m-journey-header {
-  pointer-events: none;
-}
-
-:root[data-view='mobile'] .m-pathbar,
-:root[data-view='mobile'] .m-tray:not(.m-tray--hidden) {
-  pointer-events: auto;
-}
-
-/* The arrow beside the active Pathway name: opens/closes the Discover More tray. Down while it shows, up once it is tucked away. */
-:root[data-view='mobile'] .m-chip__arrow {
-  flex: none;
-  width: 28px;
-  height: 100%;
-  border: 0;
-  background: none;
+:root[data-view='mobile'] .m-switch {
+  position: relative;
+  min-width: 0;
+  height: 38px;
+  padding: 0 6px 0 11px;
+  border-radius: 19px;
+  border: 1.5px solid var(--m-purple);
+  background: var(--m-purple-tint);
   color: var(--m-purple-deep);
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 0;
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
 }
 
-:root[data-view='mobile'] .m-chip__arrow svg {
+:root[data-view='mobile'] .m-switch__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* "1/3": a small bubble on the button's top-right corner, so it never takes room from the pathway's name. */
+:root[data-view='mobile'] .m-switch__count {
+  position: absolute;
+  top: -7px;
+  right: -4px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: var(--m-purple);
+  border: 1.5px solid #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-switch__chevron {
+  flex: none;
   transition: transform 0.2s ease;
 }
 
-:root[data-view='mobile'] .m-chip__arrow--up svg {
+:root[data-view='mobile'] .m-switch--open .m-switch__chevron {
   transform: rotate(180deg);
 }
 
-:root[data-view='mobile'] .m-chip--on .m-chip__label {
-  font-size: 12.5px;
+:root[data-view='mobile'] .m-pathbar__switch .m-chip-add {
+  flex: none;
+  width: 34px;
+  height: 34px;
 }
 
-:root[data-view='mobile'] .m-chip__close {
-  width: 34px;
-  margin-left: -6px;
+:root[data-view='mobile'] .m-switch__menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  width: min(280px, calc(100vw - 28px));
+  padding: 6px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #e2dbf6;
+  box-shadow: 0 12px 32px rgba(40, 30, 70, 0.22);
+  animation: m-switch-in 0.16s ease-out;
+}
+
+@keyframes m-switch-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+:root[data-view='mobile'] .m-switch__head {
+  padding: 6px 10px 4px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--m-muted);
+}
+
+:root[data-view='mobile'] .m-switch__item {
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--m-ink);
+  cursor: pointer;
+}
+
+:root[data-view='mobile'] .m-switch__item:hover,
+:root[data-view='mobile'] .m-switch__item:focus-visible {
+  background: #f6f4f8;
+}
+
+:root[data-view='mobile'] .m-switch__item--on {
+  background: var(--m-purple-tint);
+}
+
+:root[data-view='mobile'] .m-switch__radio {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #cfc6ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:root[data-view='mobile'] .m-switch__item--on .m-switch__radio {
+  border-color: var(--m-purple);
+  background: var(--m-purple);
+  color: #fff;
+}
+
+:root[data-view='mobile'] .m-switch__text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-view='mobile'] .m-switch__label {
+  font-size: 14px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-view='mobile'] .m-switch__sub {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--m-muted);
+}
+
+:root[data-view='mobile'] .m-switch__divider {
+  height: 1px;
+  margin: 4px 8px;
+  background: #ece8f4;
+}
+
+:root[data-view='mobile'] .m-switch__item--danger {
+  min-height: 42px;
+  color: var(--m-red);
+}
+
+:root[data-view='mobile'] .m-switch__item--danger .m-switch__radio {
+  border: 0;
+}
+
+:root[data-view='mobile'] .m-switch__item--danger .m-switch__label {
+  font-size: 13.5px;
+}
+
+:root[data-view='mobile'] .m-pathbar__tools {
+  grid-area: tools;
+  display: flex;
+  gap: 4px;
+}
+
+:root[data-view='mobile'] .m-pathbar__actions {
+  flex: none;
+  flex-direction: row;
+  gap: 4px;
+}
+
+/* Save and Share beside +: round icons only (their names stay in the tooltip and for screen readers). */
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save,
+:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger {
+  width: 32px;
+  min-width: 0;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  gap: 0;
+}
+
+:root[data-view='mobile'] .m-pathbar .pathway-tabs__save::after,
+:root[data-view='mobile'] .m-pathbar .m-share .share-menu__trigger::after {
+  content: none;
+}
+
+:root[data-view='mobile'] .m-tool {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(40, 30, 70, 0.16);
+  cursor: pointer;
+}
+
+:root[data-view='mobile'] .m-tool:focus-visible {
+  outline: 2px solid var(--m-purple);
+  outline-offset: 2px;
+}
+
+/* The same colours as the desktop buttons: Ask Counsellor green, Uni, Course, Life yellow, Cost Summary light red, Save & Compare blue. */
+:root[data-view='mobile'] .m-tool--counsellor {
+  background: #0f9d63;
+  box-shadow:
+    0 0 0 2px #0f9d63,
+    0 2px 8px rgba(15, 157, 99, 0.35);
+}
+
+:root[data-view='mobile'] .m-tool--counsellor {
+  overflow: hidden;
+}
+
+/* How many pathways are saved: a small bubble on the Save & Compare icon's corner (only once there is one). */
+:root[data-view='mobile'] .m-tool__count {
+  position: absolute;
+  top: -7px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  border: 1.5px solid #fff;
+  background: var(--m-red);
+  color: #fff;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
+}
+
+:root[data-view='mobile'] .m-tool__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+:root[data-view='mobile'] .m-tool--info {
+  background: #ffd43b;
+  color: #4d3b00;
+  box-shadow: inset 0 0 0 1.5px #e0b000;
+}
+
+:root[data-view='mobile'] .m-tool--cost {
+  background: #ff9c9c;
+  color: #5c0d0d;
+  box-shadow: inset 0 0 0 1.5px #ef6f6f;
+}
+
+:root[data-view='mobile'] .m-tool--compare {
+  background: #2f6feb;
+}
+
+:root[data-view='mobile'] .m-tool__dollars {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1;
+  font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+
+:root[data-view='mobile'] .m-pathbar__hint {
+  grid-area: hint;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #8a5a00;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-view='mobile'] .m-chip__arrow svg {
+  :root[data-view='mobile'] .m-switch__chevron {
     transition: none;
   }
+  :root[data-view='mobile'] .m-switch__menu {
+    animation: none;
+  }
+}
+
+/* The starting card's own steps (a starting programme: enter its results, choose its university), under the card. */
+:root[data-view='mobile'] .m-start-steps {
+  position: relative;
 }

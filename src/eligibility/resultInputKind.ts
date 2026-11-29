@@ -49,6 +49,8 @@ export function resultInputKindFor(graphNodeId: string): ResultInputKind {
   if (isNonMyDegreeNode(graphNodeId)) return 'none';
   if (EXACT_KIND[graphNodeId]) return EXACT_KIND[graphNodeId];
   if (graphNodeId.startsWith('foundation-') || graphNodeId.startsWith('diploma-') || graphNodeId.startsWith('degree-')) return 'cgpa';
+  // A Master's is graded as a CGPA too (asked for when a student starts from a Master's they are in).
+  if (graphNodeId.startsWith('master-')) return 'cgpa';
   // A UK or Australian Foundation is judged against the same Foundation entry row as a Malaysian one ("Foundation CGPA
   // 2.00", see programmeNameForParent), so it takes a CGPA too. As subject grades it could never pass that row: the
   // degree after it showed INELIGIBLE for any grade, and a sample result saved nothing at all (2026-11-18).

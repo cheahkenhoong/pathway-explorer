@@ -125,8 +125,9 @@ export function CourseDetailsButton({ treeNodeId, pathway, index, actions }: { t
         }}
       >
         <span className="trigger-badge trigger-badge--amber" aria-hidden="true">
+          {/* A university building, the same icon as the mobile tile. */}
           <svg viewBox="0 0 24 24" className="trigger-badge__icon">
-            <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5v-15zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5v-15z" />
+            <path d="M3 9.5L12 4l9 5.5M5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18" />
           </svg>
         </span>
         Uni, Course, Life

@@ -233,10 +233,8 @@ export function CostSummaryButton({ treeNodeId, pathway, index, actions }: CostS
     <div className="cost-summary-trigger">
       <button type="button" className="cost-summary-trigger__button" onClick={() => setOpen(true)}>
         <span className="trigger-badge trigger-badge--red" aria-hidden="true">
-          <svg viewBox="0 0 24 24" className="trigger-badge__icon">
-            <path d="M12 2.5v19" />
-            <path d="M16.5 7.5c0-2.2-2-3.5-4.5-3.5S7.5 5.3 7.5 7.6c0 2.3 2 3.1 4.5 3.7s4.5 1.4 4.5 3.8c0 2.3-2 3.6-4.5 3.6S7.5 17.4 7.5 15" />
-          </svg>
+          {/* A bold "$", the same mark as the mobile tile. */}
+          <span className="trigger-badge__text">$</span>
         </span>
         Cost Summary
       </button>

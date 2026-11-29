@@ -1,4 +1,5 @@
 import { nearestRealAncestor } from '../../graph/summary';
+import { resultsConfirmedOn } from '../../graph/confirmedResults';
 import { cardStepLocks, hasChosenUniversity, isResultsStepComplete, isUniCourseStepComplete } from '../../graph/cardSteps';
 import type { PathwayActions } from '../../hooks/useGraphState';
 import { useEligibility, useLeveledResults } from '../../hooks/useEligibility';
@@ -54,7 +55,7 @@ export function useStageCardData(treeNodeId: string, pathway: Pathway, index: Gr
   const previousQualification = isRoot ? undefined : nearestRealAncestor(pathway, treeNodeId);
   const resultsStepComplete =
     !previousQualification ||
-    (treeNode.resultsConfirmed === true && isResultsStepComplete(resultsByLevel, aggregateResultsByLevel, previousQualification.graphNodeId));
+    (resultsConfirmedOn(pathway, treeNodeId) && isResultsStepComplete(resultsByLevel, aggregateResultsByLevel, previousQualification.graphNodeId));
   const uniStepComplete = isUniCourseStepComplete(treeNode, graphNode, institutions);
   const { uniLocked: uniStepLocked, feesLocked: feesStepLocked } = cardStepLocks({
     resultsComplete: resultsStepComplete,

@@ -8,6 +8,8 @@ import type { GraphIndex } from '../../graph/traversal';
 import { RESULT_TYPE_LABEL } from '../../types/eligibility';
 import { useEligibilityDescription, useEligibilityExplanation, useLeveledResults, useSecondaryPrerequisiteCheck } from '../../hooks/useEligibility';
 import { nearestRealAncestor } from '../../graph/summary';
+import { resultsConfirmedOn } from '../../graph/confirmedResults';
+import { summarizeResults } from '../../graph/resultsSummary';
 import { enterResultsLabel, shortQualificationName } from '../../graph/qualificationLabel';
 import { resultsStepCounts } from '../../graph/cardSteps';
 import { computeEffectiveProperties } from '../../graph/effectiveProperties';
@@ -86,7 +88,7 @@ interface EntryRequirementButtonProps {
  * on the root/starting-point card: there's no ancestor to check against there, and the root's own
  * results are entered one card down instead (on whichever card comes right after it).
  */
-export function EntryRequirementButton({ treeNodeId, pathway, index, graphNode, edge, eligibility, treeNode, onConfirmResults }: EntryRequirementButtonProps) {
+export function EntryRequirementButton({ treeNodeId, pathway, index, graphNode, edge, eligibility, onConfirmResults }: EntryRequirementButtonProps) {
   const [open, setOpen] = useState(false);
   const [entryOpen, setEntryOpen] = useState(false);
   // Set when the Cost Summary opened this box: closing it brings the Cost Summary back (see scrollToCard.ts).
@@ -125,6 +127,8 @@ export function EntryRequirementButton({ treeNodeId, pathway, index, graphNode, 
   const ancestor = isRoot ? null : nearestRealAncestor(pathway, treeNodeId);
   if (isRoot || !ancestor) return null;
   const ancestorGraphNode = index.graph.nodes[ancestor.graphNodeId];
+  // Confirmed on this card, or on the starting card when the qualification before this one is the starting programme.
+  const confirmedHere = resultsConfirmedOn(pathway, treeNodeId);
 
   const exemptMonths = edge?.advancedStandingMonths ?? 0;
   const { advancedStandingNote } = computeEffectiveProperties(graphNode, exemptMonths);
@@ -141,15 +145,18 @@ export function EntryRequirementButton({ treeNodeId, pathway, index, graphNode, 
   const savedResultCount = resultsByLevel[ancestor.graphNodeId]?.length ?? 0;
   const savedAggregate = aggregateResultsByLevel[ancestor.graphNodeId];
   const hasSavedResults = savedResultCount > 0 || Boolean(savedAggregate);
-  const requirementCounts = resultsStepCounts(eligibilityExplanation, eligibility, treeNode.resultsConfirmed === true && hasSavedResults);
+  const requirementCounts = resultsStepCounts(eligibilityExplanation, eligibility, confirmedHere && hasSavedResults);
   const requirementFillState = fillState(requirementCounts.filled, requirementCounts.total);
   // Saved grades only count once confirmed on this card; before that, say they are waiting to be confirmed.
   const sampleHere = sampleLevels.find((l) => l.levelId === ancestor.graphNodeId);
+  // Once confirmed, the button says what was entered ("5A 2B", "CGPA 3.50") instead of just that something was.
+  const resultsSummary =
+    confirmedHere && hasSavedResults ? summarizeResults(ancestor.graphNodeId, resultsByLevel[ancestor.graphNodeId], savedAggregate) : null;
   const sourceHere = resultsSourceByLevel[ancestor.graphNodeId];
   const ownResultType = sourceHere?.kind === 'actual' ? sourceHere.resultType : undefined;
   const resultsEntered = !hasSavedResults
     ? null
-    : treeNode.resultsConfirmed === true
+    : confirmedHere
       ? savedResultCount > 0
         ? `${savedResultCount} subject${savedResultCount === 1 ? '' : 's'} entered`
         : 'Overall result entered'
@@ -162,7 +169,15 @@ export function EntryRequirementButton({ treeNodeId, pathway, index, graphNode, 
         className={`card-popup-button__trigger card-popup-button__trigger--${requirementFillState}${spotlightShining ? ' spotlight-shine' : ''}`}
         onClick={() => setOpen(true)}
       >
-        <span>{buttonLabel}</span>
+        <span className="card-popup-button__label">
+          <span>{buttonLabel}</span>
+          {resultsSummary && (
+            <span className="card-popup-button__summary">
+              {resultsSummary}
+              {sampleHere ? ' (sample)' : ''}
+            </span>
+          )}
+        </span>
         <span className={`card-popup-button__status card-popup-button__status--${requirementFillState}`} aria-hidden="true">
           {requirementCounts.filled}/{requirementCounts.total}
         </span>
@@ -201,7 +216,7 @@ export function EntryRequirementButton({ treeNodeId, pathway, index, graphNode, 
                   {resultsEntered && (
                     <p className="results-cta__status">
                       ✓ {resultsEntered}
-                      {sampleHere && treeNode.resultsConfirmed === true && (
+                      {sampleHere && confirmedHere && (
                         <>
                           {' '}
                           <span className="sample-badge" title="These are sample results, not your own">Sample: {sampleHere.label}</span>

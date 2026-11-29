@@ -30,6 +30,8 @@ type StepState = 'done' | 'partial' | 'current' | 'locked';
 interface TriggerReading {
   state: StepState;
   counts: string | null;
+  /** What the step's real button says was given: "5A 2B", the university, "RM4,200 in scholarships". */
+  summary: string | null;
 }
 const FILL_TO_STATE: Record<string, StepState> = { full: 'done', partial: 'partial', empty: 'current', locked: 'locked' };
 
@@ -41,7 +43,8 @@ function readTriggers(root: HTMLElement): Partial<Record<1 | 2 | 3, TriggerReadi
     const fill = /card-popup-button__trigger--(empty|partial|full|locked)/.exec(trigger.className)?.[1];
     if (!fill) continue;
     const badge = trigger.querySelector('.card-popup-button__status')?.textContent?.trim() ?? '';
-    out[n] = { state: FILL_TO_STATE[fill], counts: /^\d+\/\d+$/.test(badge) ? badge : null };
+    const summary = trigger.querySelector('.card-popup-button__summary')?.textContent?.trim() || null;
+    out[n] = { state: FILL_TO_STATE[fill], counts: /^\d+\/\d+$/.test(badge) ? badge : null, summary };
   }
   return out;
 }
@@ -216,7 +219,7 @@ export function MobileStageCard({
     {
       n: 1,
       label: `Enter ${previousName} results`,
-      sub: s1 === 'done' ? 'Results saved' : s1 === 'partial' ? 'Some results still missing' : 'Or pick a sample to start',
+      sub: s1 === 'done' ? (readings?.[1]?.summary ?? 'Results saved') : s1 === 'partial' ? 'Some results still missing' : 'Or pick a sample to start',
       right: s1 === 'done' ? 'Done' : s1 === 'partial' ? (readings?.[1]?.counts ?? 'Open') : 'Start',
       state: s1,
     },
@@ -225,7 +228,7 @@ export function MobileStageCard({
       label: 'Choose uni & course',
       sub:
         s2 === 'done'
-          ? (institutionName ?? 'Chosen')
+          ? (readings?.[2]?.summary ?? institutionName ?? 'Chosen')
           : s2 === 'partial'
             ? 'Almost there: finish your choice'
             : s2 === 'current'
@@ -239,9 +242,11 @@ export function MobileStageCard({
       label: 'See fees & scholarships',
       sub:
         s3 === 'done'
-          ? 'Scholarships & fees reviewed'
+          ? (readings?.[3]?.summary ?? 'Scholarships & fees reviewed')
           : s3 === 'partial'
-            ? 'Some items still to review'
+            ? readings?.[3]?.summary
+              ? `${readings[3].summary} so far`
+              : 'Some items still to review'
             : s3 === 'current'
               ? 'Review scholarships & fees'
               : 'Unlocks after step 2',

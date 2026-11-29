@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Pathway, PathwayTreeNode } from '../types/pathway';
 import type { AcademicResult } from '../types/eligibility';
-import { confirmedResultsFor } from './confirmedResults';
+import { confirmedResultsFor, resultsConfirmedOn } from './confirmedResults';
 import { graph } from '../data/seed';
 import { buildIndex } from './traversal';
 import { explainNodeEligibility } from '../eligibility/engine';
@@ -53,5 +53,35 @@ describe('confirmedResultsFor', () => {
     const index = buildIndex(graph);
     expect(computeEligibilityForNode(pathway({ aLevel: true }), 'd', saved, {}, index)).toBe('UNKNOWN');
     expect(computeEligibilityForNode(pathway({ aLevel: true, degree: true }), 'd', saved, {}, index)).toBe('ELIGIBLE');
+  });
+});
+
+/** Starting from a Diploma the student is already in -> Degree -> Master's, with the starting card confirmed or not. */
+function diplomaStart(rootConfirmed: boolean): Pathway {
+  const nodes = {
+    r: { ...base, id: 'r', graphNodeId: 'diploma-compsci', parentId: null, edgeId: null, childrenIds: ['d'], resultsConfirmed: rootConfirmed },
+    d: { ...base, id: 'd', graphNodeId: 'degree-compsci', parentId: 'r', edgeId: 'y', childrenIds: ['m'] },
+    m: { ...base, id: 'm', graphNodeId: 'master-compsci', parentId: 'd', edgeId: 'z', childrenIds: [] },
+  } as unknown as Record<string, PathwayTreeNode>;
+  return { id: 'p', name: 'p', rootId: 'r', nodes, countryOrigin: 'MY', countryDestination: 'MY', createdAt: '', lastModified: '' } as unknown as Pathway;
+}
+
+describe('results entered on a starting programme', () => {
+  const diplomaCgpa = { 'diploma-compsci': { kind: 'cgpa', value: 3.4 }, 'degree-compsci': { kind: 'cgpa', value: 3.1 } } as const;
+  it('carry to every stage after the starting card once Done is pressed there', () => {
+    expect(confirmedResultsFor(diplomaStart(true), 'd', {}, diplomaCgpa).aggregateResultsByLevel).toEqual({ 'diploma-compsci': diplomaCgpa['diploma-compsci'] });
+    expect(confirmedResultsFor(diplomaStart(true), 'm', {}, diplomaCgpa).aggregateResultsByLevel).toEqual({ 'diploma-compsci': diplomaCgpa['diploma-compsci'] });
+  });
+  it('do not count before Done is pressed on the starting card', () => {
+    expect(confirmedResultsFor(diplomaStart(false), 'd', {}, diplomaCgpa).aggregateResultsByLevel).toEqual({});
+  });
+  it("count as the next card's own results step, but not a later card's", () => {
+    expect(resultsConfirmedOn(diplomaStart(true), 'd')).toBe(true);
+    expect(resultsConfirmedOn(diplomaStart(false), 'd')).toBe(false);
+    // The Master's card asks for the Degree results, which the starting card does not hold.
+    expect(resultsConfirmedOn(diplomaStart(true), 'm')).toBe(false);
+  });
+  it('a school-qualification start never confirms anything by itself', () => {
+    expect(resultsConfirmedOn(pathway({}), 'a')).toBe(false);
   });
 });

@@ -24,10 +24,27 @@ export function confirmedResultsFor(
   const carriedLevelIds = new Set<string>();
   for (const node of getAncestorChain(pathway, treeNodeId)) {
     if (node.id === treeNodeId || node.resultsConfirmed !== true) continue;
+    // A starting programme (Diploma, Degree, ...) confirms its OWN results on the starting card; they carry to every stage after it.
+    if (node.parentId === null) {
+      carriedLevelIds.add(node.graphNodeId);
+      continue;
+    }
     const previous = nearestRealAncestor(pathway, node.id);
     if (previous) carriedLevelIds.add(previous.graphNodeId);
   }
   const only = <T,>(all: Record<string, T>): Record<string, T> =>
     Object.fromEntries(Object.entries(all).filter(([levelId]) => carriedLevelIds.has(levelId)));
   return { resultsByLevel: only(resultsByLevel), aggregateResultsByLevel: only(aggregateResultsByLevel) };
+}
+
+/**
+ * Whether a card's "Enter My [xx] Results" step counts as confirmed: pressed Done on the card itself, or, for a card straight
+ * after a starting programme (Diploma, Degree, ...), on the starting card, where those results are entered.
+ */
+export function resultsConfirmedOn(pathway: Pathway, treeNodeId: string): boolean {
+  const node = pathway.nodes[treeNodeId];
+  if (!node) return false;
+  if (node.resultsConfirmed === true) return true;
+  const previous = nearestRealAncestor(pathway, treeNodeId);
+  return Boolean(previous && previous.parentId === null && previous.resultsConfirmed === true);
 }

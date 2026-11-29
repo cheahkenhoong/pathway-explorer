@@ -67,6 +67,8 @@ function PathwayExplorer({
   const [startingPointOpen, setStartingPointOpen] = useState(false);
   const [canvasApplyModalOpen, setCanvasApplyModalOpen] = useState(false);
   const [freeServicesOpen, setFreeServicesOpen] = useState(false);
+  // Desktop: the row under the Apply bar that GraphCanvas draws the pathway bar into.
+  const [pathwayBarSlot, setPathwayBarSlot] = useState<HTMLElement | null>(null);
   const actions = usePathwayActions(setSelectedTreeNodeId);
   const { restart: restartWallGarden } = useWallGarden();
   const { clearIdentity: clearProfileIdentity } = useStudentProfile();
@@ -197,10 +199,12 @@ function PathwayExplorer({
         <div className="app-main__canvas-column">
           {!rootUnset && (
             <div className="app-main__apply-line">
-              <ApplyOffersButton onClick={() => setCanvasApplyModalOpen(true)} />
               <button type="button" className="app-main__free-services" onClick={() => setFreeServicesOpen(true)}>
                 See Our Free Services
               </button>
+              <ApplyOffersButton onClick={() => setCanvasApplyModalOpen(true)} />
+              {/* Desktop: the pathway bar (pathway button, Discover More, + Add Pathway) is drawn here by GraphCanvas. */}
+              {!isMobile && <div className="app-main__pathway-bar" ref={setPathwayBarSlot} />}
             </div>
           )}
           <GraphCanvas
@@ -210,6 +214,7 @@ function PathwayExplorer({
             onOpenStartingPoint={() => setStartingPointOpen(true)}
             onOpenRecommended={onOpenRecommendedPicker}
             onApply={() => setCanvasApplyModalOpen(true)}
+            pathwayBarSlot={isMobile ? null : pathwayBarSlot}
           />
         </div>
       </main>

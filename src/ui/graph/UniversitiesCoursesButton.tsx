@@ -229,6 +229,7 @@ function InstitutionListControls({
   country,
   visibleCount,
   costAnalysisButton,
+  hideFees = false,
 }: {
   items: InstitutionListItem[];
   sortKey: InstitutionSortKey;
@@ -241,6 +242,8 @@ function InstitutionListControls({
    * right end, per explicit user request. Lives in its own component (CostAnalysisButton.tsx)
    * since it owns real chart logic, not just another filter control. */
   costAnalysisButton: ReactNode;
+  /** No fee sorting or Budget filter (the starting card, where fees do not apply). */
+  hideFees?: boolean;
 }) {
   const cutoffs = computeBudgetBandCutoffs(items);
   const states = distinctStates(items);
@@ -287,8 +290,8 @@ function InstitutionListControls({
         <label className="institution-controls__field">
           <select aria-label="Sort" value={sortKey} onChange={(e) => onSortKeyChange(e.target.value as InstitutionSortKey)}>
             <option value="name_asc">Name (A–Z)</option>
-            <option value="fee_asc">Fee: low to high</option>
-            <option value="fee_desc">Fee: high to low</option>
+            {!hideFees && <option value="fee_asc">Fee: low to high</option>}
+            {!hideFees && <option value="fee_desc">Fee: high to low</option>}
             {hasQsData && <option value="qs_rank">QS World Ranking 2026</option>}
             {hasGuardianData && <option value="guardian_rank">Guardian University Guide 2026</option>}
             {hasSubjectData && <option value="subject_rank">Subject ranking (simulated)</option>}
@@ -311,15 +314,17 @@ function InstitutionListControls({
           </button>
         </div>
         <div className="institution-controls__filter-grid">
-              <label className="institution-controls__field">
-                Budget
-                <select value={filters.budgetBand} onChange={(e) => set('budgetBand', e.target.value as BudgetBand)}>
-                  <option value="any">Any</option>
-                  <option value="budget">Budget{cutoffs ? ` (under ${formatMYR(cutoffs.low)})` : ''}</option>
-                  <option value="mid">Mid-range{cutoffs ? ` (${formatMYR(cutoffs.low)}–${formatMYR(cutoffs.high)})` : ''}</option>
-                  <option value="premium">Premium{cutoffs ? ` (${formatMYR(cutoffs.high)}+)` : ''}</option>
-                </select>
-              </label>
+              {!hideFees && (
+                <label className="institution-controls__field">
+                  Budget
+                  <select value={filters.budgetBand} onChange={(e) => set('budgetBand', e.target.value as BudgetBand)}>
+                    <option value="any">Any</option>
+                    <option value="budget">Budget{cutoffs ? ` (under ${formatMYR(cutoffs.low)})` : ''}</option>
+                    <option value="mid">Mid-range{cutoffs ? ` (${formatMYR(cutoffs.low)}–${formatMYR(cutoffs.high)})` : ''}</option>
+                    <option value="premium">Premium{cutoffs ? ` (${formatMYR(cutoffs.high)}+)` : ''}</option>
+                  </select>
+                </label>
+              )}
               {states.length > 0 && (
                 <label className="institution-controls__field">
                   State
@@ -471,6 +476,8 @@ interface UniversitiesCoursesButtonProps {
   instantStudent: InstantWaiverStudent;
   /** True until step 1 (Enter Results) is complete and no university is chosen yet: shows a lock and does not open. */
   locked?: boolean;
+  /** The starting card: the student is already studying there, so the list shows no fees or scholarships. */
+  hideFees?: boolean;
 }
 
 /**
@@ -491,6 +498,7 @@ export function UniversitiesCoursesButton({
   ukAuScholarshipPercent,
   instantStudent,
   locked = false,
+  hideFees = false,
 }: UniversitiesCoursesButtonProps) {
   const [open, setOpen] = useState(false);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -591,7 +599,13 @@ export function UniversitiesCoursesButton({
         title={locked ? 'Complete 1. Enter your results first' : undefined}
         onClick={() => setOpen(true)}
       >
-        <span>2. Choose Uni & Course</span>
+        <span className="card-popup-button__label">
+          <span>2. Choose Uni & Course</span>
+          {/* Once chosen, the university's name. */}
+          {!locked && (selectedOption || customInstitutionName) && (
+            <span className="card-popup-button__summary">{selectedOption ? selectedOption.node.name : customInstitutionName}</span>
+          )}
+        </span>
         <span className={`card-popup-button__status card-popup-button__status--${locked ? 'locked' : uniCourseFillState}`} aria-hidden="true">
           {locked ? '🔒' : `${uniCourseCounts.filled}/${uniCourseCounts.total}`}
         </span>
@@ -614,7 +628,7 @@ export function UniversitiesCoursesButton({
                       ? ` of ${institutions.length} institutions match your filters.`
                       : ` institution${visibleInstitutions.length === 1 ? '' : 's'} offer${visibleInstitutions.length === 1 ? 's' : ''} this.`}
                   </p>
-                  {scholarshipFigure && (
+                  {scholarshipFigure && !hideFees && (
                     <p className="universities-courses-modal__count-line">
                       <span className="universities-courses-modal__count-number">{scholarshipFigure.shown}</span>
                       {scholarshipFigure.shown !== scholarshipFigure.total
@@ -625,8 +639,13 @@ export function UniversitiesCoursesButton({
                 </div>
                 {selectedOption && selectedOffering && (
                   <p className="institution-picker__total-cost">
-                    Fixed at {selectedOption.node.name}: <strong>{formatExactDuration(selectedOffering.durationMonths)}</strong> ·{' '}
-                    <strong>{formatExactCost(selectedOffering.costMYR)}</strong> total
+                    Fixed at {selectedOption.node.name}: <strong>{formatExactDuration(selectedOffering.durationMonths)}</strong>
+                    {!hideFees && (
+                      <>
+                        {' '}
+                        · <strong>{formatExactCost(selectedOffering.costMYR)}</strong> total
+                      </>
+                    )}
                     {selectedOption.edge.offeringCourseName && (
                       <>
                         {' — '}
@@ -663,16 +682,19 @@ export function UniversitiesCoursesButton({
                       onFiltersChange={setInstitutionFilters}
                       country={graphNode.countryDestination}
                       visibleCount={visibleInstitutions.length}
+                      hideFees={hideFees}
                       costAnalysisButton={
-                        <CostAnalysisButton
-                          treeNode={treeNode}
-                          graphNode={graphNode}
-                          institutions={institutions}
-                          creditTransferMonths={creditTransferMonths}
-                          meritTier={meritTier}
-                          ukAuScholarshipPercent={ukAuScholarshipPercent}
-                          instantStudent={instantStudent}
-                        />
+                        hideFees ? null : (
+                          <CostAnalysisButton
+                            treeNode={treeNode}
+                            graphNode={graphNode}
+                            institutions={institutions}
+                            creditTransferMonths={creditTransferMonths}
+                            meritTier={meritTier}
+                            ukAuScholarshipPercent={ukAuScholarshipPercent}
+                            instantStudent={instantStudent}
+                          />
+                        )
                       }
                     />
                     {visibleInstitutions.length === 0 && (
@@ -708,7 +730,9 @@ export function UniversitiesCoursesButton({
                                   </span>
                                 </span>
                                 <span className="institution-picker__option-cost">
-                                  {offering ? (
+                                  {offering && hideFees ? (
+                                    formatExactDuration(offering.durationMonths)
+                                  ) : offering ? (
                                     <>
                                       {formatExactDuration(offering.durationMonths)} ·{' '}
                                       {netFee ? (
@@ -721,7 +745,7 @@ export function UniversitiesCoursesButton({
                                       )}
                                     </>
                                   ) : (
-                                    graphNode.cost && formatCost(graphNode.cost)
+                                    !hideFees && graphNode.cost && formatCost(graphNode.cost)
                                   )}
                                 </span>
                               </span>
@@ -737,7 +761,7 @@ export function UniversitiesCoursesButton({
                                 </span>
                               )}
                             </button>
-                            {offering && (
+                            {offering && !hideFees && (
                               <FeeBreakdownToggle
                                 open={breakdownOpen.has(institutionNode.id)}
                                 onToggle={() =>

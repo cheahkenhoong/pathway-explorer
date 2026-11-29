@@ -6,6 +6,7 @@ import { AddNextStepMenu } from '../graph/AddNextStepMenu';
 import { TransferBuilderSlot } from '../graph/TransferBuilderSlot';
 import { MobileJourneyHeader } from './MobileJourneyHeader';
 import { MobileStageCard } from './MobileStageCard';
+import { MobileStartSteps } from './MobileStartSteps';
 
 const COUNTRY_LONG = {
   MY: 'Malaysia',
@@ -92,6 +93,7 @@ export function MobileJourney({
                 Change
               </button>
             </div>
+            <MobileStartSteps pathway={pathway} index={index} actions={actions} />
           </div>
         </div>
 
