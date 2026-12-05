@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import myUnis from '../pathway-data/universities.json';
 import ukUnis from '../pathway-data/uk/universities.json';
 import auUnis from '../pathway-data/au/universities.json';
-import fields from '../pathway-data/fields.json';
+import { FIELD_CATALOG } from '../graph/fieldCatalog';
 import {
   CITY_COORDS,
   FOS_GROUPS,
@@ -70,11 +70,12 @@ describe('HOME_CITY_OPTIONS / MY_STATES', () => {
 describe('FOS_GROUPS', () => {
   it('covers all field ids exactly once with no unknown ids', () => {
     const all = FOS_GROUPS.flatMap((g) => g.fieldIds);
-    const known = new Set(fields.map((f) => f.id));
+    // Every field in any country: the Malaysian list plus the fields only the UK and Australia teach.
+    const known = new Set(FIELD_CATALOG.map((f) => f.id));
     expect(all.filter((id) => !known.has(id))).toEqual([]);
     expect([...known].filter((id) => !all.includes(id))).toEqual([]);
     expect(new Set(all).size).toBe(all.length);
-    expect(all).toHaveLength(33);
+    expect(all).toHaveLength(49);
   });
 
   it('has unique group ids and non-empty groups', () => {

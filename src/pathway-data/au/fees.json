@@ -12470,5 +12470,4183 @@
       "net_total_rm": 319176,
       "programme": "Bachelor of Early Childhood Education"
     }
+  },
+  "zoology": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 10,
+      "net_total_rm": 393390,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 15,
+      "net_total_rm": 371535,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 13,
+      "net_total_rm": 380277,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 13,
+      "net_total_rm": 380277,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 14,
+      "net_total_rm": 375906,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 12,
+      "net_total_rm": 384648,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 15,
+      "net_total_rm": 371535,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 25,
+      "net_total_rm": 251100,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 23,
+      "net_total_rm": 257796,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "La Trobe University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 20,
+      "net_total_rm": 267840,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "Flinders University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 23,
+      "net_total_rm": 257796,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "James Cook University (JCU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 31000,
+      "total_aud": 93000,
+      "total_rm": 288300,
+      "scholarship_pct": 24,
+      "net_total_rm": 219108,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 21,
+      "net_total_rm": 264492,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 31000,
+      "total_aud": 93000,
+      "total_rm": 288300,
+      "scholarship_pct": 23,
+      "net_total_rm": 221991,
+      "programme": "Bachelor of Science (Zoology)"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "forensic": {
+    "University of Melbourne": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Queensland (UQ)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "UNSW Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Monash University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Adelaide University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 20,
+      "net_total_rm": 267840,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 22,
+      "net_total_rm": 261144,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "Deakin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 23,
+      "net_total_rm": 257796,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 23,
+      "net_total_rm": 257796,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 25,
+      "net_total_rm": 251100,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 21,
+      "net_total_rm": 264492,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 21,
+      "net_total_rm": 264492,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "Murdoch University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 21,
+      "net_total_rm": 264492,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 31000,
+      "total_aud": 93000,
+      "total_rm": 288300,
+      "scholarship_pct": 25,
+      "net_total_rm": 216225,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "University of Canberra": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 24,
+      "net_total_rm": 254448,
+      "programme": "Bachelor of Forensic Science"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "marine_bio": {
+    "University of Melbourne": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 48000,
+      "total_aud": 144000,
+      "total_rm": 446400,
+      "scholarship_pct": 15,
+      "net_total_rm": 379440,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 48000,
+      "total_aud": 144000,
+      "total_rm": 446400,
+      "scholarship_pct": 13,
+      "net_total_rm": 388368,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "UNSW Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Monash University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 48000,
+      "total_aud": 144000,
+      "total_rm": 446400,
+      "scholarship_pct": 12,
+      "net_total_rm": 392832,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "Adelaide University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36500,
+      "total_aud": 109500,
+      "total_rm": 339450,
+      "scholarship_pct": 20,
+      "net_total_rm": 271560,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36500,
+      "total_aud": 109500,
+      "total_rm": 339450,
+      "scholarship_pct": 25,
+      "net_total_rm": 254588,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36500,
+      "total_aud": 109500,
+      "total_rm": 339450,
+      "scholarship_pct": 22,
+      "net_total_rm": 264771,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36500,
+      "total_aud": 109500,
+      "total_rm": 339450,
+      "scholarship_pct": 23,
+      "net_total_rm": 261376,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36500,
+      "total_aud": 109500,
+      "total_rm": 339450,
+      "scholarship_pct": 25,
+      "net_total_rm": 254588,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36500,
+      "total_aud": 109500,
+      "total_rm": 339450,
+      "scholarship_pct": 23,
+      "net_total_rm": 261376,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "James Cook University (JCU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 31500,
+      "total_aud": 94500,
+      "total_rm": 292950,
+      "scholarship_pct": 24,
+      "net_total_rm": 222642,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36500,
+      "total_aud": 109500,
+      "total_rm": 339450,
+      "scholarship_pct": 21,
+      "net_total_rm": 268166,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 31500,
+      "total_aud": 94500,
+      "total_rm": 292950,
+      "scholarship_pct": 21,
+      "net_total_rm": 231430,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 31500,
+      "total_aud": 94500,
+      "total_rm": 292950,
+      "scholarship_pct": 24,
+      "net_total_rm": 222642,
+      "programme": "Bachelor of Marine Science / Marine Biology"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "env_sci": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 10,
+      "net_total_rm": 385020,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "Australian National University (ANU)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 14,
+      "net_total_rm": 367908,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 15,
+      "net_total_rm": 363630,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 13,
+      "net_total_rm": 372186,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 13,
+      "net_total_rm": 372186,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 14,
+      "net_total_rm": 367908,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 12,
+      "net_total_rm": 376464,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 15,
+      "net_total_rm": 363630,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 20,
+      "net_total_rm": 264120,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 25,
+      "net_total_rm": 247612,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 25,
+      "net_total_rm": 247612,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 22,
+      "net_total_rm": 257517,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "Deakin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 23,
+      "net_total_rm": 254216,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 23,
+      "net_total_rm": 254216,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 25,
+      "net_total_rm": 247612,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 23,
+      "net_total_rm": 254216,
+      "programme": "Bachelor of Environmental Science"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "neuroscience": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 10,
+      "net_total_rm": 426870,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "Australian National University (ANU)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 14,
+      "net_total_rm": 407898,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 15,
+      "net_total_rm": 403155,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 13,
+      "net_total_rm": 412641,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 13,
+      "net_total_rm": 412641,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 14,
+      "net_total_rm": 407898,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 12,
+      "net_total_rm": 417384,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51000,
+      "total_aud": 153000,
+      "total_rm": 474300,
+      "scholarship_pct": 15,
+      "net_total_rm": 403155,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39000,
+      "total_aud": 117000,
+      "total_rm": 362700,
+      "scholarship_pct": 25,
+      "net_total_rm": 272025,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Deakin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39000,
+      "total_aud": 117000,
+      "total_rm": 362700,
+      "scholarship_pct": 23,
+      "net_total_rm": 279279,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "Griffith University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "La Trobe University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39000,
+      "total_aud": 117000,
+      "total_rm": 362700,
+      "scholarship_pct": 20,
+      "net_total_rm": 290160,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39000,
+      "total_aud": 117000,
+      "total_rm": 362700,
+      "scholarship_pct": 25,
+      "net_total_rm": 272025,
+      "programme": "Bachelor of Science (Neuroscience)"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "genetics": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 10,
+      "net_total_rm": 414315,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "Australian National University (ANU)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 14,
+      "net_total_rm": 395901,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 15,
+      "net_total_rm": 391298,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 13,
+      "net_total_rm": 400504,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 13,
+      "net_total_rm": 400504,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 14,
+      "net_total_rm": 395901,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 12,
+      "net_total_rm": 405108,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49500,
+      "total_aud": 148500,
+      "total_rm": 460350,
+      "scholarship_pct": 15,
+      "net_total_rm": 391298,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 38000,
+      "total_aud": 114000,
+      "total_rm": 353400,
+      "scholarship_pct": 25,
+      "net_total_rm": 265050,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "La Trobe University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 38000,
+      "total_aud": 114000,
+      "total_rm": 353400,
+      "scholarship_pct": 20,
+      "net_total_rm": 282720,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 38000,
+      "total_aud": 114000,
+      "total_rm": 353400,
+      "scholarship_pct": 25,
+      "net_total_rm": 265050,
+      "programme": "Bachelor of Science (Genetics)"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "astrophysics": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 10,
+      "net_total_rm": 410130,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "Australian National University (ANU)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 14,
+      "net_total_rm": 391902,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 15,
+      "net_total_rm": 387345,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 13,
+      "net_total_rm": 396459,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 13,
+      "net_total_rm": 396459,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 14,
+      "net_total_rm": 391902,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 12,
+      "net_total_rm": 401016,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 49000,
+      "total_aud": 147000,
+      "total_rm": 455700,
+      "scholarship_pct": 15,
+      "net_total_rm": 387345,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 25,
+      "net_total_rm": 261562,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 23,
+      "net_total_rm": 268538,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 25,
+      "net_total_rm": 261562,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 32000,
+      "total_aud": 96000,
+      "total_rm": 297600,
+      "scholarship_pct": 23,
+      "net_total_rm": 229152,
+      "programme": "Bachelor of Science (Astronomy and Astrophysics)"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "geology": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 10,
+      "net_total_rm": 393390,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "Australian National University (ANU)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 14,
+      "net_total_rm": 375906,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 15,
+      "net_total_rm": 371535,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 13,
+      "net_total_rm": 380277,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 13,
+      "net_total_rm": 380277,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 14,
+      "net_total_rm": 375906,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 12,
+      "net_total_rm": 384648,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 47000,
+      "total_aud": 141000,
+      "total_rm": 437100,
+      "scholarship_pct": 15,
+      "net_total_rm": 371535,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 20,
+      "net_total_rm": 267840,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 25,
+      "net_total_rm": 251100,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 25,
+      "net_total_rm": 251100,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 22,
+      "net_total_rm": 261144,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 25,
+      "net_total_rm": 251100,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 36000,
+      "total_aud": 108000,
+      "total_rm": 334800,
+      "scholarship_pct": 23,
+      "net_total_rm": 257796,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "James Cook University (JCU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 31000,
+      "total_aud": 93000,
+      "total_rm": 288300,
+      "scholarship_pct": 24,
+      "net_total_rm": 219108,
+      "programme": "Bachelor of Science (Geology)"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "sports_sci": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 43000,
+      "total_aud": 129000,
+      "total_rm": 399900,
+      "scholarship_pct": 10,
+      "net_total_rm": 359910,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 43000,
+      "total_aud": 129000,
+      "total_rm": 399900,
+      "scholarship_pct": 15,
+      "net_total_rm": 339915,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 43000,
+      "total_aud": 129000,
+      "total_rm": 399900,
+      "scholarship_pct": 13,
+      "net_total_rm": 347913,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 43000,
+      "total_aud": 129000,
+      "total_rm": 399900,
+      "scholarship_pct": 13,
+      "net_total_rm": 347913,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 43000,
+      "total_aud": 129000,
+      "total_rm": 399900,
+      "scholarship_pct": 14,
+      "net_total_rm": 343914,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Adelaide University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 20,
+      "net_total_rm": 245520,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "RMIT University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 23,
+      "net_total_rm": 236313,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 20,
+      "net_total_rm": 245520,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 25,
+      "net_total_rm": 230175,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 25,
+      "net_total_rm": 230175,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 22,
+      "net_total_rm": 239382,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Deakin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 23,
+      "net_total_rm": 236313,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 23,
+      "net_total_rm": 236313,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "La Trobe University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 20,
+      "net_total_rm": 245520,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 25,
+      "net_total_rm": 230175,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 23,
+      "net_total_rm": 236313,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 21,
+      "net_total_rm": 242451,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 21,
+      "net_total_rm": 242451,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 28500,
+      "total_aud": 85500,
+      "total_rm": 265050,
+      "scholarship_pct": 25,
+      "net_total_rm": 198788,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Canberra": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 24,
+      "net_total_rm": 233244,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Victoria University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 24,
+      "net_total_rm": 233244,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Southern Cross University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 28500,
+      "total_aud": 85500,
+      "total_rm": 265050,
+      "scholarship_pct": 22,
+      "net_total_rm": 206739,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 28500,
+      "total_aud": 85500,
+      "total_rm": 265050,
+      "scholarship_pct": 24,
+      "net_total_rm": 201438,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Federation University Australia": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 28500,
+      "total_aud": 85500,
+      "total_rm": 265050,
+      "scholarship_pct": 25,
+      "net_total_rm": 198788,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 28500,
+      "total_aud": 85500,
+      "total_rm": 265050,
+      "scholarship_pct": 24,
+      "net_total_rm": 201438,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 28500,
+      "total_aud": 85500,
+      "total_rm": 265050,
+      "scholarship_pct": 23,
+      "net_total_rm": 204088,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 20,
+      "net_total_rm": 245520,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": true,
+      "group": "Private",
+      "annual_aud": 33000,
+      "total_aud": 99000,
+      "total_rm": 306900,
+      "scholarship_pct": 25,
+      "net_total_rm": 230175,
+      "programme": "Bachelor of Exercise and Sport Science"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "conservation": {
+    "University of Melbourne": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 46000,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 13,
+      "net_total_rm": 372186,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "UNSW Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Monash University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Adelaide University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 20,
+      "net_total_rm": 264120,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 25,
+      "net_total_rm": 247612,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 25,
+      "net_total_rm": 247612,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 22,
+      "net_total_rm": 257517,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 23,
+      "net_total_rm": 254216,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 23,
+      "net_total_rm": 254216,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "James Cook University (JCU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 24,
+      "net_total_rm": 215574,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "Western Sydney University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 21,
+      "net_total_rm": 260818,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 35500,
+      "total_aud": 106500,
+      "total_rm": 330150,
+      "scholarship_pct": 21,
+      "net_total_rm": 260818,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 21,
+      "net_total_rm": 224084,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "Charles Sturt University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 25,
+      "net_total_rm": 212738,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 22,
+      "net_total_rm": 221247,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "University of New England (UNE)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 23,
+      "net_total_rm": 218410,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 24,
+      "net_total_rm": 215574,
+      "programme": "Bachelor of Science (Wildlife and Conservation Biology)"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "criminology": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 10,
+      "net_total_rm": 313875,
+      "programme": "Bachelor of Criminology"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 15,
+      "net_total_rm": 296438,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 13,
+      "net_total_rm": 303412,
+      "programme": "Bachelor of Criminology"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 13,
+      "net_total_rm": 303412,
+      "programme": "Bachelor of Criminology"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 14,
+      "net_total_rm": 299925,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 37500,
+      "total_aud": 112500,
+      "total_rm": 348750,
+      "scholarship_pct": 12,
+      "net_total_rm": 306900,
+      "programme": "Bachelor of Criminology"
+    },
+    "Adelaide University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 23,
+      "net_total_rm": 207669,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 20,
+      "net_total_rm": 215760,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 25,
+      "net_total_rm": 202275,
+      "programme": "Bachelor of Criminology"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 25,
+      "net_total_rm": 202275,
+      "programme": "Bachelor of Criminology"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 20,
+      "net_total_rm": 215760,
+      "programme": "Bachelor of Criminology"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 22,
+      "net_total_rm": 210366,
+      "programme": "Bachelor of Criminology"
+    },
+    "Deakin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 23,
+      "net_total_rm": 207669,
+      "programme": "Bachelor of Criminology"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 23,
+      "net_total_rm": 207669,
+      "programme": "Bachelor of Criminology"
+    },
+    "La Trobe University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 20,
+      "net_total_rm": 215760,
+      "programme": "Bachelor of Criminology"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 25,
+      "net_total_rm": 202275,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 23,
+      "net_total_rm": 207669,
+      "programme": "Bachelor of Criminology"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 21,
+      "net_total_rm": 213063,
+      "programme": "Bachelor of Criminology"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 21,
+      "net_total_rm": 213063,
+      "programme": "Bachelor of Criminology"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 25000,
+      "total_aud": 75000,
+      "total_rm": 232500,
+      "scholarship_pct": 25,
+      "net_total_rm": 174375,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Canberra": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 24,
+      "net_total_rm": 204972,
+      "programme": "Bachelor of Criminology"
+    },
+    "Victoria University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 24,
+      "net_total_rm": 204972,
+      "programme": "Bachelor of Criminology"
+    },
+    "Southern Cross University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 25000,
+      "total_aud": 75000,
+      "total_rm": 232500,
+      "scholarship_pct": 22,
+      "net_total_rm": 181350,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of New England (UNE)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 25000,
+      "total_aud": 75000,
+      "total_rm": 232500,
+      "scholarship_pct": 23,
+      "net_total_rm": 179025,
+      "programme": "Bachelor of Criminology"
+    },
+    "CQUniversity": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 25000,
+      "total_aud": 75000,
+      "total_rm": 232500,
+      "scholarship_pct": 24,
+      "net_total_rm": 176700,
+      "programme": "Bachelor of Criminology"
+    },
+    "Federation University Australia": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 25000,
+      "total_aud": 75000,
+      "total_rm": 232500,
+      "scholarship_pct": 25,
+      "net_total_rm": 174375,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 25000,
+      "total_aud": 75000,
+      "total_rm": 232500,
+      "scholarship_pct": 23,
+      "net_total_rm": 179025,
+      "programme": "Bachelor of Criminology"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 20,
+      "net_total_rm": 215760,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": true,
+      "group": "Private",
+      "annual_aud": 29000,
+      "total_aud": 87000,
+      "total_rm": 269700,
+      "scholarship_pct": 25,
+      "net_total_rm": 202275,
+      "programme": "Bachelor of Criminology"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "aerospace": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51500,
+      "total_aud": 206000,
+      "total_rm": 638600,
+      "scholarship_pct": 10,
+      "net_total_rm": 574740,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51500,
+      "total_aud": 206000,
+      "total_rm": 638600,
+      "scholarship_pct": 15,
+      "net_total_rm": 542810,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51500,
+      "total_aud": 206000,
+      "total_rm": 638600,
+      "scholarship_pct": 13,
+      "net_total_rm": 555582,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51500,
+      "total_aud": 206000,
+      "total_rm": 638600,
+      "scholarship_pct": 13,
+      "net_total_rm": 555582,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51500,
+      "total_aud": 206000,
+      "total_rm": 638600,
+      "scholarship_pct": 14,
+      "net_total_rm": 549196,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 51500,
+      "total_aud": 206000,
+      "total_rm": 638600,
+      "scholarship_pct": 15,
+      "net_total_rm": 542810,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39500,
+      "total_aud": 158000,
+      "total_rm": 489800,
+      "scholarship_pct": 20,
+      "net_total_rm": 391840,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "RMIT University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39500,
+      "total_aud": 158000,
+      "total_rm": 489800,
+      "scholarship_pct": 23,
+      "net_total_rm": 377146,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39500,
+      "total_aud": 158000,
+      "total_rm": 489800,
+      "scholarship_pct": 20,
+      "net_total_rm": 391840,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "Curtin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 39500,
+      "total_aud": 158000,
+      "total_rm": 489800,
+      "scholarship_pct": 25,
+      "net_total_rm": 367350,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 23,
+      "net_total_rm": 324632,
+      "programme": "Bachelor of Engineering (Aerospace)"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "paramedic": {
+    "University of Melbourne": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Queensland (UQ)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "UNSW Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 40000,
+      "total_aud": 120000,
+      "total_rm": 372000,
+      "scholarship_pct": 14,
+      "net_total_rm": 319920,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Adelaide University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 20,
+      "net_total_rm": 226920,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 25,
+      "net_total_rm": 212738,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Macquarie University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 20,
+      "net_total_rm": 226920,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 22,
+      "net_total_rm": 221247,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Deakin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 23,
+      "net_total_rm": 218410,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 23,
+      "net_total_rm": 218410,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 25,
+      "net_total_rm": 212738,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 23,
+      "net_total_rm": 218410,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 21,
+      "net_total_rm": 224084,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 21,
+      "net_total_rm": 224084,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 26500,
+      "total_aud": 79500,
+      "total_rm": 246450,
+      "scholarship_pct": 25,
+      "net_total_rm": 184838,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 24,
+      "net_total_rm": 215574,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 26500,
+      "total_aud": 79500,
+      "total_rm": 246450,
+      "scholarship_pct": 25,
+      "net_total_rm": 184838,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 26500,
+      "total_aud": 79500,
+      "total_rm": 246450,
+      "scholarship_pct": 23,
+      "net_total_rm": 189766,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 30500,
+      "total_aud": 91500,
+      "total_rm": 283650,
+      "scholarship_pct": 20,
+      "net_total_rm": 226920,
+      "programme": "Bachelor of Paramedicine"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "speech_path": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 178000,
+      "total_rm": 551800,
+      "scholarship_pct": 10,
+      "net_total_rm": 496620,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 178000,
+      "total_rm": 551800,
+      "scholarship_pct": 15,
+      "net_total_rm": 469030,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 178000,
+      "total_rm": 551800,
+      "scholarship_pct": 13,
+      "net_total_rm": 480066,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "UNSW Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Monash University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 178000,
+      "total_rm": 551800,
+      "scholarship_pct": 14,
+      "net_total_rm": 474548,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Adelaide University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 20,
+      "net_total_rm": 337280,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 25,
+      "net_total_rm": 316200,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Macquarie University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 25,
+      "net_total_rm": 316200,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 22,
+      "net_total_rm": 328848,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 23,
+      "net_total_rm": 324632,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "La Trobe University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 20,
+      "net_total_rm": 337280,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Flinders University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 25,
+      "net_total_rm": 316200,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 21,
+      "net_total_rm": 333064,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 21,
+      "net_total_rm": 333064,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 118000,
+      "total_rm": 365800,
+      "scholarship_pct": 25,
+      "net_total_rm": 274350,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "University of Canberra": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 24,
+      "net_total_rm": 320416,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 136000,
+      "total_rm": 421600,
+      "scholarship_pct": 20,
+      "net_total_rm": 337280,
+      "programme": "Bachelor of Speech Pathology"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "mining_eng": {
+    "University of Melbourne": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 52500,
+      "total_aud": 210000,
+      "total_rm": 651000,
+      "scholarship_pct": 13,
+      "net_total_rm": 566370,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "UNSW Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 52500,
+      "total_aud": 210000,
+      "total_rm": 651000,
+      "scholarship_pct": 13,
+      "net_total_rm": 566370,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "Monash University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 52500,
+      "total_aud": 210000,
+      "total_rm": 651000,
+      "scholarship_pct": 12,
+      "net_total_rm": 572880,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 52500,
+      "total_aud": 210000,
+      "total_rm": 651000,
+      "scholarship_pct": 15,
+      "net_total_rm": 553350,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 40500,
+      "total_aud": 162000,
+      "total_rm": 502200,
+      "scholarship_pct": 20,
+      "net_total_rm": 401760,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "University of Newcastle": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 40500,
+      "total_aud": 162000,
+      "total_rm": 502200,
+      "scholarship_pct": 25,
+      "net_total_rm": 376650,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "Macquarie University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 40500,
+      "total_aud": 162000,
+      "total_rm": 502200,
+      "scholarship_pct": 22,
+      "net_total_rm": 391716,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "La Trobe University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Flinders University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "James Cook University (JCU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Western Sydney University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of New England (UNE)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "CQUniversity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Federation University Australia": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34500,
+      "total_aud": 138000,
+      "total_rm": 427800,
+      "scholarship_pct": 25,
+      "net_total_rm": 320850,
+      "programme": "Bachelor of Engineering (Honours) (Mining)"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
+  },
+  "agri_sci": {
+    "University of Melbourne": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 133500,
+      "total_rm": 413850,
+      "scholarship_pct": 10,
+      "net_total_rm": 372465,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Australian National University (ANU)": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Sydney": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 133500,
+      "total_rm": 413850,
+      "scholarship_pct": 15,
+      "net_total_rm": 351772,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "University of Queensland (UQ)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 133500,
+      "total_rm": 413850,
+      "scholarship_pct": 13,
+      "net_total_rm": 360050,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "UNSW Sydney": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "Monash University": {
+      "offered": false,
+      "group": "Go8"
+    },
+    "University of Western Australia (UWA)": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 133500,
+      "total_rm": 413850,
+      "scholarship_pct": 12,
+      "net_total_rm": 364188,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Adelaide University": {
+      "offered": true,
+      "group": "Go8",
+      "annual_aud": 44500,
+      "total_aud": 133500,
+      "total_rm": 413850,
+      "scholarship_pct": 15,
+      "net_total_rm": 351772,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "University of Technology Sydney (UTS)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "RMIT University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Wollongong": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Newcastle": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Macquarie University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Queensland University of Technology (QUT)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Curtin University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 102000,
+      "total_rm": 316200,
+      "scholarship_pct": 22,
+      "net_total_rm": 246636,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Deakin University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Griffith University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "La Trobe University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 102000,
+      "total_rm": 316200,
+      "scholarship_pct": 20,
+      "net_total_rm": 252960,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Flinders University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Tasmania (UTAS)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 102000,
+      "total_rm": 316200,
+      "scholarship_pct": 23,
+      "net_total_rm": 243474,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "James Cook University (JCU)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 88500,
+      "total_rm": 274350,
+      "scholarship_pct": 24,
+      "net_total_rm": 208506,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Western Sydney University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 102000,
+      "total_rm": 316200,
+      "scholarship_pct": 21,
+      "net_total_rm": 249798,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Swinburne University of Technology": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Edith Cowan University (ECU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Murdoch University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 34000,
+      "total_aud": 102000,
+      "total_rm": 316200,
+      "scholarship_pct": 21,
+      "net_total_rm": 249798,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Charles Darwin University (CDU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Charles Sturt University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 88500,
+      "total_rm": 274350,
+      "scholarship_pct": 25,
+      "net_total_rm": 205762,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "University of Canberra": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Victoria University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Southern Cross University": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 88500,
+      "total_rm": 274350,
+      "scholarship_pct": 22,
+      "net_total_rm": 213993,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "University of New England (UNE)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 88500,
+      "total_rm": 274350,
+      "scholarship_pct": 23,
+      "net_total_rm": 211250,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "CQUniversity": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 88500,
+      "total_rm": 274350,
+      "scholarship_pct": 24,
+      "net_total_rm": 208506,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Federation University Australia": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 88500,
+      "total_rm": 274350,
+      "scholarship_pct": 25,
+      "net_total_rm": 205762,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "University of the Sunshine Coast (UniSC)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Southern Queensland (UniSQ)": {
+      "offered": true,
+      "group": "Public",
+      "annual_aud": 29500,
+      "total_aud": 88500,
+      "total_rm": 274350,
+      "scholarship_pct": 23,
+      "net_total_rm": 211250,
+      "programme": "Bachelor of Agricultural Science"
+    },
+    "Australian Catholic University (ACU)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "University of Divinity": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Avondale University": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Batchelor Institute (specialist public)": {
+      "offered": false,
+      "group": "Public"
+    },
+    "Bond University": {
+      "offered": false,
+      "group": "Private"
+    },
+    "University of Notre Dame Australia": {
+      "offered": false,
+      "group": "Private"
+    },
+    "Torrens University Australia": {
+      "offered": false,
+      "group": "Private"
+    }
   }
 }

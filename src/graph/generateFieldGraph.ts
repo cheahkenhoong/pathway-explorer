@@ -118,6 +118,22 @@ export const FOUNDATION_TRACK_ROUTE_IDS = FOUNDATION_TRACK_ROUTES.map((r) => r.i
  * Arts-stream Foundation, unlike the harder science/engineering/health gates below. Actuarial
  * Science and Quantity Surveying remain Science-track-only as the closer-to-the-boundary calls. */
 export const SCIENCE_ENGINEERING_HEALTH_FIELD_IDS = new Set([
+  // Overseas-only science, engineering and health fields (UK/Australia):
+  'zoology',
+  'forensic',
+  'marine_bio',
+  'env_sci',
+  'neuroscience',
+  'genetics',
+  'astrophysics',
+  'geology',
+  'sports_sci',
+  'conservation',
+  'aerospace',
+  'paramedic',
+  'speech_path',
+  'mining_eng',
+  'agri_sci',
   'medicine',
   'dentistry',
   'health',

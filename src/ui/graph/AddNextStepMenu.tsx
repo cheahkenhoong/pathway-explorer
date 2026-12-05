@@ -7,6 +7,8 @@ import { ukFields } from '../../graph/ukPathwayData';
 import { auFields } from '../../graph/auPathwayData';
 import { GENERIC_PREU_ROUTE_IDS } from '../../graph/generateFieldGraph';
 import { useClickOutside } from '../../hooks/useClickOutside';
+import { FieldSearchBox } from './FieldSearchBox';
+import { isFieldSearch } from '../../graph/fieldSearch';
 import { isCourseLevelGraphNodeId } from '../../graph/courses';
 import type { CourseLevel } from '../../graph/courses';
 import { CoursePickerModal } from '../panels/CoursePickerModal';
@@ -207,7 +209,8 @@ interface AddNextStepMenuProps {
   label?: string;
   /** When given, a pinned strip at the bottom of the menu offers Recommended Pathways (it stays in view however far the
    * list is scrolled). Left out where it does not apply, such as from Bachelor's level onwards. */
-  onRecommended?: () => void;
+  /** Opens the Recommended Pathways box; with a field id it opens straight on that field's routes (from the search box). */
+  onRecommended?: (fieldId?: string) => void;
 }
 
 /**
@@ -227,6 +230,9 @@ interface AddNextStepMenuProps {
 export function AddNextStepMenu({ options, index, onPick, label = '+ Add next stage', onRecommended }: AddNextStepMenuProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  /** What the student typed in the "search a field" box at the top (only offered where Recommended Pathways are). */
+  const [fieldQuery, setFieldQuery] = useState('');
+  const searching = onRecommended !== undefined && isFieldSearch(fieldQuery);
   const [countryFilter, setCountryFilter] = useState<Country | null>(null);
   const [groupFilter, setGroupFilter] = useState<string | null>(null);
   const [mode, setMode] = useState<'fos' | 'university' | null>(null);
@@ -316,6 +322,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
 
   const closeMenu = () => {
     setOpen(false);
+    setFieldQuery('');
     setQuery('');
     setCountryFilter(null);
     setGroupFilter(null);
@@ -334,6 +341,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
 
   const openMenu = () => {
     setOpen(true);
+    setFieldQuery('');
     setQuery('');
     setCountryFilter(null);
     setGroupFilter(null);
@@ -400,7 +408,28 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
       </button>
       {open && (
         <div className={`add-next-step__menu${showUniversityFields ? ' add-next-step__menu--tall' : ''}`}>
-          {showCountryPicker ? (
+          {onRecommended && (
+            <FieldSearchBox
+              index={index}
+              query={fieldQuery}
+              onQueryChange={setFieldQuery}
+              onPick={(fieldId) => {
+                // The Recommended Pathways box opens on this field's routes; the menu stays open under it, as for the strip below.
+                onRecommended(fieldId);
+              }}
+            />
+          )}
+          {searching ? null : showCountryPicker ? (
+            <>
+            {/* Two clear ways to start: search a field (above), or browse by destination (below). */}
+            {onRecommended && (
+              <>
+                <div className="add-next-step__or" role="separator">
+                  <span>or</span>
+                </div>
+                <h4 className="add-next-step__section-title">Start browsing here</h4>
+              </>
+            )}
             <div className="add-next-step__group-picker">
               {countriesPresent.map((country) => {
                 const groupsHere = groupsPresent.filter((g) => groupCountry(g) === country);
@@ -419,6 +448,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
                 );
               })}
             </div>
+            </>
           ) : showGroupPicker ? (
             <div className="add-next-step__group-picker">
               {countriesPresent.length > 1 && (
@@ -640,12 +670,11 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
             <div className="add-next-step__recommend">
               <span className="add-next-step__recommend-text">
                 <strong>Not sure where to start?</strong>
-                <small>Get ready-made pathways picked for you.</small>
               </span>
               <button
                 type="button"
                 className="add-next-step__recommend-button"
-                onClick={onRecommended}
+                onClick={() => onRecommended()}
               >
                 ✨ Try Recommended Pathways
               </button>

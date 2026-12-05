@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
+import { UNSET_ROOT_GRAPH_NODE_ID, useWorkingPathway } from '../../graph/store';
+import { WALL_GARDEN_EXEMPT_ATTR } from '../../hooks/useWallGarden';
 import { useGraphIndex } from '../../hooks/useGraphState';
 import { fieldIds } from '../../data/seed';
 import { fields } from '../../graph/pathwayData';
@@ -19,6 +22,8 @@ const ORIGIN_COUNTRY_OPTIONS: { value: PtptnOriginCountry; label: string }[] = [
   { value: 'IN', label: 'India' },
   { value: 'OTHER', label: 'Other' },
 ];
+
+const WALL_GARDEN_EXEMPT_PROPS = { [WALL_GARDEN_EXEMPT_ATTR]: 'true' };
 
 type Tier = 'secondary' | 'preu' | 'foundation' | 'diploma' | 'degree' | 'master';
 
@@ -59,10 +64,19 @@ export function StartingPointModal({ currentRootGraphNodeId, onChange, onClear, 
   const { originCountry, setOriginCountry } = usePtptnSettings();
   const [tier, setTier] = useState<Tier | null>(null);
   const [confirmingClear, setConfirmingClear] = useState(false);
+  /** A different starting point the student picked while pathways exist: waits for their yes, because switching clears them. */
+  const [pendingPick, setPendingPick] = useState<string | null>(null);
+  const pathway = useWorkingPathway();
+  const pathwayCount = pathway.nodes[pathway.rootId]?.childrenIds.length ?? 0;
 
   const currentLabel = index.graph.nodes[currentRootGraphNodeId]?.name ?? null;
 
   const pick = (graphNodeId: string) => {
+    // Switching to a different starting point throws away every pathway built from the old one, so ask first.
+    if (currentRootGraphNodeId !== UNSET_ROOT_GRAPH_NODE_ID && graphNodeId !== currentRootGraphNodeId && pathwayCount > 0) {
+      setPendingPick(graphNodeId);
+      return;
+    }
     onChange(graphNodeId);
   };
 
@@ -189,6 +203,25 @@ export function StartingPointModal({ currentRootGraphNodeId, onChange, onClear, 
           )}
         </ModalDoneFooter>
       </div>
+      {pendingPick &&
+        createPortal(
+          <div className="modal-overlay" onClick={() => setPendingPick(null)} {...WALL_GARDEN_EXEMPT_PROPS}>
+            <div className="modal-surface pathway-delete-confirm" role="alertdialog" aria-label="Change starting point" onClick={(e) => e.stopPropagation()}>
+              <p className="pathway-delete-confirm__text">
+                Changing your starting point clears the {pathwayCount === 1 ? 'pathway' : `${pathwayCount} pathways`} on your canvas. Change anyway?
+              </p>
+              <div className="pathway-delete-confirm__actions">
+                <button type="button" className="pathway-delete-confirm__yes" onClick={() => onChange(pendingPick)}>
+                  Yes, change
+                </button>
+                <button type="button" className="pathway-delete-confirm__no" autoFocus onClick={() => setPendingPick(null)}>
+                  Keep mine
+                </button>
+              </div>
+            </div>
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

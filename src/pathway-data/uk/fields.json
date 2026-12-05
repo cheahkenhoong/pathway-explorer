@@ -158,5 +158,75 @@
     "id": "ece",
     "name": "Early Childhood Education",
     "regulated": false
+  },
+  {
+    "id": "zoology",
+    "name": "Zoology",
+    "regulated": false
+  },
+  {
+    "id": "forensic",
+    "name": "Forensic Science",
+    "regulated": false
+  },
+  {
+    "id": "marine_bio",
+    "name": "Marine Biology",
+    "regulated": false
+  },
+  {
+    "id": "env_sci",
+    "name": "Environmental Science",
+    "regulated": false
+  },
+  {
+    "id": "neuroscience",
+    "name": "Neuroscience",
+    "regulated": false
+  },
+  {
+    "id": "genetics",
+    "name": "Genetics & Genomics",
+    "regulated": false
+  },
+  {
+    "id": "astrophysics",
+    "name": "Astronomy & Astrophysics",
+    "regulated": false
+  },
+  {
+    "id": "geology",
+    "name": "Geology & Earth Science",
+    "regulated": false
+  },
+  {
+    "id": "sports_sci",
+    "name": "Sport & Exercise Science",
+    "regulated": false
+  },
+  {
+    "id": "conservation",
+    "name": "Wildlife & Conservation",
+    "regulated": false
+  },
+  {
+    "id": "criminology",
+    "name": "Criminology",
+    "regulated": false
+  },
+  {
+    "id": "aerospace",
+    "name": "Aerospace Engineering",
+    "regulated": false
+  },
+  {
+    "id": "paramedic",
+    "name": "Paramedic Science",
+    "regulated": false
+  },
+  {
+    "id": "agri_sci",
+    "name": "Agricultural Science",
+    "regulated": false
   }
 ]

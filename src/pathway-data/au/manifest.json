@@ -5,7 +5,7 @@
   "fx_rate_simulation": 3.1,
   "data_version": "2025.1",
   "fee_basis": "International student, annual fee x duration, indicative banded + anchored",
-  "fields_count": 32,
+  "fields_count": 48,
   "universities_count": 42,
   "scholarship_rule": "Go8 10-15%; others 20-25%",
   "routes": [

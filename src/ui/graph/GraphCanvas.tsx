@@ -43,7 +43,7 @@ interface GraphCanvasProps {
    * PathwayBranch's isRoot onSelect override below) and to the Start Here placeholder. */
   onOpenStartingPoint: () => void;
   /** Opens the Recommended Pathways picker (see App.tsx); offered at the bottom of Add next stage until Bachelor's level. */
-  onOpenRecommended: () => void;
+  onOpenRecommended: (fieldId?: string) => void;
   /** Opens the canvas-wide Ready To Apply box (see App.tsx); the mobile journey's Ask Counsellor panel offers it. */
   onApply: () => void;
   /** Desktop: the row under the Apply bar (see App.tsx) where the pathway button, its Discover More buttons and "+ Add Pathway"
@@ -109,7 +109,7 @@ interface PathwayBranchProps {
   actions: PathwayActions;
   workspace: 'student' | 'counsellor';
   onOpenStartingPoint: () => void;
-  onOpenRecommended: () => void;
+  onOpenRecommended: (fieldId?: string) => void;
   /** Root only: where the pathway bar goes (see GraphCanvasProps). */
   pathwayBarSlot?: HTMLElement | null;
 }

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import fields from '../../pathway-data/fields.json';
+import { fieldNameFor } from '../../graph/fieldCatalog';
 import { FOS_GROUPS } from '../../data/recommendPlaceholders';
 import type { ChainStep } from '../../graph/resolveProviderInstitution';
 import type { GraphIndex } from '../../graph/traversal';
@@ -20,7 +20,7 @@ import { useAllFieldCandidates } from './useAllFieldCandidates';
 
 /** The recommendation lenses offered here: by budget, and by QS ranking. */
 const GROUP_ORDER: BucketGroup[] = ['budget', 'ranking'];
-const fieldName = (id: string) => fields.find((f) => f.id === id)?.name ?? id;
+const fieldName = fieldNameFor;
 
 interface Props {
   index: GraphIndex;

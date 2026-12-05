@@ -1,5 +1,5 @@
 import { useWorkingPathway } from '../../graph/store';
-import { activePathwayChildId, chainFromTop, defaultPathwayLabel, ownPathwayCount } from '../../graph/pathwayBranches';
+import { activePathwayChildId, chainFromTop } from '../../graph/pathwayBranches';
 import { stageTypeLabel } from '../../graph/buildSavedPathwaySnapshot';
 import type { PathwayActions } from '../../hooks/useGraphState';
 import { AddNextStepMenu } from '../graph/AddNextStepMenu';
@@ -56,7 +56,7 @@ export function MobileJourney({
   actions: PathwayActions;
   workspace: 'student' | 'counsellor';
   onOpenStartingPoint: () => void;
-  onOpenRecommended: () => void;
+  onOpenRecommended: (fieldId?: string) => void;
   onApply: () => void;
 }) {
   const pathway = useWorkingPathway();
@@ -96,20 +96,6 @@ export function MobileJourney({
             <MobileStartSteps pathway={pathway} index={index} actions={actions} />
           </div>
         </div>
-
-        {chain.length === 0 && (
-          <div className="m-stage">
-            <div className="m-rail">
-              <div className="m-rail__line" />
-            </div>
-            <div className="m-stage__body">
-              <div className="m-empty-hint">
-                <strong>{activeTopId ? 'This pathway' : `${defaultPathwayLabel(ownPathwayCount(pathway) + 1)} starts empty.`}</strong> Add your first stage
-                below, or copy a pathway you&apos;ve already built.
-              </div>
-            </div>
-          </div>
-        )}
 
         {chain.map((node) => (
           <MobileStageCard key={node.id} treeNodeId={node.id} pathway={pathway} index={index} actions={actions} />

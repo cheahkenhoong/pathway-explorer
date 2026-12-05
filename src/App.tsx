@@ -41,6 +41,7 @@ function PathwayExplorer({
   onSwitchStart,
   workspace,
   recommendedPickerOpen,
+  recommendedFieldId,
   onOpenRecommendedPicker,
   onCloseRecommendedPicker,
   pendingAssistantChain,
@@ -57,7 +58,9 @@ function PathwayExplorer({
   /** Lives in App() (see below), NOT local state — surviving the WorkingPathwayProvider remount
    * that setting a new root triggers is exactly why this is a prop, not useState here. */
   recommendedPickerOpen: boolean;
-  onOpenRecommendedPicker: () => void;
+  /** The field the student searched for in Add next stage, so the picker opens on its routes (also lives in App(), for the same reason). */
+  recommendedFieldId: string | null;
+  onOpenRecommendedPicker: (fieldId?: string) => void;
   onCloseRecommendedPicker: () => void;
 }) {
   const pathway = useWorkingPathway();
@@ -195,14 +198,15 @@ function PathwayExplorer({
 
   return (
     <>
-      <main className="app-main">
+      <main className={`app-main${!isMobile && !rootUnset ? ' app-main--dock' : ''}`}>
         <div className="app-main__canvas-column">
           {!rootUnset && (
             <div className="app-main__apply-line">
               <button type="button" className="app-main__free-services" onClick={() => setFreeServicesOpen(true)}>
                 See Our Free Services
               </button>
-              <ApplyOffersButton onClick={() => setCanvasApplyModalOpen(true)} />
+              {/* Mobile has its own floating Apply bar (this banner is hidden there); desktop's sits in the dock below the canvas. */}
+              {isMobile && <ApplyOffersButton onClick={() => setCanvasApplyModalOpen(true)} />}
               {/* Desktop: the pathway bar (pathway button, Discover More, + Add Pathway) is drawn here by GraphCanvas. */}
               {!isMobile && <div className="app-main__pathway-bar" ref={setPathwayBarSlot} />}
             </div>
@@ -217,6 +221,13 @@ function PathwayExplorer({
             pathwayBarSlot={isMobile ? null : pathwayBarSlot}
           />
         </div>
+        {/* Desktop: the Apply banner sits below the canvas, on the same line as the Share button (bottom-left) and the counsellor and
+            gift buttons (bottom-right). */}
+        {!isMobile && !rootUnset && (
+          <div className="app-main__apply-dock">
+            <ApplyOffersButton onClick={() => setCanvasApplyModalOpen(true)} />
+          </div>
+        )}
       </main>
       {isMobile && !rootUnset && <MobileApplyBar onClick={() => setCanvasApplyModalOpen(true)} />}
       <ApplyPromoDemoButton />
@@ -272,6 +283,8 @@ function PathwayExplorer({
         <RecommendedPathwaysModal
           index={actions.index}
           rootGraphNodeId={rootGraphNodeId ?? UNSET_ROOT_GRAPH_NODE_ID}
+          initialFieldId={recommendedFieldId}
+          onChangeStart={() => setStartingPointOpen(true)}
           onApply={(chains) => actions.applyRecommendedPathways(chains)}
           onClose={onCloseRecommendedPicker}
         />
@@ -308,6 +321,15 @@ function App() {
   // is actually visible can ever trigger this, so a single shared flag (not per-workspace) is
   // safe here.
   const [recommendedPickerPending, setRecommendedPickerPending] = useState(false);
+  const [recommendedFieldId, setRecommendedFieldId] = useState<string | null>(null);
+  const openRecommendedPicker = (fieldId?: string) => {
+    setRecommendedFieldId(fieldId ?? null);
+    setRecommendedPickerPending(true);
+  };
+  const closeRecommendedPicker = () => {
+    setRecommendedPickerPending(false);
+    setRecommendedFieldId(null);
+  };
 
   const studentInitialPathway = useMemo(() => {
     const persisted = loadWorkingPathway('student');
@@ -345,8 +367,9 @@ function App() {
                           setStudentRootGraphNodeId(rootId);
                         }}
                         recommendedPickerOpen={recommendedPickerPending}
-                        onOpenRecommendedPicker={() => setRecommendedPickerPending(true)}
-                        onCloseRecommendedPicker={() => setRecommendedPickerPending(false)}
+                        recommendedFieldId={recommendedFieldId}
+                        onOpenRecommendedPicker={openRecommendedPicker}
+                        onCloseRecommendedPicker={closeRecommendedPicker}
                       />
                     </WorkingPathwayProvider>
                   </div>
@@ -359,8 +382,9 @@ function App() {
                         onAssistantChainApplied={() => undefined}
                         onAssistantStartAndApply={() => undefined}
                         recommendedPickerOpen={recommendedPickerPending}
-                        onOpenRecommendedPicker={() => setRecommendedPickerPending(true)}
-                        onCloseRecommendedPicker={() => setRecommendedPickerPending(false)}
+                        recommendedFieldId={recommendedFieldId}
+                        onOpenRecommendedPicker={openRecommendedPicker}
+                        onCloseRecommendedPicker={closeRecommendedPicker}
                       />
                     </WorkingPathwayProvider>
                   </div>

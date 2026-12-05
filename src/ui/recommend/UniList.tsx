@@ -2,11 +2,11 @@ import { useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import type { ChainStep } from '../../graph/resolveProviderInstitution';
 import type { RankedRoute, UniInfo } from '../../engines/recommendTypes';
-import { chainsFor, groupRoutesByStyle } from '../../engines/recommendReportView';
+import { groupRoutesByStyle } from '../../engines/recommendReportView';
 import { intakeMonthsLabel } from '../../data/intake';
 import { RouteGroupList } from './RouteList';
 import { UniLogo } from '../media/UniLogo';
-import { TickToAddNote } from './TickToAddNote';
+import { AddToCanvasFooter } from './AddToCanvasFooter';
 
 export interface UniListItem {
   id: string;
@@ -41,10 +41,6 @@ export function UniList({ items, emptyText, showField = false, after, onApply, o
       else next.set(route.candidate.id, route);
       return next;
     });
-  const chains = useMemo(() => chainsFor([...selected.values()]), [selected]);
-  const apply = () => {
-    if (chains.length > 0 && onApply(chains as ChainStep[][])) onPlaced();
-  };
 
   return (
     <>
@@ -57,17 +53,7 @@ export function UniList({ items, emptyText, showField = false, after, onApply, o
         ))}
       </ol>
       {after}
-      <div className="recommend-toplist__footer">
-        <span className="recommend-dashboard__problems">
-          {chains.length === 0 ? 'Open a university and tick the pathways you want to add' : 'Adds to your canvas; nothing already there is removed'}
-        </span>
-        <div className="recommend-add-group">
-          <button type="button" className="recommended-pathways-modal__confirm" disabled={chains.length === 0} onClick={apply}>
-            Add {chains.length || ''} pathway{chains.length === 1 ? '' : 's'} to canvas
-          </button>
-          <TickToAddNote />
-        </div>
-      </div>
+      <AddToCanvasFooter selected={selected} idleText="Open a university and tick the pathways you want to add" onApply={onApply} onPlaced={onPlaced} />
     </>
   );
 }

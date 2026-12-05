@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import fields from '../../pathway-data/fields.json';
+import { fieldNameFor } from '../../graph/fieldCatalog';
 import { FOS_GROUPS } from '../../data/recommendPlaceholders';
 import type { ChainStep } from '../../graph/resolveProviderInstitution';
 import type { GraphIndex } from '../../graph/traversal';
@@ -30,7 +30,7 @@ interface Props {
   onPlaced: () => void;
 }
 
-const fieldName = (id: string) => fields.find((f) => f.id === id)?.name ?? id;
+const fieldName = fieldNameFor;
 
 /** "Top 10 universities in <Malaysia | the UK | Australia> with a QS ranking": the best-ranked universities in one
  * destination. Starts on every field of study, then narrows by area and specialisation (and, in Malaysia, private or

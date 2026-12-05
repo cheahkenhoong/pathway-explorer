@@ -7,6 +7,7 @@ import type { TransferCategoryKey } from '../../graph/transferPathways';
 export type ScreenKey =
   | 'fos-browse'
   | `top:${string}`
+  | `field:${string}`
   | TransferCategoryKey
   | `showcase:${string}`
   | 'qs:MY'

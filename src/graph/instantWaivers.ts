@@ -46,6 +46,7 @@ export interface InstantWaiverRule {
 /** Field ids counted as STEM — a local literal list (this codebase's "independent literal copies over coupling" convention). */
 const STEM_FIELDS = [
   'engineering', 'mech_eng', 'ee_eng', 'civil_eng', 'compsci', 'cyber', 'ai', 'datasci', 'biotech', 'biomed', 'actuarial',
+  'zoology', 'forensic', 'marine_bio', 'env_sci', 'neuroscience', 'genetics', 'astrophysics', 'geology', 'aerospace', 'mining_eng', 'agri_sci',
 ];
 /** Arts / humanities fields a university may add on top of STEM. */
 const ARTS_FIELDS = ['arts', 'education', 'ece', 'psychology', 'culinary'];

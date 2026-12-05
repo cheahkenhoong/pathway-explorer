@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import type { ChainStep } from '../../graph/resolveProviderInstitution';
-import fields from '../../pathway-data/fields.json';
+import { fieldNameFor } from '../../graph/fieldCatalog';
 import type { GraphIndex } from '../../graph/traversal';
 import { buildCandidateIndex } from '../../graph/recommendCandidates';
 import { useLeveledResults } from '../../hooks/useEligibility';
@@ -80,7 +80,7 @@ export function RecommendDashboard({ index, rootGraphNodeId, onBack, onClose, on
             profile={profile!}
             form={form}
             uni={candidateIndex.uni}
-            fieldName={fields.find((f) => f.id === form.fieldId)?.name ?? ''}
+            fieldName={form.fieldId ? fieldNameFor(form.fieldId) : ''}
             onEdit={() => setView('form')}
             onApply={onApply}
             onPlaced={onPlaced}

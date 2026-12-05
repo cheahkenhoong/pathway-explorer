@@ -12150,5 +12150,4111 @@
       "offered": false,
       "group": "Other"
     }
+  },
+  "zoology": {
+    "University of Birmingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 36000,
+      "total_gbp": 108000,
+      "total_rm": 604800,
+      "scholarship_pct": 0,
+      "net_total_rm": 604800,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Exeter": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 9,
+      "net_total_rm": 252252,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 5,
+      "net_total_rm": 263340,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 7,
+      "net_total_rm": 257796,
+      "programme": "BSc (Hons) Zoology"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": false,
+      "group": "Other"
+    }
+  },
+  "forensic": {
+    "University of Birmingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Bristol": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Exeter": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "King's College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 36000,
+      "total_gbp": 108000,
+      "total_rm": 604800,
+      "scholarship_pct": 0,
+      "net_total_rm": 604800,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Liverpool": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Manchester": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Newcastle University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Nottingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Sheffield": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 9,
+      "net_total_rm": 252252,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 5,
+      "net_total_rm": 263340,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "Birmingham City University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 10,
+      "net_total_rm": 249480,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 9,
+      "net_total_rm": 252252,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "Coventry University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 5,
+      "net_total_rm": 263340,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 5,
+      "net_total_rm": 263340,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "Kingston University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 9,
+      "net_total_rm": 252252,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 10,
+      "net_total_rm": 249480,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "University of Sunderland": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 9,
+      "net_total_rm": 252252,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "Liverpool John Moores University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 7,
+      "net_total_rm": 257796,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "Abertay University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 9,
+      "net_total_rm": 252252,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 10,
+      "net_total_rm": 249480,
+      "programme": "BSc (Hons) Forensic Science"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 5,
+      "net_total_rm": 263340,
+      "programme": "BSc (Hons) Forensic Science"
+    }
+  },
+  "marine_bio": {
+    "University of Birmingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Bristol": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28500,
+      "total_gbp": 85500,
+      "total_rm": 478800,
+      "scholarship_pct": 0,
+      "net_total_rm": 478800,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 36500,
+      "total_gbp": 109500,
+      "total_rm": 613200,
+      "scholarship_pct": 0,
+      "net_total_rm": 613200,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "University of Exeter": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28500,
+      "total_gbp": 85500,
+      "total_rm": 478800,
+      "scholarship_pct": 0,
+      "net_total_rm": 478800,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28500,
+      "total_gbp": 85500,
+      "total_rm": 478800,
+      "scholarship_pct": 0,
+      "net_total_rm": 478800,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28500,
+      "total_gbp": 85500,
+      "total_rm": 478800,
+      "scholarship_pct": 0,
+      "net_total_rm": 478800,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "University of Manchester": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28500,
+      "total_gbp": 85500,
+      "total_rm": 478800,
+      "scholarship_pct": 0,
+      "net_total_rm": 478800,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "University of Nottingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28500,
+      "total_gbp": 85500,
+      "total_rm": 478800,
+      "scholarship_pct": 0,
+      "net_total_rm": 478800,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "University of Sheffield": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 17000,
+      "total_gbp": 51000,
+      "total_rm": 285600,
+      "scholarship_pct": 7,
+      "net_total_rm": 265608,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 17000,
+      "total_gbp": 51000,
+      "total_rm": 285600,
+      "scholarship_pct": 5,
+      "net_total_rm": 271320,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 17000,
+      "total_gbp": 51000,
+      "total_rm": 285600,
+      "scholarship_pct": 8,
+      "net_total_rm": 262752,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 17000,
+      "total_gbp": 51000,
+      "total_rm": 285600,
+      "scholarship_pct": 9,
+      "net_total_rm": 259896,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "Liverpool John Moores University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 17000,
+      "total_gbp": 51000,
+      "total_rm": 285600,
+      "scholarship_pct": 7,
+      "net_total_rm": 265608,
+      "programme": "BSc (Hons) Marine Biology"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": false,
+      "group": "Other"
+    }
+  },
+  "env_sci": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "Durham University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 35500,
+      "total_gbp": 106500,
+      "total_rm": 596400,
+      "scholarship_pct": 0,
+      "net_total_rm": 596400,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Exeter": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 8,
+      "net_total_rm": 247296,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 5,
+      "net_total_rm": 255360,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "UWE Bristol": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 8,
+      "net_total_rm": 247296,
+      "programme": "BSc (Hons) Environmental Science"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 5,
+      "net_total_rm": 255360,
+      "programme": "BSc (Hons) Environmental Science"
+    }
+  },
+  "neuroscience": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Cambridge": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 39000,
+      "total_gbp": 117000,
+      "total_rm": 655200,
+      "scholarship_pct": 0,
+      "net_total_rm": 655200,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 39000,
+      "total_gbp": 117000,
+      "total_rm": 655200,
+      "scholarship_pct": 0,
+      "net_total_rm": 655200,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Exeter": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Imperial College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 39000,
+      "total_gbp": 117000,
+      "total_rm": 655200,
+      "scholarship_pct": 0,
+      "net_total_rm": 655200,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "King's College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 39000,
+      "total_gbp": 117000,
+      "total_rm": 655200,
+      "scholarship_pct": 0,
+      "net_total_rm": 655200,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "Queen Mary University of London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Oxford": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 39000,
+      "total_gbp": 117000,
+      "total_rm": 655200,
+      "scholarship_pct": 0,
+      "net_total_rm": 655200,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of Warwick": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 39000,
+      "total_gbp": 117000,
+      "total_rm": 655200,
+      "scholarship_pct": 0,
+      "net_total_rm": 655200,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of York": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 30000,
+      "total_gbp": 90000,
+      "total_rm": 504000,
+      "scholarship_pct": 0,
+      "net_total_rm": 504000,
+      "programme": "BSc (Hons) Neuroscience"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": false,
+      "group": "Other"
+    }
+  },
+  "genetics": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Cambridge": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 38000,
+      "total_gbp": 114000,
+      "total_rm": 638400,
+      "scholarship_pct": 0,
+      "net_total_rm": 638400,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "Durham University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 38000,
+      "total_gbp": 114000,
+      "total_rm": 638400,
+      "scholarship_pct": 0,
+      "net_total_rm": 638400,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Exeter": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Imperial College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 38000,
+      "total_gbp": 114000,
+      "total_rm": 638400,
+      "scholarship_pct": 0,
+      "net_total_rm": 638400,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "King's College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 38000,
+      "total_gbp": 114000,
+      "total_rm": 638400,
+      "scholarship_pct": 0,
+      "net_total_rm": 638400,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of Warwick": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29500,
+      "total_gbp": 88500,
+      "total_rm": 495600,
+      "scholarship_pct": 0,
+      "net_total_rm": 495600,
+      "programme": "BSc (Hons) Genetics"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": false,
+      "group": "Other"
+    }
+  },
+  "astrophysics": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Cambridge": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 37500,
+      "total_gbp": 150000,
+      "total_rm": 840000,
+      "scholarship_pct": 0,
+      "net_total_rm": 840000,
+      "programme": "MPhys Astrophysics"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "Durham University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 37500,
+      "total_gbp": 150000,
+      "total_rm": 840000,
+      "scholarship_pct": 0,
+      "net_total_rm": 840000,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Exeter": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Imperial College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 37500,
+      "total_gbp": 150000,
+      "total_rm": 840000,
+      "scholarship_pct": 0,
+      "net_total_rm": 840000,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "King's College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 37500,
+      "total_gbp": 150000,
+      "total_rm": 840000,
+      "scholarship_pct": 0,
+      "net_total_rm": 840000,
+      "programme": "MPhys Astrophysics"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "Queen Mary University of London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Oxford": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 37500,
+      "total_gbp": 150000,
+      "total_rm": 840000,
+      "scholarship_pct": 0,
+      "net_total_rm": 840000,
+      "programme": "MPhys Astrophysics"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of Warwick": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 37500,
+      "total_gbp": 150000,
+      "total_rm": 840000,
+      "scholarship_pct": 0,
+      "net_total_rm": 840000,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of York": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 116000,
+      "total_rm": 649600,
+      "scholarship_pct": 0,
+      "net_total_rm": 649600,
+      "programme": "MPhys Astrophysics"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 17000,
+      "total_gbp": 68000,
+      "total_rm": 380800,
+      "scholarship_pct": 5,
+      "net_total_rm": 361760,
+      "programme": "MPhys Astrophysics"
+    }
+  },
+  "geology": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Cambridge": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 36000,
+      "total_gbp": 108000,
+      "total_rm": 604800,
+      "scholarship_pct": 0,
+      "net_total_rm": 604800,
+      "programme": "BSc (Hons) Geology"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "Durham University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 36000,
+      "total_gbp": 108000,
+      "total_rm": 604800,
+      "scholarship_pct": 0,
+      "net_total_rm": 604800,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Exeter": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "Imperial College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 36000,
+      "total_gbp": 108000,
+      "total_rm": 604800,
+      "scholarship_pct": 0,
+      "net_total_rm": 604800,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 36000,
+      "total_gbp": 108000,
+      "total_rm": 604800,
+      "scholarship_pct": 0,
+      "net_total_rm": 604800,
+      "programme": "BSc (Hons) Geology"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 28000,
+      "total_gbp": 84000,
+      "total_rm": 470400,
+      "scholarship_pct": 0,
+      "net_total_rm": 470400,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16500,
+      "total_gbp": 49500,
+      "total_rm": 277200,
+      "scholarship_pct": 7,
+      "net_total_rm": 257796,
+      "programme": "BSc (Hons) Geology"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": false,
+      "group": "Other"
+    }
+  },
+  "sports_sci": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Durham University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Edinburgh": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Exeter": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26000,
+      "total_gbp": 78000,
+      "total_rm": 436800,
+      "scholarship_pct": 0,
+      "net_total_rm": 436800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 7,
+      "net_total_rm": 234360,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Derby": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 9,
+      "net_total_rm": 229320,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Middlesex University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 7,
+      "net_total_rm": 234360,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Anglia Ruskin University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 5,
+      "net_total_rm": 239400,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Birmingham City University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 10,
+      "net_total_rm": 226800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Brighton": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 8,
+      "net_total_rm": 231840,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Greenwich": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 9,
+      "net_total_rm": 229320,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Coventry University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 5,
+      "net_total_rm": 239400,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "UWE Bristol": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 8,
+      "net_total_rm": 231840,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Teesside University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 5,
+      "net_total_rm": 239400,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Kingston University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 9,
+      "net_total_rm": 229320,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Oxford Brookes University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 7,
+      "net_total_rm": 234360,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Hertfordshire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 10,
+      "net_total_rm": 226800,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 7,
+      "net_total_rm": 234360,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "Abertay University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 9,
+      "net_total_rm": 229320,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "University of Cumbria": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 6,
+      "net_total_rm": 236880,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15000,
+      "total_gbp": 45000,
+      "total_rm": 252000,
+      "scholarship_pct": 5,
+      "net_total_rm": 239400,
+      "programme": "BSc (Hons) Sport and Exercise Science"
+    }
+  },
+  "conservation": {
+    "University of Birmingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Bristol": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 35500,
+      "total_gbp": 106500,
+      "total_rm": 596400,
+      "scholarship_pct": 0,
+      "net_total_rm": 596400,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "University of Exeter": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "University of Manchester": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 27500,
+      "total_gbp": 82500,
+      "total_rm": 462000,
+      "scholarship_pct": 0,
+      "net_total_rm": 462000,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "University of Nottingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Sheffield": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 7,
+      "net_total_rm": 249984,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "University of Derby": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 9,
+      "net_total_rm": 244608,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Middlesex University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 7,
+      "net_total_rm": 249984,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Anglia Ruskin University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 5,
+      "net_total_rm": 255360,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 8,
+      "net_total_rm": 247296,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 9,
+      "net_total_rm": 244608,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 9,
+      "net_total_rm": 244608,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Liverpool John Moores University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 7,
+      "net_total_rm": 249984,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 6,
+      "net_total_rm": 252672,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 16000,
+      "total_gbp": 48000,
+      "total_rm": 268800,
+      "scholarship_pct": 5,
+      "net_total_rm": 255360,
+      "programme": "BSc (Hons) Wildlife Conservation"
+    }
+  },
+  "criminology": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Durham University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 87000,
+      "total_rm": 487200,
+      "scholarship_pct": 0,
+      "net_total_rm": 487200,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Exeter": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "King's College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 29000,
+      "total_gbp": 87000,
+      "total_rm": 487200,
+      "scholarship_pct": 0,
+      "net_total_rm": 487200,
+      "programme": "BA (Hons) Criminology"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Queen Mary University of London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Warwick": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 22500,
+      "total_gbp": 67500,
+      "total_rm": 378000,
+      "scholarship_pct": 0,
+      "net_total_rm": 378000,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of West London": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 7,
+      "net_total_rm": 203112,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 9,
+      "net_total_rm": 198744,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Middlesex University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 7,
+      "net_total_rm": 203112,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Anglia Ruskin University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 5,
+      "net_total_rm": 207480,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Birmingham City University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 10,
+      "net_total_rm": 196560,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 9,
+      "net_total_rm": 198744,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Coventry University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 5,
+      "net_total_rm": 207480,
+      "programme": "BA (Hons) Criminology"
+    },
+    "UWE Bristol": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 8,
+      "net_total_rm": 200928,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Teesside University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 5,
+      "net_total_rm": 207480,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Kingston University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 9,
+      "net_total_rm": 198744,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Oxford Brookes University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 7,
+      "net_total_rm": 203112,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Hertfordshire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 10,
+      "net_total_rm": 196560,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Sunderland": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 9,
+      "net_total_rm": 198744,
+      "programme": "BA (Hons) Criminology"
+    },
+    "Liverpool John Moores University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Abertay University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 9,
+      "net_total_rm": 198744,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Cumbria": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 6,
+      "net_total_rm": 205296,
+      "programme": "BA (Hons) Criminology"
+    },
+    "London Metropolitan University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 10,
+      "net_total_rm": 196560,
+      "programme": "BA (Hons) Criminology"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 13000,
+      "total_gbp": 39000,
+      "total_rm": 218400,
+      "scholarship_pct": 5,
+      "net_total_rm": 207480,
+      "programme": "BA (Hons) Criminology"
+    }
+  },
+  "aerospace": {
+    "University of Birmingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Bristol": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Exeter": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Imperial College London": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 39500,
+      "total_gbp": 158000,
+      "total_rm": 884800,
+      "scholarship_pct": 0,
+      "net_total_rm": 884800,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Manchester": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Southampton": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 31000,
+      "total_gbp": 124000,
+      "total_rm": 694400,
+      "scholarship_pct": 0,
+      "net_total_rm": 694400,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 18000,
+      "total_gbp": 72000,
+      "total_rm": 403200,
+      "scholarship_pct": 7,
+      "net_total_rm": 374976,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "Anglia Ruskin University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 18000,
+      "total_gbp": 72000,
+      "total_rm": 403200,
+      "scholarship_pct": 5,
+      "net_total_rm": 383040,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 18000,
+      "total_gbp": 72000,
+      "total_rm": 403200,
+      "scholarship_pct": 5,
+      "net_total_rm": 383040,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "Kingston University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 18000,
+      "total_gbp": 72000,
+      "total_rm": 403200,
+      "scholarship_pct": 9,
+      "net_total_rm": 366912,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 18000,
+      "total_gbp": 72000,
+      "total_rm": 403200,
+      "scholarship_pct": 10,
+      "net_total_rm": 362880,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 18000,
+      "total_gbp": 72000,
+      "total_rm": 403200,
+      "scholarship_pct": 7,
+      "net_total_rm": 374976,
+      "programme": "MEng Aerospace Engineering"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": false,
+      "group": "Other"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 18000,
+      "total_gbp": 72000,
+      "total_rm": 403200,
+      "scholarship_pct": 5,
+      "net_total_rm": 383040,
+      "programme": "MEng Aerospace Engineering"
+    }
+  },
+  "paramedic": {
+    "University of Birmingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Bristol": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Exeter": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Liverpool": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Manchester": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Newcastle University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Nottingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Sheffield": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 7,
+      "net_total_rm": 218736,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Robert Gordon University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 7,
+      "net_total_rm": 218736,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "University of Derby": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 9,
+      "net_total_rm": 214032,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Middlesex University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 7,
+      "net_total_rm": 218736,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Anglia Ruskin University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 5,
+      "net_total_rm": 223440,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Birmingham City University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 10,
+      "net_total_rm": 211680,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 9,
+      "net_total_rm": 214032,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Coventry University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 5,
+      "net_total_rm": 223440,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "UWE Bristol": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 8,
+      "net_total_rm": 216384,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Teesside University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 5,
+      "net_total_rm": 223440,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Kingston University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 9,
+      "net_total_rm": 214032,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Oxford Brookes University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 7,
+      "net_total_rm": 218736,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "University of Hertfordshire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 10,
+      "net_total_rm": 211680,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "University of Sunderland": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 9,
+      "net_total_rm": 214032,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Liverpool John Moores University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 7,
+      "net_total_rm": 218736,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 6,
+      "net_total_rm": 221088,
+      "programme": "BSc (Hons) Paramedic Science"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 14000,
+      "total_gbp": 42000,
+      "total_rm": 235200,
+      "scholarship_pct": 5,
+      "net_total_rm": 223440,
+      "programme": "BSc (Hons) Paramedic Science"
+    }
+  },
+  "agri_sci": {
+    "University of Birmingham": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Bristol": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Cambridge": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Cardiff University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26500,
+      "total_gbp": 79500,
+      "total_rm": 445200,
+      "scholarship_pct": 0,
+      "net_total_rm": 445200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "Durham University": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Edinburgh": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 34000,
+      "total_gbp": 102000,
+      "total_rm": 571200,
+      "scholarship_pct": 0,
+      "net_total_rm": 571200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "University of Exeter": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Imperial College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Glasgow": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26500,
+      "total_gbp": 79500,
+      "total_rm": 445200,
+      "scholarship_pct": 0,
+      "net_total_rm": 445200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "King's College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "London School of Economics": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Leeds": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26500,
+      "total_gbp": 79500,
+      "total_rm": 445200,
+      "scholarship_pct": 0,
+      "net_total_rm": 445200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "University of Liverpool": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26500,
+      "total_gbp": 79500,
+      "total_rm": 445200,
+      "scholarship_pct": 0,
+      "net_total_rm": 445200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "University of Manchester": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Newcastle University": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26500,
+      "total_gbp": 79500,
+      "total_rm": 445200,
+      "scholarship_pct": 0,
+      "net_total_rm": 445200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "University of Nottingham": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26500,
+      "total_gbp": 79500,
+      "total_rm": 445200,
+      "scholarship_pct": 0,
+      "net_total_rm": 445200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "Queen Mary University of London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Oxford": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "Queen's University Belfast": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Southampton": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of Sheffield": {
+      "offered": true,
+      "group": "Russell",
+      "annual_gbp": 26500,
+      "total_gbp": 79500,
+      "total_rm": 445200,
+      "scholarship_pct": 0,
+      "net_total_rm": 445200,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "University of Warwick": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University College London": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of York": {
+      "offered": false,
+      "group": "Russell"
+    },
+    "University of West London": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Robert Gordon University": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15500,
+      "total_gbp": 46500,
+      "total_rm": 260400,
+      "scholarship_pct": 7,
+      "net_total_rm": 242172,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "University of Derby": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Middlesex University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Anglia Ruskin University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Birmingham City University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Brighton": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Greenwich": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Coventry University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "UWE Bristol": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Teesside University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Kingston University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Oxford Brookes University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Hertfordshire": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Sunderland": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Liverpool John Moores University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "Abertay University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Cumbria": {
+      "offered": true,
+      "group": "Other",
+      "annual_gbp": 15500,
+      "total_gbp": 46500,
+      "total_rm": 260400,
+      "scholarship_pct": 6,
+      "net_total_rm": 244776,
+      "programme": "BSc (Hons) Agriculture"
+    },
+    "London Metropolitan University": {
+      "offered": false,
+      "group": "Other"
+    },
+    "University of Lancashire": {
+      "offered": false,
+      "group": "Other"
+    }
   }
 }

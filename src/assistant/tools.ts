@@ -7,7 +7,7 @@ import { DEFAULT_PREFS, DESTS } from '../engines/recommendTypes';
 import type { Dest, FitBucket, RecommendProfile } from '../engines/recommendTypes';
 import { rankCandidates } from '../engines/recommendRanking';
 import { buildCandidateIndex, fieldHasOfferings, rootKindOf } from '../graph/recommendCandidates';
-import { fields } from '../graph/pathwayData';
+import { FIELD_CATALOG } from '../graph/fieldCatalog';
 import { chainFromTop, pathwayLabelFor, pathwayTopIds } from '../graph/pathwayBranches';
 import { UNSET_ROOT_GRAPH_NODE_ID } from '../graph/store';
 import type { ChainStep } from '../graph/resolveProviderInstitution';
@@ -36,7 +36,7 @@ const err = (message: string): ToolOutcome => ({ content: message, isError: true
 
 const COUNTRY = { MY: 'Malaysia', UK: 'United Kingdom', AU: 'Australia' } as const;
 const MAX_ROUTES = 8;
-const FIELD_NAMES: Record<string, string> = Object.fromEntries(fields.map((f) => [f.id, f.name]));
+const FIELD_NAMES: Record<string, string> = Object.fromEntries(FIELD_CATALOG.map((f) => [f.id, f.name]));
 
 /** The qualification the student starts from, or null when they have not chosen one yet. */
 export function rootOf(env: AssistantEnv): string | null {
@@ -86,7 +86,7 @@ function searchFields(query: string): ToolOutcome {
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 1);
   if (words.length === 0) return err('Give a field name to search for.');
-  const scored = fields
+  const scored = FIELD_CATALOG
     .map((f) => {
       const name = f.name.toLowerCase();
       const score = words.reduce((s, w) => s + (name.includes(w) ? 2 : f.id.includes(w) ? 1 : 0), 0);

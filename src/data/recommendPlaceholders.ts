@@ -430,9 +430,9 @@ export function subjectQsFor(dest: Dest, uniKey: string): Record<string, number>
 /** PROTOTYPE/INDICATIVE (editorial grouping): every field id in fields.json appears in exactly one group. */
 export const FOS_GROUPS: { id: string; name: string; fieldIds: string[] }[] = [
   { id: 'medicine-vet', name: 'Medicine, Dentistry & Veterinary', fieldIds: ['medicine', 'dentistry', 'vetmed'] },
-  { id: 'allied-health', name: 'Health, Nursing & Pharmacy', fieldIds: ['health', 'nursing', 'pharmacy', 'physio'] },
-  { id: 'life-sciences', name: 'Biomedical & Life Sciences', fieldIds: ['biomed', 'biotech', 'mls'] },
-  { id: 'engineering', name: 'Engineering', fieldIds: ['engineering', 'mech_eng', 'ee_eng', 'civil_eng'] },
+  { id: 'allied-health', name: 'Health, Nursing & Pharmacy', fieldIds: ['health', 'nursing', 'pharmacy', 'physio', 'paramedic', 'speech_path', 'sports_sci'] },
+  { id: 'life-sciences', name: 'Biomedical & Life Sciences', fieldIds: ['biomed', 'biotech', 'mls', 'neuroscience', 'genetics'] },
+  { id: 'engineering', name: 'Engineering', fieldIds: ['engineering', 'mech_eng', 'ee_eng', 'civil_eng', 'aerospace', 'mining_eng'] },
   { id: 'built-environment', name: 'Architecture & Built Environment', fieldIds: ['architecture', 'qs'] },
   { id: 'computing-data', name: 'Computing & Data', fieldIds: ['compsci', 'cyber', 'ai', 'datasci'] },
   {
@@ -443,4 +443,8 @@ export const FOS_GROUPS: { id: string; name: string; fieldIds: string[] }[] = [
   { id: 'law-psychology', name: 'Law & Psychology', fieldIds: ['law', 'psychology'] },
   { id: 'education', name: 'Education', fieldIds: ['education', 'ece'] },
   { id: 'arts-hospitality', name: 'Arts, Design & Hospitality', fieldIds: ['arts', 'hospitality', 'culinary'] },
+  // Fields taught only in the UK and Australia (no Malaysian programme), added to test how search copes with overseas-only fields.
+  { id: 'animal-environment', name: 'Animal, Environmental & Agricultural Sciences', fieldIds: ['zoology', 'marine_bio', 'conservation', 'env_sci', 'agri_sci'] },
+  { id: 'physical-earth', name: 'Physical & Earth Sciences', fieldIds: ['astrophysics', 'geology'] },
+  { id: 'forensic-justice', name: 'Forensic Science & Criminology', fieldIds: ['forensic', 'criminology'] },
 ];

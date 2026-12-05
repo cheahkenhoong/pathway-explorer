@@ -225,20 +225,6 @@
   color: var(--m-purple-link);
 }
 
-:root[data-view='mobile'] .m-empty-hint {
-  padding: 14px;
-  border-radius: 18px;
-  background: #f4f1fb;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--m-body);
-  font-weight: 500;
-}
-
-:root[data-view='mobile'] .m-empty-hint strong {
-  color: var(--m-ink);
-}
-
 :root[data-view='mobile'] .m-abroad-tag {
   display: inline-flex;
   align-items: center;

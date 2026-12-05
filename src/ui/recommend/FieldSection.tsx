@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import fields from '../../pathway-data/fields.json';
+import { fieldNameFor } from '../../graph/fieldCatalog';
 import { FOS_GROUPS } from '../../data/recommendPlaceholders';
 import type { GraphIndex } from '../../graph/traversal';
 import { fieldHasOfferings } from '../../graph/recommendCandidates';
@@ -14,7 +14,7 @@ interface Props {
 
 export function FieldSection({ index, form, onChange }: Props) {
   const groups = useMemo(() => {
-    const nameOf = (id: string) => fields.find((f) => f.id === id)?.name ?? id;
+    const nameOf = fieldNameFor;
     return FOS_GROUPS.map((g) => ({
       ...g,
       fields: g.fieldIds.filter((id) => fieldHasOfferings(index, id)).map((id) => ({ id, name: nameOf(id) })),

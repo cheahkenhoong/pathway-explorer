@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 
-export function Chip({ active, onClick, children, title }: { active: boolean; onClick: () => void; children: ReactNode; title?: string }) {
+export function Chip({ active, onClick, children, title, disabled = false }: { active: boolean; onClick: () => void; children: ReactNode; title?: string; disabled?: boolean }) {
   return (
-    <button type="button" className={`recommend-chip${active ? ' recommend-chip--active' : ''}`} aria-pressed={active} onClick={onClick} title={title}>
+    <button type="button" className={`recommend-chip${active ? ' recommend-chip--active' : ''}${disabled ? ' recommend-chip--disabled' : ''}`} aria-pressed={active} onClick={onClick} title={title} disabled={disabled}>
       {children}
     </button>
   );

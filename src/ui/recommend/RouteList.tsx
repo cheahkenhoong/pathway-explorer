@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import fields from '../../pathway-data/fields.json';
+import { fieldNameFor } from '../../graph/fieldCatalog';
 import type { RankedRoute } from '../../engines/recommendTypes';
 import { INTENT_LABEL, stageLabel } from '../../engines/recommendReportView';
 import { formatMYR } from '../../utils/format';
@@ -13,7 +13,7 @@ const ENTRY_BADGE: Record<'comfortable' | 'just' | 'fail', PathwayBadge> = {
   fail: { tone: 'danger', label: 'Fails' },
 };
 const ROUTES_SHOWN = 3;
-const fieldName = (id: string) => fields.find((f) => f.id === id)?.name ?? id;
+const fieldName = fieldNameFor;
 
 /** 'report' is the personalised Report (generic wording, entry result shown); 'list' is a listicle (programme names, no entry result). */
 export type RouteVariant = 'report' | 'list';

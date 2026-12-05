@@ -56,6 +56,15 @@ export const RESEARCH_FIELD_NAME_BY_ID: Record<string, string> = {
   qs: 'Quantity Surveying',
   economics: 'Economics',
   ece: 'Early Childhood Education',
+  // Fields taught only overseas borrow the closest workbook row for their subject and grade bars:
+  env_sci: 'Environmental Science',
+  zoology: 'Pure Biology',
+  marine_bio: 'Pure Biology',
+  genetics: 'Pure Biology',
+  neuroscience: 'Pure Biology',
+  conservation: 'Pure Biology',
+  astrophysics: 'Pure Physics',
+  forensic: 'Pure Chemistry',
 };
 
 /** All master_rules.json rows for one app field id, or [] if this field isn't in the research

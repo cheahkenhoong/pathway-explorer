@@ -1354,8 +1354,9 @@ button {
   top: calc(100% + 4px);
   left: 0;
   width: 300px;
-  /* Tall enough for the pinned Recommended strip plus a few options above it. */
-  max-height: clamp(360px, calc(100vh - 300px), 540px);
+  /* Tall enough for the pinned Recommended strip plus a good run of options above it. */
+  /* Leaves room for the page above it and the Apply bar below, so the strip is never hidden behind it. */
+  max-height: clamp(340px, calc(100vh - 390px), 640px);
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -11930,9 +11931,9 @@ a.recommend-article:hover {
   flex: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 5px;
   margin: 6px -6px -6px;
-  padding: 12px 14px 14px;
+  padding: 8px 12px 10px;
   border-radius: 0 0 10px 10px;
   background: linear-gradient(135deg, #6d3bff 0%, #9b2fb8 55%, #d1425a 100%);
   box-shadow: 0 -6px 14px rgba(109, 59, 255, 0.22);
@@ -11955,7 +11956,7 @@ a.recommend-article:hover {
 .add-next-step__recommend-button {
   border: none;
   border-radius: 999px;
-  padding: 10px 14px;
+  padding: 8px 14px;
   background: #fff;
   color: #6d3bff;
   font-size: 13.5px;
@@ -14343,4 +14344,509 @@ div.pw-card__main {
   font-weight: 900;
   line-height: 1;
   font-family: system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+}
+
+/* ---- Desktop: the Apply banner in a dock below the canvas ----
+ * A strip 96px tall, so the floating Share button (48px, 24px from the bottom) and the counsellor/gift buttons on the right sit on
+ * its centre line, and the Apply banner is centred on that same line between them. */
+.app-main--dock {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.app-main__apply-dock {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: 0 150px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+.app-main__apply-dock .app-main__apply-case.apply-offers {
+  width: min(540px, 100%);
+}
+
+/* ---- Search a field of study (FieldSearchBox.tsx at the top of Add next stage, FieldSearchScreen.tsx for the routes) ---- */
+.field-search {
+  flex-shrink: 0;
+  margin-bottom: 6px;
+}
+.add-next-step__menu .field-search {
+  position: sticky;
+  top: -6px;
+  z-index: 2;
+  margin: -6px -6px 6px;
+  padding: 8px 8px 6px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.field-search__input-wrap {
+  position: relative;
+}
+.field-search__input {
+  margin-bottom: 0;
+  padding: 8px 28px 8px 10px;
+  font-size: 13px;
+  border: 1.5px solid var(--interactive-border, var(--border));
+  background: var(--interactive-bg, var(--bg));
+}
+.field-search__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.field-search__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  max-height: min(46vh, 320px);
+  overflow-y: auto;
+}
+.field-search__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+.field-search__item:hover,
+.field-search__item:focus-visible {
+  background: var(--accent-bg);
+}
+.field-search__item-main {
+  flex: 1 1 150px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.field-search__item-name {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.field-search__item-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.field-search__tags {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+.field-search__tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #efeaff;
+  color: #4b2bb8;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.recommend-chip--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.field-search__start {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.field-search__change {
+  font-size: inherit;
+}
+.field-search__reason {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.field-search__country {
+  margin-top: 14px;
+}
+.field-search__country-title {
+  margin: 0 0 6px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid #d8cff3;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+
+/* ---- Field results, one step at a time (FieldSearchScreen.tsx): option cards, then a sorted, paged list ---- */
+.field-steps__heading {
+  margin: 4px 0 2px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.field-steps__hint {
+  margin: 0 0 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.field-steps__back {
+  display: inline-block;
+  margin: 0 0 6px;
+  font-size: 13px;
+}
+.field-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.field-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.field-option:hover:not(:disabled),
+.field-option:focus-visible {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+  box-shadow: 0 4px 14px rgba(109, 59, 255, 0.14);
+}
+.field-option:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.field-option__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.field-option__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.field-option__blurb {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.field-option__where {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4b2bb8;
+}
+.field-option:disabled .field-option__where {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.field-option__count {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #efeaff;
+  color: #4b2bb8;
+  line-height: 1.1;
+}
+.field-option__count strong {
+  font-size: 22px;
+  font-weight: 900;
+}
+.field-option__count small {
+  font-size: 11px;
+  font-weight: 700;
+}
+.field-option:disabled .field-option__count {
+  background: #f1eff5;
+  color: var(--text-muted);
+}
+
+.field-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.field-filters .recommend-chips {
+  align-items: center;
+}
+.field-filters__label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.field-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 8px 0;
+}
+.field-pager__count {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.field-pager__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.field-pager__step,
+.field-pager__num {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.field-pager__step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.field-pager__step:hover:not(:disabled),
+.field-pager__num:hover {
+  border-color: #6d3bff;
+  color: #4b2bb8;
+}
+.field-pager__num--on {
+  border-color: #6d3bff;
+  background: #6d3bff;
+  color: #fff;
+}
+.field-pager__gap {
+  padding: 0 2px;
+  color: var(--text-muted);
+}
+
+/* ---- One card per university with its "ways to get here" folded inside (UniGroupCard.tsx) ---- */
+.uni-group {
+  display: flex;
+  flex-direction: column;
+}
+.uni-group > .pathway-card {
+  margin-bottom: 0;
+}
+.uni-group__ways {
+  margin: -6px 8px 12px;
+  border: 1.5px solid #d8cff3;
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: #faf8ff;
+  overflow: hidden;
+}
+.uni-group__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 12.5px;
+  color: #4b2bb8;
+  cursor: pointer;
+}
+.uni-group__toggle > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.uni-group__from {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.uni-group__ticked {
+  flex: none;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #6d3bff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.uni-group__chevron {
+  flex: none;
+}
+.uni-group__list {
+  list-style: none;
+  margin: 0;
+  padding: 2px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.uni-way-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.uni-way {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text);
+}
+.uni-way:hover {
+  border-color: #b9a6f5;
+}
+.uni-way--on {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.uni-way__radio {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #c9bfe6;
+}
+.uni-way--on .uni-way__radio {
+  border-color: #6d3bff;
+  background: radial-gradient(circle, #6d3bff 45%, transparent 50%);
+}
+.uni-way__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.uni-way__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.uni-way__best {
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e3f6ec;
+  color: #0b7a4c;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.uni-way__sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.uni-way__facts {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 13px;
+}
+.uni-way__facts small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.uni-way__more {
+  align-self: flex-start;
+  margin: 0 0 0 36px;
+  font-size: 12px;
+}
+.uni-way__rest {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 2px 0 2px 24px;
+}
+
+/* The search box leads the Add next stage menu: a titled, tinted panel with a bigger input and a magnifier, so it is the first thing seen. */
+.add-next-step__menu .field-search {
+  margin: -6px -6px 6px;
+  padding: 9px 12px 9px;
+  background: linear-gradient(180deg, #f1ebff 0%, #f8f5ff 100%);
+  border-bottom: 1px solid #d8cff3;
+}
+.field-search__head {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-bottom: 6px;
+}
+.field-search__title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #3b1fa8;
+}
+.field-search__icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6d3bff;
+  pointer-events: none;
+}
+.add-next-step__menu .field-search__input {
+  min-height: 42px;
+  padding: 10px 30px 10px 36px;
+  border: 2px solid #6d3bff;
+  border-radius: 12px;
+  background: #fff;
+  font-size: 14px;
+  box-shadow: 0 2px 8px rgba(109, 59, 255, 0.16);
+}
+.add-next-step__menu .field-search__input:focus {
+  box-shadow: 0 0 0 3px rgba(109, 59, 255, 0.22);
+}
+.add-next-step__menu .field-search .institution-controls__search-clear {
+  right: 8px;
+}
+
+/* "or" between the two ways to start in Add next stage: search a field, or browse by destination. */
+.add-next-step__or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 4px 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.add-next-step__or::before,
+.add-next-step__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.add-next-step__section-title {
+  margin: 0 4px 6px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-h);
 }

@@ -5,6 +5,7 @@ import { TRANSFER_CATEGORIES } from '../../graph/transferPathways';
 import { TransferPathwayPicker } from './TransferPathwayPicker';
 import { QsRankedScreen } from '../recommend/QsRankedScreen';
 import { QsSubjectScreen } from '../recommend/QsSubjectScreen';
+import { FieldSearchScreen } from '../recommend/FieldSearchScreen';
 import { ReadyMadeScreen } from '../recommend/ReadyMadeScreen';
 import { TopFieldScreen } from '../recommend/TopFieldScreen';
 import { UniShowcaseScreen } from '../recommend/UniShowcaseScreen';
@@ -52,6 +53,10 @@ interface RecommendedPathwaysModalProps {
    * stays open rather than closing on a no-op. */
   onApply: (chains: ChainStep[][]) => boolean;
   onClose: () => void;
+  /** A field the student searched for in Add next stage: the box opens straight on that field's routes. */
+  initialFieldId?: string | null;
+  /** Opens the starting-point box from the field's routes ("Routes from SPM · Change"). */
+  onChangeStart?: () => void;
 }
 
 /** Where the modal is: the home menu, one category's options, or a screen (remembering its category for Back). */
@@ -65,8 +70,8 @@ type Place = { kind: 'home' } | { kind: 'category'; category: CategoryKey } | { 
  * After a successful add, swaps to a one-time "what to do next" message (see `justAdded` below)
  * instead of just closing, unless the student has previously dismissed it for good.
  */
-export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onClose }: RecommendedPathwaysModalProps) {
-  const [place, setPlace] = useState<Place>({ kind: 'home' });
+export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onClose, initialFieldId = null, onChangeStart }: RecommendedPathwaysModalProps) {
+  const [place, setPlace] = useState<Place>(initialFieldId ? { kind: 'screen', screen: `field:${initialFieldId}`, category: 'fos' } : { kind: 'home' });
   const [justAdded, setJustAdded] = useState(false);
 
   /** Shared by every category's confirm button — checks getHideAddedInfo() so a student who's
@@ -85,6 +90,8 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
   /** Back from a screen: to its category's options, or home when the category only has that one screen. */
   const backFromScreen = () => {
     if (place.kind !== 'screen') return goHome();
+    // A field opened from the search box has no menu behind it: Back returns to the canvas.
+    if (place.screen.startsWith('field:')) return onClose();
     const cat = categoryOf(place.category);
     setPlace(cat.options.length > 1 ? { kind: 'category', category: cat.key } : { kind: 'home' });
   };
@@ -210,6 +217,7 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
 
   const screen = place.screen;
   if (screen === 'fos-browse') return <ReadyMadeScreen {...common} />;
+  if (screen.startsWith('field:')) return <FieldSearchScreen key={screen} {...common} fieldId={screen.slice(6)} onChangeStart={onChangeStart} />;
   if (screen === 'qs-subject') return <QsSubjectScreen {...common} />;
   if (screen === 'qs:MY' || screen === 'qs:UK' || screen === 'qs:AU') return <QsRankedScreen key={screen} {...common} dest={screen.slice(3) as 'MY' | 'UK' | 'AU'} topN={10} />;
   if (screen.startsWith('top:')) {

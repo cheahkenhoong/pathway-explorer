@@ -1,0 +1,103 @@
+import { useState } from 'react';
+import type { RankedRoute } from '../../engines/recommendTypes';
+import { formatYears } from '../../engines/recommendReportView';
+import { groupRange } from '../../engines/fieldRoutesView';
+import type { PartnerGroup, UniGroup } from '../../engines/fieldRoutesView';
+import { formatMYR } from '../../utils/format';
+import { UniLogo } from '../media/UniLogo';
+import { RouteRow } from './RouteList';
+
+const costOf = (r: RankedRoute) => r.candidate.netMYR ?? r.candidate.grossMYR;
+
+interface Props {
+  group: UniGroup;
+  selected: Map<string, RankedRoute>;
+  onToggle: (route: RankedRoute) => void;
+}
+
+/**
+ * One graduating university with every way of getting there folded inside it: the card shows ONE route (the best for the chosen sort to
+ * begin with) and "N ways to get here" opens a short list, one row per Malaysian college, to swap the card to another college's route.
+ * So "Taylor's to Sunderland" and "Sunway to Sunderland" are one Sunderland card, not two.
+ */
+export function UniGroupCard({ group, selected, onToggle }: Props) {
+  const [shownId, setShownId] = useState(group.routes[0].candidate.id);
+  const [open, setOpen] = useState(false);
+  const [moreFor, setMoreFor] = useState<string | null>(null);
+  const shown = group.routes.find((r) => r.candidate.id === shownId) ?? group.routes[0];
+  const { fromCostMYR, fromYears, afterScholarship } = groupRange(group);
+  const colleges = group.partners.filter((p) => p.name !== null).length;
+  const ticked = group.routes.filter((r) => selected.has(r.candidate.id)).length;
+  const ways = group.routes.length;
+  const best = group.routes[0].candidate.id;
+
+  return (
+    <div className="uni-group">
+      <RouteRow route={shown} checked={selected.has(shown.candidate.id)} onToggle={() => onToggle(shown)} variant="report" />
+      {ways > 1 && (
+        <div className="uni-group__ways">
+          <button type="button" className="uni-group__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <span>
+              <strong>{ways} ways</strong> to get here{colleges > 1 ? ` · via ${colleges} colleges` : ''}
+              <span className="uni-group__from">
+                {' · '}from {formatMYR(fromCostMYR)}
+                {afterScholarship ? ' after scholarship' : ''} · {formatYears(fromYears)}
+              </span>
+            </span>
+            {ticked > 0 && <span className="uni-group__ticked">{ticked} ticked</span>}
+            <span className="uni-group__chevron" aria-hidden="true">
+              {open ? '▴' : '▾'}
+            </span>
+          </button>
+          {open && (
+            <ul className="uni-group__list">
+              {group.partners.map((p) => (
+                <PartnerRow key={p.key} partner={p} shownId={shown.candidate.id} bestId={best} moreOpen={moreFor === p.key} onMore={() => setMoreFor(moreFor === p.key ? null : p.key)} onShow={setShownId} />
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PartnerRow({ partner, shownId, bestId, moreOpen, onMore, onShow }: { partner: PartnerGroup; shownId: string; bestId: string; moreOpen: boolean; onMore: () => void; onShow: (id: string) => void }) {
+  const lead = partner.routes[0];
+  const rest = partner.routes.slice(1);
+  const here = partner.routes.some((r) => r.candidate.id === shownId);
+  const row = (r: RankedRoute, label: string, sub: string, key: string) => {
+    const on = r.candidate.id === shownId;
+    return (
+      <button key={key} type="button" className={`uni-way${on ? ' uni-way--on' : ''}`} aria-pressed={on} onClick={() => onShow(r.candidate.id)}>
+        <span className="uni-way__radio" aria-hidden="true" />
+        {partner.name && key === partner.key && <UniLogo name={partner.name} size="sm" />}
+        <span className="uni-way__main">
+          <span className="uni-way__name">
+            {label}
+            {r.candidate.id === bestId && <span className="uni-way__best">Best for this sort</span>}
+          </span>
+          <span className="uni-way__sub">{sub}</span>
+        </span>
+        <span className="uni-way__facts">
+          <strong>{formatMYR(costOf(r))}</strong>
+          <small>{formatYears(r.candidate.totalYears)}</small>
+        </span>
+      </button>
+    );
+  };
+  const subFor = (r: RankedRoute) => `${r.candidate.pathway === 'Degree only' ? 'Degree' : r.candidate.pathway}${r.candidate.split ? ` · ${r.candidate.split.localYears}+${r.candidate.split.abroadYears} transfer` : ''}`;
+  return (
+    <li className={`uni-way-group${here ? ' uni-way-group--on' : ''}`}>
+      {row(lead, partner.name ? `Via ${partner.name}` : subFor(lead), partner.name ? subFor(lead) : 'Direct entry', partner.key)}
+      {rest.length > 0 && (
+        <>
+          <button type="button" className="recommend-link uni-way__more" aria-expanded={moreOpen} onClick={onMore}>
+            {moreOpen ? 'Hide other options' : `+ ${rest.length} other option${rest.length === 1 ? '' : 's'}${partner.name ? ` via ${partner.name}` : ''}`}
+          </button>
+          {moreOpen && <div className="uni-way__rest">{rest.map((r) => row(r, subFor(r), partner.name ? `Via ${partner.name}` : 'Direct entry', r.candidate.id))}</div>}
+        </>
+      )}
+    </li>
+  );
+}

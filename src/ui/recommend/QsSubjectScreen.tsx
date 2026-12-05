@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import fields from '../../pathway-data/fields.json';
+import { fieldNameFor } from '../../graph/fieldCatalog';
 import type { ChainStep } from '../../graph/resolveProviderInstitution';
 import type { GraphIndex } from '../../graph/traversal';
 import type { Dest } from '../../engines/recommendTypes';
@@ -24,7 +24,7 @@ interface Props {
 
 const DESTS: Dest[] = ['MY', 'UK', 'AU'];
 const DEST_CHIP: Record<Dest, string> = { MY: '🇲🇾 Malaysia', UK: '🇬🇧 UK', AU: '🇦🇺 Australia' };
-const fieldName = (id: string) => fields.find((f) => f.id === id)?.name ?? id;
+const fieldName = fieldNameFor;
 
 /** "Universities on the QS Ranking by Subject": starts on every subject, then narrows to one QS subject and a country.
  * Lists the ranked universities, best first, each opening to its pathways for the matching field(s) of study.
