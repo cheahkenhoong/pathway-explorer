@@ -3,7 +3,7 @@ import type { LeveledAggregateResults, LeveledResults } from '../types/eligibili
 import type { SavedPathwaySnapshot } from '../types/savedPathway';
 import type { GraphIndex } from './traversal';
 import { buildSavedPathwaySnapshot } from './buildSavedPathwaySnapshot';
-import { chainFromTop, pathwayLabelFor } from './pathwayBranches';
+import { chainFromTop, pathwayLabelFor, pathwayTopIds } from './pathwayBranches';
 import { findMatchingLiveLeaves } from './pathwayMatching';
 import { getAncestorChain } from './summary';
 import { computeEligibilityForNode } from '../hooks/useEligibility';
@@ -69,12 +69,15 @@ export interface SavedPathwaySyncResult {
   updates: SavedPathwaySnapshot[];
   /** Entries whose pathway has been deleted. */
   removeIds: string[];
+  /** New entries for pathways that have none yet: every pathway is in Compare automatically, nobody has to save it. */
+  additions: SavedPathwaySnapshot[];
 }
 
 /**
- * Brings the saved entries that belong to `workspace` back in step with that workspace's working pathway: each linked entry
- * is rebuilt from its pathway, and one whose pathway no longer exists is removed. An older entry with no link yet is linked
- * to the pathway on the canvas that matches it exactly, if there is one; otherwise it is left as it was.
+ * Brings the Compare entries that belong to `workspace` in step with that workspace's working pathways: each linked entry is rebuilt
+ * from its pathway, one whose pathway no longer exists is removed, and EVERY pathway without an entry gets one (nothing is saved by
+ * hand any more; deleting the pathway is what removes it from Compare). An older entry with no link yet is linked to the pathway on
+ * the canvas that matches it exactly, if there is one; otherwise it is left as it was.
  */
 export function computeSavedPathwaySync(
   snapshots: SavedPathwaySnapshot[],
@@ -86,6 +89,9 @@ export function computeSavedPathwaySync(
 ): SavedPathwaySyncResult {
   const updates: SavedPathwaySnapshot[] = [];
   const removeIds: string[] = [];
+  const additions: SavedPathwaySnapshot[] = [];
+  /** The pathways (by top card) that already have an entry, linked or matched. */
+  const covered = new Set<string>();
   for (const snapshot of snapshots) {
     if (snapshot.workspace !== workspace) continue;
     let topId = snapshot.source?.pathwayTopId ?? null;
@@ -100,8 +106,14 @@ export function computeSavedPathwaySync(
       topId = leaf ? pathwayTopOf(pathway, leaf) : null;
       if (!topId) continue;
     }
+    covered.add(topId);
     const next = liveSnapshotFor(pathway, index, topId, resultsByLevel, aggregateResultsByLevel, workspace, snapshot);
     if (next && stable(next) !== stable(snapshot)) updates.push(next);
   }
-  return { updates, removeIds };
+  for (const topId of pathwayTopIds(pathway)) {
+    if (covered.has(topId)) continue;
+    const fresh = liveSnapshotFor(pathway, index, topId, resultsByLevel, aggregateResultsByLevel, workspace);
+    if (fresh) additions.push(fresh);
+  }
+  return { updates, removeIds, additions };
 }

@@ -62,7 +62,7 @@ function resolveTransfer(treeNode: PathwayTreeNode, pathway: Pathway, index: Gra
     yearsAbroad: transfer.yearsAbroad,
     targetOfferingCostMYR: targetEdge.offeringCostMYR,
     targetOfferingDurationMonths: targetEdge.offeringDurationMonths,
-    costStrategy: transfer.origin === 'official' ? 'real-rate-then-tenure-fallback' : 'always-real-rate',
+    costStrategy: transfer.origin === 'official' && transfer.costBasis !== 'real-rate' ? 'real-rate-then-tenure-fallback' : 'always-real-rate',
   });
 
   return { transfer, parent, parentGraphNode, targetDegreeId, targetEdge, targetInstitutionNode, split };

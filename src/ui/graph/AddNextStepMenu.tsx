@@ -12,6 +12,9 @@ import { isFieldSearch } from '../../graph/fieldSearch';
 import { isCourseLevelGraphNodeId } from '../../graph/courses';
 import type { CourseLevel } from '../../graph/courses';
 import { CoursePickerModal } from '../panels/CoursePickerModal';
+import { buildCourseId } from '../../graph/courses';
+import { transferSpecFor, twinningOptionsFor } from '../../graph/twinningArrangements';
+import type { TransferSpec } from '../../types/pathway';
 import { UniLogo } from '../media/UniLogo';
 
 /** MY ids are bare ('degree-'/'master-'); UK/AU are country-prefixed — independent duplicate of
@@ -205,7 +208,8 @@ interface AddNextStepMenuProps {
    * institution should be pre-selected on the new node (see useGraphState's expand). `courseId`,
    * when passed alongside `institutionId`, pre-selects a course from that institution's catalog
    * in the same atomic dispatch (see the course-picker popup below). */
-  onPick: (option: StepOption, institutionId?: string, courseId?: string) => void;
+  /** A twinning option picked in the course box (study part here, finish abroad) is passed as the fourth argument. */
+  onPick: (option: StepOption, institutionId?: string, courseId?: string, twinning?: TransferSpec) => void;
   label?: string;
   /** When given, a pinned strip at the bottom of the menu offers Recommended Pathways (it stays in view however far the
    * list is scrolled). Left out where it does not apply, such as from Bachelor's level onwards. */
@@ -350,8 +354,8 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
-  const pick = (option: StepOption, institutionId?: string, courseId?: string) => {
-    onPick(option, institutionId, courseId);
+  const pick = (option: StepOption, institutionId?: string, courseId?: string, twinning?: TransferSpec) => {
+    onPick(option, institutionId, courseId, twinning);
     closeMenu();
   };
 
@@ -705,6 +709,20 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
             setCoursePickerOption(null);
           }}
           onClose={() => setCoursePickerOption(null)}
+          twinning={
+            coursePickerOption.node.id.startsWith('degree-') && coursePickerOption.node.countryDestination === 'MY'
+              ? {
+                  options: twinningOptionsFor(index, coursePickerInstitution.node.id, coursePickerOption.node.field),
+                  selectedKey: null,
+                  onSelect: (twin) => {
+                    // The stage is created with the twinning attached, and the programme's general course.
+                    pick(coursePickerOption, universityId as string, buildCourseId(coursePickerOption.node.id, coursePickerInstitution.node.id, 'general'), transferSpecFor(twin));
+                    setCoursePickerOption(null);
+                  },
+                  onClear: () => undefined,
+                }
+              : undefined
+          }
         />
       )}
     </div>

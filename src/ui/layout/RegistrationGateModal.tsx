@@ -8,7 +8,7 @@ import type { RegistrationFormValues } from '../../types/studentProfile';
 const BENEFITS: { icon: string; label: string }[] = [
   { icon: '🛤️', label: 'Unlimited Pathway Building' },
   { icon: '🎯', label: 'Pathway Recommendations' },
-  { icon: '💾', label: 'Save & Compare Pathways' },
+  { icon: '📊', label: 'Compare Pathways' },
   { icon: '📊', label: 'Pathway Analysis Report' },
   { icon: '✨', label: 'See My Student Life' },
   { icon: '🧑‍🏫', label: 'Counsellor Support' },

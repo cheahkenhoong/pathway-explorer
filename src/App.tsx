@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppShell } from './ui/layout/AppShell';
 import { StartingPointModal } from './ui/layout/StartingPointModal';
+import { rootInstitutionState } from './graph/rootInstitution';
+import { openUniversitiesCoursesPopup } from './ui/graph/scrollToCard';
 import { RecommendedPathwaysModal } from './ui/layout/RecommendedPathwaysModal';
 import { AskCounsellorMenu } from './ui/layout/AskCounsellorMenu';
 import { ShareMenu } from './ui/layout/ShareMenu';
@@ -35,6 +37,8 @@ import { SAVED_PATHWAY_VERIFIED_EVENT, findMatchingLiveLeaves } from './graph/pa
 import type { SavedPathwayVerifiedDetail } from './graph/pathwayMatching';
 import { computeSavedPathwaySync, pathwayTopOf } from './graph/savedPathwaySync';
 import { ADD_COUNSELLOR_PATHWAY_EVENT } from './graph/counsellorPathways';
+import { DELETE_PATHWAY_EVENT } from './graph/deletePathwayEvent';
+import type { DeletePathwayDetail } from './graph/deletePathwayEvent';
 import type { AddCounsellorPathwayDetail } from './graph/counsellorPathways';
 
 function PathwayExplorer({
@@ -127,12 +131,24 @@ function PathwayExplorer({
     return () => window.removeEventListener(ADD_COUNSELLOR_PATHWAY_EVENT, handleAddCounsellorPathway);
   }, [pathway, actions, workspace]);
 
-  // Saved pathways follow the pathway on the canvas: they are rebuilt whenever it (or the results/PTPTN behind its figures)
-  // changes, and dropped when it is deleted. Only this workspace's entries are touched.
+  // Compare lists every pathway, so deleting one from the Compare list deletes the pathway itself (this workspace's only).
+  useEffect(() => {
+    const onDelete = (e: Event) => {
+      const detail = (e as CustomEvent<DeletePathwayDetail>).detail;
+      if (detail.workspace !== workspace) return;
+      const top = pathway.nodes[detail.pathwayTopId];
+      if (top && top.parentId === pathway.rootId) actions.removeBranch(detail.pathwayTopId);
+    };
+    window.addEventListener(DELETE_PATHWAY_EVENT, onDelete);
+    return () => window.removeEventListener(DELETE_PATHWAY_EVENT, onDelete);
+  }, [pathway, actions, workspace]);
+
+  // Compare follows the pathways on the canvas: every pathway gets an entry automatically, rebuilt whenever it (or the
+  // results/PTPTN behind its figures) changes, and dropped when the pathway is deleted. Only this workspace's entries are touched.
   const { snapshots: savedSnapshots, applySync } = savedPathways;
   useEffect(() => {
-    const { updates, removeIds } = computeSavedPathwaySync(savedSnapshots, workspace, pathway, actions.index, resultsByLevel, aggregateResultsByLevel);
-    applySync(updates, removeIds);
+    const { updates, removeIds, additions } = computeSavedPathwaySync(savedSnapshots, workspace, pathway, actions.index, resultsByLevel, aggregateResultsByLevel);
+    applySync(updates, removeIds, additions);
   }, [savedSnapshots, workspace, pathway, actions.index, resultsByLevel, aggregateResultsByLevel, applySync]);
 
   // Switching pathway hides the old one, so a selection inside it falls back to the starting card.
@@ -195,6 +211,20 @@ function PathwayExplorer({
       };
     },
   );
+
+  // The starting card's institution (A-Level at X, a Diploma at Y…), shown in the starting-point window with a way to change it.
+  const rootNode = pathway.nodes[pathway.rootId];
+  const rootInstState = rootNode ? rootInstitutionState(rootNode.graphNodeId, actions.institutionsFor(pathway.rootId).length, rootNode) : 'none';
+  const rootInstitution =
+    rootInstState === 'chosen' || rootInstState === 'generic'
+      ? {
+          name: rootNode.selectedInstitutionId ? (actions.index.graph.nodes[rootNode.selectedInstitutionId]?.name ?? null) : (rootNode.customInstitutionName ?? null),
+          onChoose: () => {
+            setStartingPointOpen(false);
+            openUniversitiesCoursesPopup(pathway.rootId);
+          },
+        }
+      : undefined;
 
   return (
     <>
@@ -263,6 +293,7 @@ function PathwayExplorer({
       {startingPointOpen && (
         <StartingPointModal
           currentRootGraphNodeId={rootGraphNodeId ?? UNSET_ROOT_GRAPH_NODE_ID}
+          institution={rootInstitution}
           onChange={(graphNodeId) => {
             onSwitchStart(graphNodeId);
             setStartingPointOpen(false);

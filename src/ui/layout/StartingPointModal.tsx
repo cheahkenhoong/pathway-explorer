@@ -44,6 +44,8 @@ const FIELD_NAMES: Record<string, string> = Object.fromEntries(fields.map((f) =>
 
 interface StartingPointModalProps {
   currentRootGraphNodeId: string;
+  /** For a start at an institution (A-Level, a Diploma…): which one the student named, or null for "generic", and how to change it. */
+  institution?: { name: string | null; onChoose: () => void };
   /** Sets the pathway root (same effect as EntryPointSelector's old onChange — see App.tsx) and
    * closes the modal. Used directly by every tier/origin combination except the new fork below. */
   onChange: (graphNodeId: string) => void;
@@ -59,7 +61,7 @@ interface StartingPointModalProps {
  * student lands on the canvas and builds from there; Recommended Pathways are offered later, at the bottom of the Add next
  * stage menu (see AddNextStepMenu), once they have seen how the canvas works.
  */
-export function StartingPointModal({ currentRootGraphNodeId, onChange, onClear, onClose }: StartingPointModalProps) {
+export function StartingPointModal({ currentRootGraphNodeId, institution, onChange, onClear, onClose }: StartingPointModalProps) {
   const index = useGraphIndex();
   const { originCountry, setOriginCountry } = usePtptnSettings();
   const [tier, setTier] = useState<Tier | null>(null);
@@ -96,6 +98,17 @@ export function StartingPointModal({ currentRootGraphNodeId, onChange, onClear, 
           </button>
         </div>
         <div className="modal-surface__body">
+            {institution && (
+              <div className="starting-point-modal__institution">
+                <span className="starting-point-modal__institution-text">
+                  <span className="starting-point-modal__institution-label">Institution</span>
+                  <strong>{institution.name ?? 'Generic (none named)'}</strong>
+                </span>
+                <button type="button" className="starting-point-modal__institution-change" onClick={institution.onChoose}>
+                  {institution.name ? 'Change' : 'Choose'}
+                </button>
+              </div>
+            )}
             <label className="entry-point-selector__country">
               <span>From</span>
               <select value={originCountry ?? ''} onChange={(e) => setOriginCountry(e.target.value as PtptnOriginCountry)}>

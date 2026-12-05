@@ -111,6 +111,8 @@ export type PathwayAction =
   | { type: 'SET_NODE_NOTE'; pathwayTreeNodeId: string; note: string }
   /** Step 2: the student pressed Done on this card's results box, so its saved results now count (see graph/confirmedResults.ts). */
   | { type: 'CONFIRM_RESULTS'; pathwayTreeNodeId: string }
+  /** The starting card's "which institution?" question: true = the student chose to stay generic, false = ask again. */
+  | { type: 'SET_INSTITUTION_SKIPPED'; pathwayTreeNodeId: string; skipped: boolean }
   /** "Your Progress" — Verify step (see YourProgress.tsx): toggled from the checkbox next to a
    * leaf card's own "Check Your Path" button, which also swaps that button's label to "Pathway
    * Verified". Cleared automatically once the node itself is removed (REMOVE_NODE just drops the
@@ -549,6 +551,12 @@ export function pathwayReducer(state: Pathway, action: PathwayAction): Pathway {
       const target = state.nodes[action.pathwayTreeNodeId];
       if (!target || target.resultsConfirmed === true) return state;
       return { ...state, lastModified: new Date().toISOString(), nodes: { ...state.nodes, [action.pathwayTreeNodeId]: { ...target, resultsConfirmed: true } } };
+    }
+
+    case 'SET_INSTITUTION_SKIPPED': {
+      const target = state.nodes[action.pathwayTreeNodeId];
+      if (!target || (target.institutionSkipped === true) === action.skipped) return state;
+      return { ...state, lastModified: new Date().toISOString(), nodes: { ...state.nodes, [action.pathwayTreeNodeId]: { ...target, institutionSkipped: action.skipped } } };
     }
 
     case 'SET_NODE_NOTE': {

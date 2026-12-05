@@ -2156,17 +2156,18 @@ button {
   align-items: flex-start;
 }
 
-/* Tutorial box: a video-style thumbnail with a red play button, then "Tutorial / How To Use". */
+/* Tutorial box: one slim row, "Tutorial / How To Use" on the left and a red play button with the video's length on the right. */
 .tutorial-card {
   width: 210px;
   flex-shrink: 0;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
   border: 1px solid var(--border);
   border-radius: 10px;
-  overflow: hidden;
   background: var(--surface);
-  padding: 0;
+  padding: 8px 12px;
   text-align: left;
   cursor: pointer;
 }
@@ -2176,42 +2177,11 @@ button {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
-.tutorial-card__thumb {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #2b2650, #6d3bff 55%, #b0510f);
-}
-
-.tutorial-card__play {
-  display: flex;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
-  transition: transform 0.15s ease-out;
-}
-
-.tutorial-card:hover .tutorial-card__play {
-  transform: scale(1.1);
-}
-
-.tutorial-card__duration {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(0, 0, 0, 0.78);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-}
-
 .tutorial-card__text {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 1px;
-  padding: 8px 12px 10px;
 }
 
 .tutorial-card__kicker {
@@ -2226,6 +2196,29 @@ button {
   font-size: 14px;
   font-weight: 700;
   color: var(--text-h);
+}
+
+.tutorial-card__watch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tutorial-card__play {
+  flex: none;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.25));
+  transition: transform 0.15s ease-out;
+}
+
+.tutorial-card:hover .tutorial-card__play {
+  transform: scale(1.1);
+}
+
+.tutorial-card__duration {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
 }
 
 /* Tutorial window. */
@@ -8992,46 +8985,6 @@ a.recommend-article:hover {
   border-bottom: 3px double var(--text-muted);
 }
 
-/* Save icon inside the pathway button, left of the delete cross: the same bold-red round 💾 as the Saved Pathways button in
- * the top bar; a saved pathway's icon is tinted so it reads as done. */
-.pathway-tabs__save {
-  flex: none;
-  align-self: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border-radius: 50%;
-  border: 2px solid var(--topbar-bg);
-  background: var(--surface);
-  font-size: 13px;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.pathway-tabs__save:hover,
-.pathway-tabs__save--saved {
-  background: var(--topbar-bg-2);
-}
-
-.pathway-save-confirm {
-  position: relative;
-}
-
-.pathway-save-confirm__yes {
-  background: var(--eligible);
-}
-
-.pathway-save-confirm__note {
-  margin: 0;
-  font-size: 12px;
-  font-style: italic;
-  color: var(--text-muted);
-}
-
 .compare-paths-trigger__button {
   position: relative;
   width: 100%;
@@ -10428,16 +10381,6 @@ a.recommend-article:hover {
   gap: 8px;
 }
 
-/* The "see your saved pathway in Compare Paths" line after saving: darker text, with the place to look in red. */
-.pathway-save-confirm__note {
-  color: var(--text-h);
-}
-
-.pathway-save-confirm__link-name {
-  color: var(--topbar-bg);
-  font-weight: 700;
-}
-
 /* ---- Compare Pathways: grouped rows (Route with a sub-section per level, Totals, Fit & notes) ---- */
 .compare-table__group th {
   padding: 9px 12px;
@@ -11329,10 +11272,6 @@ a.recommend-article:hover {
 .share-menu--table .share-menu__panel--inline {
   right: auto;
   left: 0;
-}
-
-.pathway-save-confirm__note {
-  text-align: center;
 }
 
 /* "Choose by University": the logo sits at the left of each university's name. */
@@ -13823,7 +13762,6 @@ a.recommend-article:hover {
   order: 2;
   margin-right: 2px;
 }
-.app-main__pathway-bar .pathway-tabs__save,
 .app-main__pathway-bar .share-menu--pathway {
   order: 3;
 }
@@ -14121,7 +14059,6 @@ div.pw-card__main {
   gap: 6px;
   padding: 10px 10px 10px 0;
 }
-.pw-card__actions .pathway-tabs__save,
 .pw-card__actions .pw-card__share .share-menu__trigger,
 .pw-card__actions .pw-card__delete,
 .pw-card__actions .pw-card__cancel {
@@ -14142,49 +14079,22 @@ div.pw-card__main {
   cursor: pointer;
   box-shadow: none;
 }
-.pw-card__actions .pathway-tabs__save:hover,
 .pw-card__actions .pw-card__share .share-menu__trigger:hover {
   border-color: #6d3bff;
   background: #f6f2ff;
   color: #4b2bb8;
 }
-.pw-card__actions .pathway-tabs__save::after,
 .pw-card__actions .pw-card__share .share-menu__trigger::after,
 .pw-card__actions .pw-card__delete::after,
 .pw-card__actions .pw-card__cancel {
   font-size: 12px;
   font-weight: 800;
 }
-.pw-card__actions .pathway-tabs__save::after {
-  content: 'Save';
-}
-.pw-card__actions .pathway-tabs__save--saved::after {
-  content: 'Saved';
-}
 .pw-card__actions .pw-card__share .share-menu__trigger::after {
   content: 'Share';
 }
 .pw-card__actions .pw-card__delete::after {
   content: 'Delete';
-}
-/* The 💾 is replaced by a bookmark, outlined until the pathway is saved, then filled. */
-.pw-card__actions .pathway-tabs__save::before {
-  content: '';
-  flex: none;
-  width: 15px;
-  height: 15px;
-  background: currentColor;
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-.pw-card__actions .pathway-tabs__save--saved {
-  border-color: #0b7a4c;
-  background: #e3f6ec;
-  color: #0b7a4c;
-}
-.pw-card__actions .pathway-tabs__save--saved::before {
-  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
-  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 4h12v17l-6-4-6 4z'/%3E%3C/svg%3E");
 }
 .pw-card__actions .pw-card__share .share-menu__trigger svg {
   width: 15px;
@@ -14906,4 +14816,280 @@ div.pw-card__main {
   margin: 10px 2px 0;
   font-size: 12.5px;
   color: var(--text-muted);
+}
+
+/* ---- The starting card's one question: "Where are you studying your A-Level?" (RootInstitutionPrompt.tsx), in place of the step box ---- */
+.root-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px;
+  border: 1.5px dashed #9b8bd6;
+  border-radius: 12px;
+  background: #faf8ff;
+}
+.root-prompt__question {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.root-prompt__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.root-prompt__choose,
+.root-prompt__generic {
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.root-prompt__choose {
+  border: 0;
+  background: #6d3bff;
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(109, 59, 255, 0.28);
+}
+.root-prompt__choose:hover {
+  filter: brightness(1.08);
+}
+.root-prompt__generic {
+  border: 1.5px solid #c9bfe6;
+  background: var(--surface);
+  color: #4b2bb8;
+}
+.root-prompt__generic:hover {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.root-prompt__hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+/* The real "Choose uni & course" picker behind the prompt's button: mounted off-screen (it owns the pop-up), never display:none, so its pop-up still shows. */
+.root-prompt__host {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.root-prompt {
+  position: relative;
+}
+
+/* "Institution: HELP University  Change" at the top of the starting-point window (for a start at an institution). */
+.starting-point-modal__institution {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid #d8cff3;
+  border-radius: 10px;
+  background: #f6f2ff;
+}
+.starting-point-modal__institution-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+.starting-point-modal__institution-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.starting-point-modal__institution-change {
+  flex: none;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #6d3bff;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Delete confirmation inside a Compare row: deleting here deletes the pathway itself. */
+.saved-pathways-library__confirm {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-width: 190px;
+  font-size: 12px;
+}
+.saved-pathways-library__confirm-text {
+  font-weight: 700;
+  color: var(--text);
+}
+.saved-pathways-library__confirm-yes,
+.saved-pathways-library__confirm-no {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.saved-pathways-library__confirm-yes {
+  border-color: #b52436;
+  background: #b52436;
+  color: #fff;
+}
+
+/* ---- Twinning options in the course box (CoursePickerModal.tsx) and the university list badge ---- */
+.twinning {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1.5px solid #d8cff3;
+  border-radius: 12px;
+  background: #faf8ff;
+}
+.twinning__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  color: #3b1fa8;
+}
+.twinning__count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: #6d3bff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.twinning__hint {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.twinning__blocked {
+  margin: 0 0 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #fff4d6;
+  color: #8a5a00;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.twinning__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.twinning__chip {
+  padding: 4px 11px;
+  border: 1.5px solid #c9bfe6;
+  border-radius: 999px;
+  background: var(--surface);
+  color: #4b2bb8;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.twinning__chip--on {
+  border-color: #6d3bff;
+  background: #6d3bff;
+  color: #fff;
+}
+.twinning__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.twinning__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.twinning__row--on {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.twinning__flag {
+  flex: none;
+  font-size: 20px;
+}
+.twinning__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.twinning__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.twinning__split {
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #efeaff;
+  color: #4b2bb8;
+  font-size: 12px;
+  font-weight: 900;
+}
+.twinning__sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.twinning__select {
+  flex: none;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #6d3bff;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.twinning__select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.twinning__select--remove {
+  background: #e3f6ec;
+  color: #0b7a4c;
+  border: 1.5px solid #0b7a4c;
+}
+.twinning__more {
+  margin-top: 8px;
+  font-size: 13px;
+}
+.institution-picker__twin-badge {
+  background: #efeaff;
+  color: #4b2bb8;
+  border-color: #c9bfe6;
+  font-weight: 800;
 }

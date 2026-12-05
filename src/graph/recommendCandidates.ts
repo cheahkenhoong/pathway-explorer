@@ -32,6 +32,7 @@ import { synthesizePhaseSplit } from './phaseSplit';
 import { GENERIC_PREU_ROUTE_IDS } from './generateFieldGraph';
 import { RECOMMENDED_FIELD_MAP } from './recommendedFieldMap';
 import { resolveRecommendedUniversity } from './recommendedUniversityMap';
+import { isTwinningPair, splitsForPair } from './twinningArrangements';
 import { auUniversities } from './auPathwayData';
 import { ukUniversities } from './ukPathwayData';
 import { scholarships as meritScholarships, universities } from './pathwayData';
@@ -268,6 +269,8 @@ function partnerScore(
   if (partner.branch && isBranchOf(partner.name, abroad.name)) {
     return { score: 4, note: `Malaysian branch campus of ${abroad.name}` };
   }
+  // A listed twinning partner (illustrative data, see graph/twinningArrangements.ts): the same partnership the course box offers.
+  if (isTwinningPair(partner.instId, abroad.instId)) return { score: 3, note: 'Twinning partner (illustrative)' };
   const key = `${partner.instId}|${abroad.instId}`;
   if (evidence.sameField.has(key)) return { score: 3, note: 'Transfer on record for this field (unverified)' };
   if (evidence.anyField.has(key)) return { score: 1, note: 'Transfer on record for another field (unverified)' };
@@ -636,7 +639,9 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
           if (pre && !stageEdgeOk(pre.nodeId, myDegreeNode)) continue;
           if (!pre && rootKind !== 'secondary' && !stageEdgeOk(rootNodeId, myDegreeNode)) continue;
           const dt = degreeTypeFor(fieldId, localDeg.months / 12);
-          for (const [localYears, abroadSplitYears] of TRANSFER_SPLITS[dt]) {
+          // A listed twinning pair uses its own splits (1+3, 3+1, 2+3, 3+2 included), exactly as the course box offers them.
+          const splits = isTwinningPair(pId, vId) ? splitsForPair(pId, vId, fieldId, localDeg.months, abroadDeg.months) : TRANSFER_SPLITS[dt];
+          for (const [localYears, abroadSplitYears] of splits) {
             if (abroadSplitYears > abroadYears) continue;
             const phase = synthesizePhaseSplit({
               sourceOfferingCostMYR: localDeg.costMYR,

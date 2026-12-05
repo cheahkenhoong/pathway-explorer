@@ -1,6 +1,6 @@
 import { useSavedPathways } from '../../hooks/useSavedPathways';
 
-/** "Save & Compare" under Ask Counsellor: opens the saved pathways list, where the pathways to compare are ticked and
+/** "Compare" under Ask Counsellor: opens the list of every pathway, where the ones to compare are ticked and
  * "Compare Selected" lays them side by side. */
 export function ComparePathsButton() {
   const { snapshots, setLibraryOpen } = useSavedPathways();
@@ -14,10 +14,10 @@ export function ComparePathsButton() {
             <path d="M3 9.5h18M3 14.75h18M10 4v16" />
           </svg>
         </span>
-        Save &amp; Compare
-        {/* How many pathways are saved: a red corner bubble, as on the mobile icon (only once there is one). */}
+        Compare
+        {/* How many pathways there are to compare: a red corner bubble, as on the mobile icon (only once there is one). */}
         {snapshots.length > 0 && (
-          <span className="trigger-count" aria-label={`${snapshots.length} saved`}>
+          <span className="trigger-count" aria-label={`${snapshots.length} ${snapshots.length === 1 ? 'pathway' : 'pathways'} to compare`}>
             {snapshots.length}
           </span>
         )}

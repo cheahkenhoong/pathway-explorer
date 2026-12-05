@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { CourseLevel, CourseSlot } from '../../graph/courses';
 import { buildCourseId, coursesFor } from '../../graph/courses';
-import { formatExactCost, formatExactDuration } from '../../utils/format';
+import { formatExactCost, formatExactDuration, formatMYR } from '../../utils/format';
+import type { TwinningOption } from '../../graph/twinningArrangements';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 
 const LEVEL_LABEL: Record<CourseLevel, string> = { degree: "Bachelor's", master: "Master's" };
@@ -21,7 +22,22 @@ interface CoursePickerModalProps {
   offeringCourseName: string | null;
   onSelect: (courseId: string) => void;
   onClose: () => void;
+  /** Twinning options for this Malaysian university and field (study part here, finish at a UK/Australian partner), shown under the courses. */
+  twinning?: {
+    options: TwinningOption[];
+    /** The option the card already has (its transfer), if any. */
+    selectedKey: string | null;
+    /** Why a twinning option cannot be added right now (for example the degree already has a next stage). */
+    blockedReason?: string;
+    onSelect: (option: TwinningOption) => void;
+    onClear: () => void;
+  };
 }
+
+const COUNTRY_FLAG = { UK: '🇬🇧', AU: '🇦🇺' } as const;
+const COUNTRY_NAME = { UK: 'the UK', AU: 'Australia' } as const;
+const TWINNING_SHOWN = 6;
+const yrs = (n: number) => `${n} ${n === 1 ? 'yr' : 'yrs'}`;
 
 /**
  * Shared by both "Choose by Field of Study" (DetailPanel's institution row) and "Choose by
@@ -40,8 +56,11 @@ export function CoursePickerModal({
   offeringCourseName,
   onSelect,
   onClose,
+  twinning,
 }: CoursePickerModalProps) {
   const [expandedSlot, setExpandedSlot] = useState<CourseSlot | null>(null);
+  const [splitFilter, setSplitFilter] = useState<string | null>(null);
+  const [showAllTwinning, setShowAllTwinning] = useState(false);
   const courses = coursesFor({ fieldId, fieldDisplayName, level, institutionGraphNodeId, institutionName, offeringCourseName });
   const offeringSummary = offering ? `${formatExactDuration(offering.durationMonths)} · ${formatExactCost(offering.costMYR)}` : 'Varies';
 
@@ -106,6 +125,70 @@ export function CoursePickerModal({
               );
             })}
           </ul>
+          {twinning && twinning.options.length > 0 && (() => {
+            const labels = [...new Set(twinning.options.map((o) => o.label))];
+            const shownOptions = twinning.options.filter((o) => splitFilter === null || o.label === splitFilter);
+            const selectedIndex = shownOptions.findIndex((o) => o.key === twinning.selectedKey);
+            const expandAll = showAllTwinning || selectedIndex >= TWINNING_SHOWN;
+            const visible = expandAll ? shownOptions : shownOptions.slice(0, TWINNING_SHOWN);
+            return (
+              <section className="twinning" aria-label="Twinning options">
+                <h3 className="twinning__title">
+                  🎓 Twinning options <span className="twinning__count">{twinning.options.length}</span>
+                </h3>
+                <p className="twinning__hint">
+                  Study the first years at {institutionName}, then finish your degree at a partner in the UK or Australia. Illustrative partnerships: confirm with the university.
+                </p>
+                {twinning.blockedReason && <p className="twinning__blocked">{twinning.blockedReason}</p>}
+                {labels.length > 1 && (
+                  <div className="twinning__filters" role="group" aria-label="Years here + years abroad">
+                    <button type="button" className={`twinning__chip${splitFilter === null ? ' twinning__chip--on' : ''}`} aria-pressed={splitFilter === null} onClick={() => setSplitFilter(null)}>
+                      All
+                    </button>
+                    {labels.map((label) => (
+                      <button key={label} type="button" className={`twinning__chip${splitFilter === label ? ' twinning__chip--on' : ''}`} aria-pressed={splitFilter === label} onClick={() => setSplitFilter(splitFilter === label ? null : label)}>
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                <ul className="twinning__list">
+                  {visible.map((o) => {
+                    const selected = o.key === twinning.selectedKey;
+                    return (
+                      <li key={o.key} className={`twinning__row${selected ? ' twinning__row--on' : ''}`}>
+                        <span className="twinning__flag" aria-hidden="true">
+                          {COUNTRY_FLAG[o.targetCountry]}
+                        </span>
+                        <span className="twinning__main">
+                          <span className="twinning__name">
+                            {o.targetName} <span className="twinning__split">{o.label}</span>
+                          </span>
+                          <span className="twinning__sub">
+                            {yrs(o.localYears)} here + {yrs(o.yearsAbroad)} in {COUNTRY_NAME[o.targetCountry]} · about {formatMYR(o.totalMYR)} in all
+                          </span>
+                        </span>
+                        {selected ? (
+                          <button type="button" className="twinning__select twinning__select--remove" onClick={twinning.onClear}>
+                            ✓ Chosen · Remove
+                          </button>
+                        ) : (
+                          <button type="button" className="twinning__select" disabled={Boolean(twinning.blockedReason)} onClick={() => twinning.onSelect(o)}>
+                            Select
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+                {shownOptions.length > TWINNING_SHOWN && !expandAll && (
+                  <button type="button" className="recommend-link twinning__more" onClick={() => setShowAllTwinning(true)}>
+                    Show all {shownOptions.length} twinning options
+                  </button>
+                )}
+              </section>
+            );
+          })()}
         </div>
       <ModalDoneFooter onClose={onClose} />
 </div>

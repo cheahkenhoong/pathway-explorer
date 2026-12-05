@@ -33,7 +33,7 @@ describe('computeSavedPathwaySync', () => {
     const snapshot = save(pathway, topId);
     expect(snapshot.source).toEqual({ pathwayTopId: topId });
     expect(snapshot.name).toBe('Pathway 1');
-    expect(computeSavedPathwaySync([snapshot], 'student', pathway, index, {}, {})).toEqual({ updates: [], removeIds: [] });
+    expect(computeSavedPathwaySync([snapshot], 'student', pathway, index, {}, {})).toEqual({ updates: [], removeIds: [], additions: [] });
   });
 
   it('updates the entry when the pathway is edited, keeping rank, note and verified', () => {
@@ -75,7 +75,7 @@ describe('computeSavedPathwaySync', () => {
     const { pathway, topId } = withFoundation();
     const snapshot = save(pathway, topId);
     const deleted = pathwayReducer(pathway, { type: 'REMOVE_NODE', pathwayTreeNodeId: topId });
-    expect(computeSavedPathwaySync([snapshot], 'counsellor', deleted, index, {}, {})).toEqual({ updates: [], removeIds: [] });
+    expect(computeSavedPathwaySync([snapshot], 'counsellor', deleted, index, {}, {})).toEqual({ updates: [], removeIds: [], additions: [] });
   });
 
   it('links an older, unlinked entry to the pathway that matches it exactly', () => {
@@ -87,12 +87,64 @@ describe('computeSavedPathwaySync', () => {
     expect(updates[0].source).toEqual({ pathwayTopId: topId });
   });
 
-  it('leaves an older entry alone when no pathway matches it', () => {
+  it('leaves an older entry alone when no pathway matches it, and gives the live pathway its own entry', () => {
     const { pathway, topId } = withFoundation();
     const leaf = chainFromTop(pathway, topId).at(-1)!;
     const old = buildSavedPathwaySnapshot(pathway, index, leaf.id, {}, {}, 'student', 'Old name', null);
     const changed = pathwayReducer(pathway, { type: 'SET_INSTITUTION', pathwayTreeNodeId: topId, institutionId: 'inst-sunway' });
-    expect(computeSavedPathwaySync([old], 'student', changed, index, {}, {})).toEqual({ updates: [], removeIds: [] });
+    const result = computeSavedPathwaySync([old], 'student', changed, index, {}, {});
+    expect(result.updates).toEqual([]);
+    expect(result.removeIds).toEqual([]);
+    // The older entry stays as it was, and the live pathway (which it no longer matches) gets its own entry.
+    expect(result.additions).toHaveLength(1);
+    expect(result.additions[0].source).toEqual({ pathwayTopId: topId });
+  });
+});
+
+describe('every pathway is in Compare automatically', () => {
+  it('adds an entry for a pathway that has none, linked to it and named after it', () => {
+    const { pathway, topId } = withFoundation();
+    const { additions, updates, removeIds } = computeSavedPathwaySync([], 'student', pathway, index, {}, {});
+    expect(updates).toEqual([]);
+    expect(removeIds).toEqual([]);
+    expect(additions).toHaveLength(1);
+    expect(additions[0].source).toEqual({ pathwayTopId: topId });
+    expect(additions[0].name).toBe('Pathway 1');
+    expect(additions[0].workspace).toBe('student');
+  });
+
+  it('adds nothing once the pathway has its entry, so syncing settles', () => {
+    const { pathway } = withFoundation();
+    const first = computeSavedPathwaySync([], 'student', pathway, index, {}, {});
+    const again = computeSavedPathwaySync(first.additions, 'student', pathway, index, {}, {});
+    expect(again).toEqual({ updates: [], removeIds: [], additions: [] });
+  });
+
+  it('adds one entry per pathway, and a new pathway later gets its own', () => {
+    const { pathway: one } = withFoundation();
+    const two = pathwayReducer(one, { type: 'SELECT_PATHWAY', topId: null });
+    const withSecond = pathwayReducer(two, { type: 'ADD_CHILD', parentId: two.rootId, graphNodeId: 'foundation-law', edgeId: 'e-spm-foundation-law' });
+    const { additions } = computeSavedPathwaySync([], 'student', withSecond, index, {}, {});
+    expect(additions).toHaveLength(pathwayTopIds(withSecond).length);
+    expect(new Set(additions.map((a) => a.source?.pathwayTopId)).size).toBe(additions.length);
+    const next = computeSavedPathwaySync(additions.slice(0, 1), 'student', withSecond, index, {}, {});
+    expect(next.additions).toHaveLength(additions.length - 1);
+  });
+
+  it('does not add an entry for an older unlinked entry\'s pathway twice (it is linked instead)', () => {
+    const { pathway, topId } = withFoundation();
+    const linked = save(pathway, topId);
+    const unlinked: SavedPathwaySnapshot = { ...linked, source: undefined };
+    const { updates, additions } = computeSavedPathwaySync([unlinked], 'student', pathway, index, {}, {});
+    expect(additions).toEqual([]);
+    expect(updates).toHaveLength(1);
+    expect(updates[0].source).toEqual({ pathwayTopId: topId });
+  });
+
+  it('leaves the other workspace\'s pathways alone', () => {
+    const { pathway } = withFoundation();
+    const { additions } = computeSavedPathwaySync([], 'student', pathway, index, {}, {});
+    expect(additions.every((a) => a.workspace === 'student')).toBe(true);
   });
 });
 

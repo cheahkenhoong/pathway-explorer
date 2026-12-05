@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 import { whatsappLink } from '../../graph/counsellorContact';
@@ -45,6 +45,14 @@ export function FreeServicesModal({ onClose }: { onClose: () => void }) {
   };
   const scenario = scenarioById(selected);
   const openStepData = scenario.steps.find((s) => s.title === openStep);
+  const howRef = useRef<HTMLDivElement | null>(null);
+
+  // Opening a service scrolls the box down to its description, so the student's eye is led to what it says (it sits below the steps).
+  useEffect(() => {
+    if (!openStep || !howRef.current) return;
+    const reduce = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    howRef.current.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }, [openStep]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -146,7 +154,7 @@ export function FreeServicesModal({ onClose }: { onClose: () => void }) {
             ))}
           </ol>
           {openStepData && (
-            <div className={`free-services__how free-services__how--${openStepData.phase}`} id="free-services-how" key={openStepData.title}>
+            <div className={`free-services__how free-services__how--${openStepData.phase}`} id="free-services-how" key={openStepData.title} ref={howRef}>
               <p className="free-services__how-title">
                 <span aria-hidden="true">{openStepData.icon}</span> {openStepData.title}
               </p>

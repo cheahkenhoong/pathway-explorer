@@ -69,7 +69,7 @@ const TILE_TRIGGER: Partial<Record<Tile, string>> = {
  * pathway with its own Save, Share and Delete) with + beside it, then the four Discover More tools as labelled tiles for the pathway
  * on show. "Uni, Course, Life" and Cost Summary are the
  * same buttons desktop uses, mounted out of sight and pressed by the icon; Ask Counsellor opens the counsellor panel through its own
- * `forceOpenNonce`; Save & Compare opens the saved-pathways list.
+ * `forceOpenNonce`; Compare opens the list of every pathway.
  */
 export function MobileJourneyHeader({
   pathway,
@@ -141,7 +141,7 @@ export function MobileJourneyHeader({
     },
     { id: 'info', label: 'Uni, Course, Life', short: 'Uni & Life', icon: ICONS.uni, className: 'm-tool--info' },
     { id: 'cost', label: 'Cost Summary', short: 'Costs', icon: ICONS.dollars, className: 'm-tool--cost' },
-    { id: 'compare', label: 'Save & Compare', short: 'Compare', icon: ICONS.table, className: 'm-tool--compare' },
+    { id: 'compare', label: 'Compare', short: 'Compare', icon: ICONS.table, className: 'm-tool--compare' },
   ];
 
   return (
@@ -198,9 +198,9 @@ export function MobileJourneyHeader({
           </div>
           <div className="m-pathbar__tools" role="group" aria-label={`Discover more for ${activeName}`}>
             {tiles.map((t) => {
-              // Save & Compare carries how many pathways are saved, like desktop's "Save & Compare (2)".
+              // Compare carries how many pathways there are to compare, like desktop's red bubble.
               const count = t.id === 'compare' ? snapshots.length : 0;
-              const label = t.id === 'compare' ? `${t.label} (${snapshots.length} saved)` : t.label;
+              const label = t.id === 'compare' ? `${t.label} (${snapshots.length} ${snapshots.length === 1 ? 'pathway' : 'pathways'})` : t.label;
               return (
                 <button key={t.id} type="button" className={`m-tool ${t.className}`} onClick={openTile(t.id)} aria-label={label} title={label}>
                   <span className="m-tool__icon">

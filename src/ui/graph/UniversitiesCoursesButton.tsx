@@ -22,6 +22,9 @@ import {
 import { isCourseLevelGraphNodeId, resolveSelectedCourse } from '../../graph/courses';
 import type { CourseLevel } from '../../graph/courses';
 import { CoursePickerModal } from '../panels/CoursePickerModal';
+import { buildCourseId } from '../../graph/courses';
+import { selectedTwinningKey, transferSpecFor, twinningOptionsFor, twinningSummaryFor } from '../../graph/twinningArrangements';
+import { useWorkingPathway } from '../../graph/store';
 import { fields, scholarships as meritScholarshipData, universities } from '../../graph/pathwayData';
 import { ukFields } from '../../graph/ukPathwayData';
 import { auFields } from '../../graph/auPathwayData';
@@ -514,6 +517,8 @@ export function UniversitiesCoursesButton({
     }
   }, [open]);
 
+  const pathway = useWorkingPathway();
+
   // Lets ProgrammeInfoButton's "choose a university"/"choose a course" prompts open this popup
   // remotely — same sibling-button pattern as EntryRequirementButton's own listener (see
   // scrollToCard.ts's OPEN_UNIVERSITIES_COURSES_EVENT doc comment).
@@ -530,10 +535,40 @@ export function UniversitiesCoursesButton({
 
   if (institutions.length === 0) return null;
 
+  // Twinning (study part here, finish at a UK/Australian partner): only for a Malaysian degree card.
+  const isMyDegree = graphNode.id.startsWith('degree-') && graphNode.countryDestination === 'MY' && Boolean(graphNode.field);
+  const twinningBadge = (institutionId: string): string | null => {
+    if (!isMyDegree) return null;
+    const summary = twinningSummaryFor(actions.index, institutionId, graphNode.field as string);
+    if (summary.count === 0) return null;
+    return `🎓 Twinning options: ${summary.countries.map((c) => (c === 'UK' ? 'UK' : 'Australia')).join(' · ')} (${summary.count})`;
+  };
+
   const selectedInstitutionId = treeNode.selectedInstitutionId;
   const customInstitutionName = treeNode.customInstitutionName;
   const selectedOption = institutions.find(({ node: i }) => i.id === selectedInstitutionId);
   const showCoursePicker = Boolean(selectedOption && graphNode.field && isCourseLevelGraphNodeId(graphNode.id));
+  const twinChildren = treeNode.childrenIds.map((id) => pathway.nodes[id]).filter((c): c is NonNullable<typeof c> => Boolean(c));
+  const twinningProps =
+    coursePickerOpen && isMyDegree && selectedOption
+      ? (() => {
+          const options = twinningOptionsFor(actions.index, selectedOption.node.id, graphNode.field as string);
+          return {
+            options,
+            selectedKey: selectedTwinningKey(options, twinChildren.find((c) => c.transfer)?.transfer),
+            blockedReason: twinChildren.some((c) => !c.transfer) ? 'This degree already has a next stage. Remove it first to add a twinning option.' : undefined,
+            onSelect: (option: (typeof options)[number]) => {
+              if (!actions.setTwinning(treeNodeId, transferSpecFor(option))) return;
+              // A twinning option is a particular programme at this university: choose its general course if none is picked yet.
+              if (!treeNode.selectedCourseId) actions.setCourse(treeNodeId, buildCourseId(graphNode.id, selectedOption.node.id, 'general'));
+              setCoursePickerOpen(false);
+            },
+            onClear: () => {
+              actions.setTwinning(treeNodeId, null);
+            },
+          };
+        })()
+      : undefined;
   const fieldDisplayName = graphNode.field ? (FIELD_NAMES_BY_COUNTRY[graphNode.countryDestination][graphNode.field] ?? graphNode.name) : graphNode.name;
   const selectedCourse =
     treeNode.selectedCourseId && selectedOption && graphNode.field
@@ -614,7 +649,8 @@ export function UniversitiesCoursesButton({
         <div className="modal-overlay" onClick={() => setOpen(false)}>
           <div className="modal-surface universities-courses-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-surface__header">
-              <span className="modal-surface__title">2. Choose Uni & Course</span>
+              {/* The starting card has no step numbers (hideFees is its mode), so its picker is just "Choose Uni & Course". */}
+              <span className="modal-surface__title">{hideFees ? 'Choose Uni & Course' : '2. Choose Uni & Course'}</span>
               <button type="button" className="modal-surface__close" onClick={() => setOpen(false)} aria-label="Close">
                 ✕
               </button>
@@ -749,6 +785,11 @@ export function UniversitiesCoursesButton({
                                   )}
                                 </span>
                               </span>
+                              {twinningBadge(institutionNode.id) && (
+                                <span className="institution-picker__option-ranks">
+                                  <span className="institution-picker__rank-badge institution-picker__twin-badge">{twinningBadge(institutionNode.id)}</span>
+                                </span>
+                              )}
                               {hasRanking && (
                                 <span className="institution-picker__option-ranks">
                                   {item.qsRankDisplay !== null && <span className="institution-picker__rank-badge">QS #{item.qsRankDisplay}</span>}
@@ -853,6 +894,7 @@ export function UniversitiesCoursesButton({
             setCoursePickerOpen(false);
           }}
           onClose={() => setCoursePickerOpen(false)}
+          twinning={twinningProps}
         />
       )}
     </div>

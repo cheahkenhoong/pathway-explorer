@@ -1291,11 +1291,6 @@
   }
 }
 
-/* The starting card's own steps (a starting programme: enter its results, choose its university), under the card. */
-:root[data-view='mobile'] .m-start-steps {
-  position: relative;
-}
-
 /* The pathway switcher drops down the same "Your pathways" summary as desktop, across the header's width. */
 :root[data-view='mobile'] .m-switch__menu--summary {
   width: auto;
@@ -1431,7 +1426,6 @@
   flex: 1 1 0;
   min-width: 0;
 }
-:root[data-view='mobile'] .pw-card__actions .pathway-tabs__save,
 :root[data-view='mobile'] .pw-card__actions .pw-card__share .share-menu__trigger,
 :root[data-view='mobile'] .pw-card__actions .pw-card__delete,
 :root[data-view='mobile'] .pw-card__actions .pw-card__cancel {
@@ -1441,7 +1435,6 @@
   border-radius: 20px;
   justify-content: center;
 }
-:root[data-view='mobile'] .pw-card__actions .pathway-tabs__save::after,
 :root[data-view='mobile'] .pw-card__actions .pw-card__share .share-menu__trigger::after,
 :root[data-view='mobile'] .pw-card__actions .pw-card__delete::after,
 :root[data-view='mobile'] .pw-card__actions .pw-card__cancel {
@@ -1548,4 +1541,19 @@
   :root[data-view='mobile'] .m-pathbar__tools {
     gap: 4px;
   }
+}
+
+/* The starting card's one question on mobile: full width under the card, with bigger buttons. */
+:root[data-view='mobile'] .root-prompt--mobile {
+  margin-top: 10px;
+  padding: 14px;
+  background: #fff;
+}
+:root[data-view='mobile'] .root-prompt--mobile .root-prompt__question {
+  font-size: 15px;
+}
+:root[data-view='mobile'] .root-prompt--mobile .root-prompt__choose,
+:root[data-view='mobile'] .root-prompt--mobile .root-prompt__generic {
+  min-height: 44px;
+  font-size: 14px;
 }

@@ -1,7 +1,8 @@
 import { useContext, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PathwayActionsSlotContext } from './PathwayActionsSlotContext';
-import { StartingResultsButton, isProgrammeStart } from './StartingResultsButton';
+import { RootInstitutionPrompt } from './RootInstitutionPrompt';
+import { rootInstitutionState } from '../../graph/rootInstitution';
 import { UNSET_ROOT_GRAPH_NODE_ID, useWorkingPathway } from '../../graph/store';
 import { getAncestorChain } from '../../graph/summary';
 import type { PathwayActions } from '../../hooks/useGraphState';
@@ -306,11 +307,10 @@ function PathwayBranch({
               treeNode={treeNode}
               onConfirmResults={() => actions.confirmResults(treeNodeId)}
             />
-            {/* A starting programme the student is already in: its own results (what the next stages are checked against) come first. */}
-            {isRoot && isProgrammeStart(graphNode) && (
-              <StartingResultsButton treeNode={treeNode} graphNode={graphNode} onConfirm={() => actions.confirmResults(treeNodeId)} />
-            )}
-            {treeNode.transfer ? (
+            {/* The starting card has no step box: a student who studies at an institution (A-Level, a Diploma…) is asked ONE question instead. */}
+            {isRoot ? (
+              <RootInstitutionPrompt pathway={pathway} index={index} actions={actions} />
+            ) : treeNode.transfer ? (
               <TransferStepButton treeNode={treeNode} pathway={pathway} index={index} actions={actions} />
             ) : (
               <UniversitiesCoursesButton
@@ -323,8 +323,7 @@ function PathwayBranch({
                 meritTier={meritTier}
                 ukAuScholarshipPercent={ukAuScholarshipPercent}
                 instantStudent={instantStudent}
-                locked={isRoot ? false : uniStepLocked}
-                hideFees={isRoot}
+                locked={uniStepLocked}
               />
             )}
             {/* The starting point is where the student already is: its fees are settled, so it has no fees step. */}
@@ -393,11 +392,11 @@ function PathwayBranch({
             onOpenRecommended={onOpenRecommended}
           />
         ))}
-        {canAddNextStep && (
+        {canAddNextStep && !(isRoot && rootInstitutionState(graphNode.id, institutions.length, treeNode) === 'ask') && (
           <AddNextStepMenu
             options={nextOptions}
             index={index}
-            onPick={(option, institutionId, courseId) => actions.expand(treeNodeId, option, institutionId, courseId)}
+            onPick={(option, institutionId, courseId, twinning) => actions.expand(treeNodeId, option, institutionId, courseId, twinning)}
             label="+ Add next stage"
             onRecommended={isBachelorOrBeyond(graphNode.id) ? undefined : onOpenRecommended}
           />

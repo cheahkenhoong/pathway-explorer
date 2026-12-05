@@ -18,9 +18,9 @@ interface SavedPathwaysContextValue {
    * verified) — set from the "Verified" checkbox next to "Check Your Path" in both
    * CompareTable.tsx and SavedPathwaysLibrary.tsx. */
   setVerified: (id: string, verified: boolean) => void;
-  /** Applies what graph/savedPathwaySync.ts worked out: rebuilt entries replace the old ones in place (keeping their order)
-   * and entries whose pathway was deleted go. */
-  applySync: (updates: SavedPathwaySnapshot[], removeIds: string[]) => void;
+  /** Applies what graph/savedPathwaySync.ts worked out: rebuilt entries replace the old ones in place (keeping their order),
+   * entries whose pathway was deleted go, and a new entry is added for every pathway that had none. */
+  applySync: (updates: SavedPathwaySnapshot[], removeIds: string[], additions?: SavedPathwaySnapshot[]) => void;
   /** Whether the Saved Pathways library modal is open — lives here (not as local state in
    * AppShell.tsx) so any button deep inside App.tsx's children (e.g. Compare Paths, Your Progress) can open it while AppShell.tsx
    * still owns rendering the modal itself. */
@@ -96,11 +96,19 @@ export function SavedPathwaysProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const applySync = useCallback((updates: SavedPathwaySnapshot[], removeIds: string[]) => {
-    if (updates.length === 0 && removeIds.length === 0) return;
+  const applySync = useCallback((updates: SavedPathwaySnapshot[], removeIds: string[], additions: SavedPathwaySnapshot[] = []) => {
+    if (updates.length === 0 && removeIds.length === 0 && additions.length === 0) return;
     const updatesById = new Map(updates.map((u) => [u.id, u]));
     const removed = new Set(removeIds);
-    setSnapshots((prev) => prev.filter((s) => !removed.has(s.id)).map((s) => updatesById.get(s.id) ?? s));
+    setSnapshots((prev) => {
+      const base = prev.filter((s) => !removed.has(s.id)).map((s) => updatesById.get(s.id) ?? s);
+      // Never add a second entry for a pathway that already has one (the sync can run twice for the same state, e.g. on first load).
+      const key = (s: SavedPathwaySnapshot) => `${s.workspace}|${s.source?.pathwayTopId ?? ''}`;
+      const have = new Set(base.filter((s) => s.source).map(key));
+      const fresh = additions.filter((s) => !have.has(key(s)));
+      for (const added of fresh) saveSavedPathway(added);
+      return [...base, ...fresh];
+    });
     for (const update of updates) saveSavedPathway(update);
     for (const id of removeIds) deleteSavedPathway(id);
     setSelectedIds((prev) => prev.filter((id) => !removed.has(id)));

@@ -4,6 +4,7 @@ import { buildIndex, validNextSteps } from '../graph/traversal';
 import type { GraphIndex, StepOption } from '../graph/traversal';
 import { mergeSyntheticTransfers } from '../graph/syntheticTransfers';
 import { officialTwinningTransferFor } from '../graph/officialTwinning';
+import { officialChildrenToRemove, planTwinningChange } from '../graph/twinningArrangements';
 import {
   newId,
   useWorkingPathway,
@@ -45,10 +46,12 @@ export interface PathwayActions {
    * brand-new node never has an existing twinning child to reconcile against. `courseId`, when
    * passed alongside `institutionId`, pre-selects a course from that institution's catalog in the
    * same atomic dispatch (see AddNextStepMenu's course-picker popup). */
-  expand: (parentTreeNodeId: string, option: StepOption, institutionId?: string, courseId?: string) => void;
+  expand: (parentTreeNodeId: string, option: StepOption, institutionId?: string, courseId?: string, twinning?: TransferSpec) => void;
   /** Adds a synthesized mid-programme transfer as a new child of `parentTreeNodeId` — see
    * types/pathway.ts's TransferSpec and graph/syntheticTransfers.ts. */
   addTransfer: (parentTreeNodeId: string, transfer: TransferSpec) => void;
+  /** Picks (or, with null, clears) a twinning option on a Malaysian degree card: replaces its transfer child. Returns false, changing nothing, when the card already has an ordinary next stage. */
+  setTwinning: (treeNodeId: string, spec: TransferSpec | null) => boolean;
   /** Changes a student-built transfer's split, country or university (see graph/store.ts's SET_TRANSFER). */
   updateTransfer: (transferTreeNodeId: string, transfer: TransferSpec) => void;
   removeBranch: (pathwayTreeNodeId: string) => void;
@@ -76,6 +79,8 @@ export interface PathwayActions {
   setNodeNote: (pathwayTreeNodeId: string, note: string) => void;
   /** Step 2 done: this card's saved results now count toward its eligibility and scholarship. */
   confirmResults: (pathwayTreeNodeId: string) => void;
+  /** The starting card's "which institution?" question: stay generic (true) or ask again (false). */
+  setInstitutionSkipped: (pathwayTreeNodeId: string, skipped: boolean) => void;
   /** "Your Progress" — Verify step (see YourProgress.tsx / types/pathway.ts's `verified` field). */
   setVerified: (pathwayTreeNodeId: string, verified: boolean) => void;
   /** "Your Progress" — Apply step (see ReadyToApplyModal.tsx / types/pathway.ts's
@@ -131,7 +136,7 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
    * internally) so it can be auto-selected immediately after dispatch — otherwise the DetailPanel
    * would keep showing whatever was selected before, and picking "+ Add next step" wouldn't
    * actually open the node it just created (confirmed as the desired behaviour with the user). */
-  const expand = (parentTreeNodeId: string, option: StepOption, institutionId?: string, courseId?: string) => {
+  const expand = (parentTreeNodeId: string, option: StepOption, institutionId?: string, courseId?: string, twinning?: TransferSpec) => {
     const parent = pathway.nodes[parentTreeNodeId];
     const isForking = Boolean(parent && parent.childrenIds.length > 0);
     const childId = newId('ptn');
@@ -148,7 +153,8 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     if (institutionId) noticeIfCrossUniversity(parentTreeNodeId, option.node.id, { kind: 'real', key: institutionId });
     if (institutionId) {
       track('node_opened', institutionId, 'institution'); // mirrors setInstitution's own tracking
-      const transfer = officialTwinningTransferFor(option.node, institutionId);
+      // A twinning option picked in the course box wins over the one auto-attached arrangement.
+      const transfer = twinning ?? officialTwinningTransferFor(option.node, institutionId);
       if (transfer) dispatch({ type: 'ADD_TRANSFER', parentId: childId, transfer });
     }
     onSelect?.(childId);
@@ -162,6 +168,17 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     const parentGraphNodeId = pathway.nodes[parentTreeNodeId]?.graphNodeId;
     if (transfer.origin === 'custom' && parentGraphNodeId) noticeIfCrossUniversity(parentTreeNodeId, parentGraphNodeId, { kind: 'real', key: transfer.targetInstitutionId });
     onSelect?.(childId);
+  };
+
+  const setTwinning = (treeNodeId: string, spec: TransferSpec | null): boolean => {
+    const plan = planTwinningChange(pathway, treeNodeId, spec);
+    if (!plan.ok) return false;
+    for (const childId of plan.removeChildIds) dispatch({ type: 'REMOVE_NODE', pathwayTreeNodeId: childId });
+    if (plan.add) {
+      dispatch({ type: 'ADD_TRANSFER', parentId: treeNodeId, transfer: plan.add, childId: newId('ptn') });
+      track('branch_created', plan.add.targetInstitutionId, 'programme');
+    }
+    return true;
   };
 
   const updateTransfer = (transferTreeNodeId: string, transfer: TransferSpec) => {
@@ -225,14 +242,10 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     const graphNode = index.graph.nodes[treeNode.graphNodeId];
     const transfer = graphNode && institutionId ? officialTwinningTransferFor(graphNode, institutionId) : null;
 
-    for (const childId of treeNode.childrenIds) {
-      const child = pathway.nodes[childId];
-      if (
-        child?.transfer?.origin === 'official' &&
-        (!transfer || child.transfer.targetInstitutionId !== transfer.targetInstitutionId)
-      ) {
-        dispatch({ type: 'REMOVE_NODE', pathwayTreeNodeId: childId });
-      }
+    // Official transfers go only when the university really changes (or is cleared): a twinning option the student picked stays when
+    // the same university is selected again.
+    for (const childId of officialChildrenToRemove(pathway, pathwayTreeNodeId, institutionId, transfer)) {
+      dispatch({ type: 'REMOVE_NODE', pathwayTreeNodeId: childId });
     }
 
     if (transfer) {
@@ -293,6 +306,10 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
 
   const confirmResults = (pathwayTreeNodeId: string) => {
     dispatch({ type: 'CONFIRM_RESULTS', pathwayTreeNodeId });
+  };
+
+  const setInstitutionSkipped = (pathwayTreeNodeId: string, skipped: boolean) => {
+    dispatch({ type: 'SET_INSTITUTION_SKIPPED', pathwayTreeNodeId, skipped });
   };
 
   const setNodeNote = (pathwayTreeNodeId: string, note: string) => {
@@ -409,6 +426,7 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     institutionsFor,
     expand,
     addTransfer,
+    setTwinning,
     updateTransfer,
     removeBranch,
     toggleMinimizeChain,
@@ -429,6 +447,7 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     toggleSpecialScholarship,
     setNodeNote,
     confirmResults,
+    setInstitutionSkipped,
     setVerified,
     setAppliedForApplication,
     applyRecommendedPathways,

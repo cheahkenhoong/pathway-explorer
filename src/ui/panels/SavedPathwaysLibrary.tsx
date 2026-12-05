@@ -4,6 +4,7 @@ import { formatCost, formatDuration } from '../../utils/format';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 import { SampleBadgeForSnapshot } from './SampleResultsNote';
 import { DiscoverTitleIcon } from '../graph/DiscoverTitleIcon';
+import { requestDeletePathway } from '../../graph/deletePathwayEvent';
 
 interface SavedPathwaysLibraryProps {
   onCompare: (ids: string[]) => void;
@@ -18,6 +19,8 @@ const WORKSPACE_LABEL: Record<'student' | 'counsellor', string> = {
 export function SavedPathwaysLibrary({ onCompare, onClose }: SavedPathwaysLibraryProps) {
   const { snapshots, removeSnapshot, moveSnapshot, selectedIds, toggleSelected } = useSavedPathways();
   const [draggedId, setDraggedId] = useState<string | null>(null);
+  /** The entry whose 🗑 was pressed, waiting for the student's yes: deleting a pathway here deletes it from the canvas too. */
+  const [confirmId, setConfirmId] = useState<string | null>(null);
 
   return (
     <div className="modal-overlay" onClick={onClose}>
@@ -34,14 +37,12 @@ export function SavedPathwaysLibrary({ onCompare, onClose }: SavedPathwaysLibrar
         <div className="modal-surface__body">
           <h3 className="saved-pathways-library__heading">
             <span className="saved-pathways-library__heading-icon" aria-hidden="true">
-              💾
+              📋
             </span>
-            Your Saved Pathways ({snapshots.length})
+            Your Pathways ({snapshots.length})
           </h3>
           {snapshots.length === 0 ? (
-            <p className="saved-pathways-library__empty">
-              Nothing saved yet — use the 💾 on a Pathway button to save it here.
-            </p>
+            <p className="saved-pathways-library__empty">No pathways yet. Every pathway you build appears here automatically, ready to compare.</p>
           ) : (
             <div className="saved-pathways-library__list">
               {snapshots.map((s) => (
@@ -110,21 +111,42 @@ export function SavedPathwaysLibrary({ onCompare, onClose }: SavedPathwaysLibrar
                       })}
                     </ul>
                     <span className="saved-pathways-library__row-date">
-                      Saved {new Date(s.savedAt).toLocaleDateString()}
-                      {s.source && ' · updates automatically as you change this pathway'}
+                      {s.source ? 'Updates automatically as you change this pathway' : `Added ${new Date(s.savedAt).toLocaleDateString()}`}
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    className="saved-pathways-library__delete"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      removeSnapshot(s.id);
-                    }}
-                    title="Delete this saved pathway"
-                  >
-                    🗑
-                  </button>
+                  {confirmId === s.id ? (
+                    <span className="saved-pathways-library__confirm" onClick={(e) => e.stopPropagation()}>
+                      <span className="saved-pathways-library__confirm-text">{s.source ? 'Delete this pathway from your canvas too?' : 'Remove this entry?'}</span>
+                      <button
+                        type="button"
+                        className="saved-pathways-library__confirm-yes"
+                        onClick={() => {
+                          setConfirmId(null);
+                          // A pathway on the canvas is deleted there (its Compare entry goes with it); an older entry with no pathway is simply removed.
+                          if (s.source) requestDeletePathway({ pathwayTopId: s.source.pathwayTopId, workspace: s.workspace });
+                          else removeSnapshot(s.id);
+                        }}
+                      >
+                        Yes
+                      </button>
+                      <button type="button" className="saved-pathways-library__confirm-no" autoFocus onClick={() => setConfirmId(null)}>
+                        No
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="saved-pathways-library__delete"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setConfirmId(s.id);
+                      }}
+                      title={s.source ? 'Delete this pathway' : 'Remove this entry'}
+                      aria-label={`Delete ${s.name}`}
+                    >
+                      🗑
+                    </button>
+                  )}
                 </div>
               ))}
             </div>

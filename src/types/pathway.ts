@@ -17,6 +17,9 @@ export interface TransferSpec {
   /** Years the student intends to spend at the foreign institution — the local phase is
    * whatever's left of the source (MY) programme's own length once this is subtracted. */
   yearsAbroad: number;
+  /** 'real-rate' prices both phases off each side's own annual fee (a twinning option the student picked in the course box). Missing keeps the
+   * older rule for an official arrangement, which treats the Malaysian fee as one package price (Southampton's "2+2 UK"). */
+  costBasis?: 'real-rate';
 }
 
 /** One position in a working/saved pathway tree. Normalized so branches (what-if forks) can coexist. */
@@ -121,6 +124,9 @@ export interface PathwayTreeNode {
   /** True once the student has pressed Done on this card's "Enter My [xx] Results" box (step 2). The card's eligibility
    * checks and scholarship use the saved results only after that; see graph/confirmedResults.ts. Missing means not yet. */
   resultsConfirmed?: boolean;
+  /** Only on the starting card of a programme the student studies at an institution (A-Level, a Diploma…): they chose to stay generic
+   * instead of picking which institution and course (see graph/rootInstitution.ts). Missing means they have not answered, or did. */
+  institutionSkipped?: boolean;
   /** Only meaningful on a direct child of the root, which is the top of one pathway: the student's own name for
    * that pathway. Missing or empty means the default "Pathway N" by position (see graph/pathwayBranches.ts). */
   label?: string;

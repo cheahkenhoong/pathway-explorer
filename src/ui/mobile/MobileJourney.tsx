@@ -6,7 +6,8 @@ import { AddNextStepMenu } from '../graph/AddNextStepMenu';
 import { TransferBuilderSlot } from '../graph/TransferBuilderSlot';
 import { MobileJourneyHeader } from './MobileJourneyHeader';
 import { MobileStageCard } from './MobileStageCard';
-import { MobileStartSteps } from './MobileStartSteps';
+import { RootInstitutionPrompt } from '../graph/RootInstitutionPrompt';
+import { rootInstitutionState } from '../../graph/rootInstitution';
 
 const COUNTRY_LONG = {
   MY: 'Malaysia',
@@ -68,6 +69,8 @@ export function MobileJourney({
   const chain = activeTopId ? chainFromTop(pathway, activeTopId) : [];
   const last = chain.at(-1) ?? root;
   const lastGraphNode = last ? index.graph.nodes[last.graphNodeId] : undefined;
+  // While the starting card is still asking which institution (or generic), the next stage waits.
+  const rootAsking = Boolean(root && rootGraphNode && rootInstitutionState(rootGraphNode.id, actions.institutionsFor(root.id).length, root) === 'ask');
 
   return (
     <div className="m-journey">
@@ -93,7 +96,7 @@ export function MobileJourney({
                 Change
               </button>
             </div>
-            <MobileStartSteps pathway={pathway} index={index} actions={actions} />
+            <RootInstitutionPrompt pathway={pathway} index={index} actions={actions} variant="mobile" />
           </div>
         </div>
 
@@ -101,7 +104,7 @@ export function MobileJourney({
           <MobileStageCard key={node.id} treeNodeId={node.id} pathway={pathway} index={index} actions={actions} />
         ))}
 
-        {last && (
+        {last && !rootAsking && (
           <div className="m-stage m-stage--add">
             <div className="m-rail">
               <div className="m-rail__marker m-rail__marker--add">{PLUS}</div>
@@ -110,7 +113,7 @@ export function MobileJourney({
               <AddNextStepMenu
                 options={actions.nextStepsFor(last.id)}
                 index={index}
-                onPick={(option, institutionId, courseId) => actions.expand(last.id, option, institutionId, courseId)}
+                onPick={(option, institutionId, courseId, twinning) => actions.expand(last.id, option, institutionId, courseId, twinning)}
                 label="Add next stage"
                 onRecommended={lastGraphNode && isBachelorOrBeyond(lastGraphNode.id) ? undefined : onOpenRecommended}
               />

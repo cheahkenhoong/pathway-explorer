@@ -3,13 +3,11 @@ import { pathwayTopIds, pathwayLabelFor } from '../../graph/pathwayBranches';
 import { liveSnapshotFor } from '../../graph/savedPathwaySync';
 import type { PathwayActions } from '../../hooks/useGraphState';
 import { useLeveledResults } from '../../hooks/useEligibility';
-import { useSavedPathways } from '../../hooks/useSavedPathways';
 import type { EligibilityState } from '../../types/eligibility';
 import type { Pathway } from '../../types/pathway';
 import type { SavedPathwaySnapshot } from '../../types/savedPathway';
 import { formatCost, formatDuration } from '../../utils/format';
 import { ShareMenu } from '../layout/ShareMenu';
-import { PathwaySaveControl } from './PathwaySaveControl';
 
 /** Short eligibility wording for a pathway card (local copy, house convention: independent literal copies). */
 const ELIGIBILITY: Record<EligibilityState, { text: string; tone: 'ok' | 'maybe' | 'no' | 'unknown' }> = {
@@ -52,7 +50,6 @@ interface Props {
  */
 export function PathwaysSummary({ pathway, actions, workspace, activeId, pendingName, onSelect, onDelete, onCancelNew }: Props) {
   const { resultsByLevel, aggregateResultsByLevel } = useLeveledResults();
-  const { snapshots } = useSavedPathways();
   const tops = pathwayTopIds(pathway);
   const summaries = useMemo(
     () =>
@@ -63,7 +60,6 @@ export function PathwaysSummary({ pathway, actions, workspace, activeId, pending
       })),
     [pathway, actions.index, resultsByLevel, aggregateResultsByLevel, workspace],
   );
-  const savedCount = snapshots.filter((s) => s.workspace === workspace).length;
   const total = tops.length + (activeId === null ? 1 : 0);
 
   return (
@@ -71,13 +67,12 @@ export function PathwaysSummary({ pathway, actions, workspace, activeId, pending
       <div className="pw-sum__head">
         <span className="pw-sum__title">Your pathways</span>
         <span className="pw-sum__counts">
-          {total} {total === 1 ? 'pathway' : 'pathways'} · {savedCount} saved
+          {total} {total === 1 ? 'pathway' : 'pathways'}
         </span>
       </div>
       <div className="pw-sum__list">
         {summaries.map(({ id, name, snap }) => {
           const on = id === activeId;
-          const saved = snapshots.some((s) => s.workspace === workspace && s.source?.pathwayTopId === id);
           return (
             <div key={id} className={`pw-card${on ? ' pw-card--on' : ''}`}>
               <button type="button" className="pw-card__main" aria-current={on ? 'true' : undefined} onClick={() => onSelect(id)}>
@@ -87,12 +82,10 @@ export function PathwaysSummary({ pathway, actions, workspace, activeId, pending
                   </span>
                   <span className="pw-card__name">{name}</span>
                   {on && <span className="pw-card__tag pw-card__tag--on">Showing</span>}
-                  {saved && <span className="pw-card__tag pw-card__tag--saved">Saved</span>}
                 </span>
                 {snap && <PathwayFacts snap={snap} />}
               </button>
               <div className="pw-card__actions">
-                <PathwaySaveControl pathway={pathway} actions={actions} pathwayTopId={id} workspace={workspace} />
                 <ShareMenu variant="inline" className="share-menu--pathway pw-card__share" shareLabel="pathway" triggerTitle={`Share ${name}`} />
                 <button type="button" className="pw-card__delete" title={`Delete ${name}`} aria-label={`Delete ${name}`} onClick={() => onDelete(id)}>
                   {TRASH}
