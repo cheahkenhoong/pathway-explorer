@@ -4,7 +4,7 @@ import { buildIndex } from './traversal';
 import { FOS_GROUPS } from '../data/recommendPlaceholders';
 import { FIELD_SEARCH_ALIASES } from '../data/fieldSearchAliases';
 import { FIELD_CATALOG } from './fieldCatalog';
-import { MAX_RESULTS, normalise, searchFields } from './fieldSearch';
+import { MAX_RESULTS, acronymOf, normalise, searchFields } from './fieldSearch';
 import type { SearchableField } from './fieldSearch';
 import { searchableFieldsFor } from './searchableFields';
 
@@ -51,6 +51,44 @@ describe('searchFields', () => {
   it('never returns more than the limit', () => {
     expect(searchFields('a', fields)).toHaveLength(0);
     expect(searchFields('ing', fields).length).toBeLessThanOrEqual(MAX_RESULTS);
+  });
+});
+
+describe('acronyms', () => {
+  it('finds a field by its well-known acronym, that field first', () => {
+    expect(top('ai')[0]).toBe('ai');
+    expect(top('AI')[0]).toBe('ai');
+    expect(top('cs')[0]).toBe('compsci');
+    expect(top('it')[0]).toBe('compsci');
+    expect(top('ict')[0]).toBe('compsci');
+    expect(top('ml')[0]).toBe('ai');
+    expect(top('hr')[0]).toBe('business');
+    expect(top('mba')[0]).toBe('business');
+    expect(top('ee')[0]).toBe('ee_eng');
+    expect(top('eee')[0]).toBe('ee_eng');
+    expect(top('mls')[0]).toBe('mls');
+    expect(top('qs')[0]).toBe('qs');
+    expect(top('ux')[0]).toBe('arts');
+    expect(top('ece')[0]).toBe('ece');
+    expect(top('dvm')[0]).toBe('vetmed');
+    expect(top('bi')[0]).toBe('datasci');
+  });
+  it('builds acronyms from initials and ignores joining words', () => {
+    expect(acronymOf('Artificial Intelligence')).toBe('ai');
+    expect(acronymOf('Early Childhood Education')).toBe('ece');
+    expect(acronymOf('Logistics & Supply Chain')).toBe('lsc');
+    expect(acronymOf('Computer Science')).toBe('cs');
+    expect(acronymOf('Zoology')).toBe('');
+  });
+  it('finds a field from the initials of its name even without an alias, saying what matched', () => {
+    const noAlias: SearchableField[] = [{ id: 'x', name: 'Marine Conservation Biology', groupName: 'Sciences', aliases: [] }];
+    const hit = searchFields('mcb', noAlias);
+    expect(hit[0].fieldId).toBe('x');
+    expect(hit[0].matchedOn).toBe('MCB');
+  });
+  it('still finds a two-letter query by exact acronym before loose word matches', () => {
+    const ids = top('ai');
+    expect(ids[0]).toBe('ai');
   });
 });
 

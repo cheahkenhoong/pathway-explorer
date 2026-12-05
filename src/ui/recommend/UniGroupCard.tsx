@@ -36,17 +36,22 @@ export function UniGroupCard({ group, selected, onToggle }: Props) {
       <RouteRow route={shown} checked={selected.has(shown.candidate.id)} onToggle={() => onToggle(shown)} variant="report" />
       {ways > 1 && (
         <div className="uni-group__ways">
-          <button type="button" className="uni-group__toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
-            <span>
-              <strong>{ways} ways</strong> to get here{colleges > 1 ? ` · via ${colleges} colleges` : ''}
+          <button type="button" className={`uni-group__toggle${open ? ' uni-group__toggle--open' : ''}`} aria-expanded={open} onClick={() => setOpen(!open)}>
+            <span className="uni-group__toggle-text">
+              <span className="uni-group__toggle-title">
+                {ways} ways to get here{colleges > 1 ? ` · via ${colleges} colleges` : ''}
+              </span>
               <span className="uni-group__from">
-                {' · '}from {formatMYR(fromCostMYR)}
+                from {formatMYR(fromCostMYR)}
                 {afterScholarship ? ' after scholarship' : ''} · {formatYears(fromYears)}
               </span>
             </span>
             {ticked > 0 && <span className="uni-group__ticked">{ticked} ticked</span>}
-            <span className="uni-group__chevron" aria-hidden="true">
-              {open ? '▴' : '▾'}
+            <span className="uni-group__action">
+              {open ? 'Hide' : 'Compare'}
+              <svg className="uni-group__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
             </span>
           </button>
           {open && (

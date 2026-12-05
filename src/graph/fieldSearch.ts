@@ -34,6 +34,16 @@ export function normalise(text: string): string {
     .trim();
 }
 
+const ACRONYM_SKIP = new Set(['and', 'of', 'the', 'for', 'in', 'to']);
+
+/** The initials of a multi-word phrase, ignoring small joining words: "Artificial Intelligence" -> "ai", "Early Childhood Education" -> "ece". Single words give "". */
+export function acronymOf(text: string): string {
+  const words = normalise(text)
+    .split(' ')
+    .filter((w) => w && !ACRONYM_SKIP.has(w));
+  return words.length < 2 ? '' : words.map((w) => w[0]).join('');
+}
+
 /** How well one piece of text matches the query tokens: 0 for no match, else higher for a closer match. */
 function scoreText(text: string, query: string, tokens: readonly string[]): number {
   if (text === query) return 100;
@@ -62,6 +72,20 @@ export function searchFields(rawQuery: string, fields: readonly SearchableField[
       if (s > best) {
         best = s;
         matchedOn = alias;
+      }
+    }
+    // A typed acronym matches the initials of the field's name ("AI", "CS", "MLS") or of a multi-word alias ("ML", "HR").
+    const typed = query.replace(/ /g, '');
+    if (typed.length >= MIN_QUERY_LENGTH) {
+      if (acronymOf(field.name) === typed && 90 > best) {
+        best = 90;
+        matchedOn = typed.toUpperCase();
+      }
+      for (const alias of field.aliases) {
+        if (acronymOf(alias) === typed && 88 > best) {
+          best = 88;
+          matchedOn = alias;
+        }
       }
     }
     // The area's name only gets a field in as a weaker match ("computing" lists every computing field).

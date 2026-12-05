@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react';
 import type { ChainStep } from '../../graph/resolveProviderInstitution';
 import type { GraphIndex } from '../../graph/traversal';
-import { degreeProvidersFor } from '../../graph/recommendCandidates';
+import { degreeProvidersFor, rootKindOf } from '../../graph/recommendCandidates';
 import { fieldNameFor } from '../../graph/fieldCatalog';
 import { shortQualificationName } from '../../graph/qualificationLabel';
 import type { RouteStyle } from '../../engines/recommendReportView';
@@ -26,6 +26,9 @@ const STYLE_COPY: Record<RouteStyle, { title: string; blurb: string }> = {
 };
 
 const NO_ROUTES: RankedRoute[] = [];
+/** Someone who has already finished pre-university (A-Level, UEC, STPM…): going overseas means applying straight to the degree, and there is no pre-degree stage left to do. */
+const PREU_OVERSEAS_COPY = (startName: string) => ({ title: `Go straight to a UK or Australian degree`, blurb: `Apply directly with your ${startName}: no pre-degree year needed.` });
+
 const SORT_LABEL: Record<FieldRouteSort, string> = { cost: 'Lowest fees', years: 'Shortest', popular: 'Popular' };
 const SORT_ORDER: FieldRouteSort[] = ['cost', 'years', 'popular'];
 
@@ -62,6 +65,10 @@ export function FieldSearchScreen({ fieldId, index, rootGraphNodeId, onBack, onC
   const byStyle = useMemo(() => routesByStyle(data?.candidates ?? []), [data]);
   const total = FIELD_STYLE_ORDER.reduce((n, s) => n + byStyle[s].length, 0);
   const openStyles = FIELD_STYLE_ORDER.filter((s) => byStyle[s].length > 0);
+  // From a start that is already past the pre-degree stage (A-Level, UEC, a Foundation or Diploma…), "start in Malaysia first" is not an option at all: leave it out rather than greying it.
+  const rootKind = rootKindOf(rootGraphNodeId);
+  const copy = (s: RouteStyle) => (s === 'overseas' && rootKind === 'preu' ? PREU_OVERSEAS_COPY(startName) : STYLE_COPY[s]);
+  const offered = FIELD_STYLE_ORDER.filter((s) => !(s === 'local-predegree' && rootKind !== 'secondary' && byStyle[s].length === 0));
   // With only one way to get there, there is nothing to choose: go straight to its pathways.
   const style: RouteStyle | null = chosen ?? (openStyles.length === 1 ? openStyles[0] : null);
 
@@ -128,15 +135,15 @@ export function FieldSearchScreen({ fieldId, index, rootGraphNodeId, onBack, onC
               <h3 className="field-steps__heading">How do you want to get there?</h3>
               <p className="field-steps__hint">Pick one to see its universities. Each university gathers every way of getting there into one card.</p>
               <div className="field-options">
-                {FIELD_STYLE_ORDER.map((s) => {
+                {offered.map((s) => {
                   const ways = byStyle[s].length;
                   const uni = universityCounts(byStyle[s]);
                   const count = uni.total;
                   return (
                     <button key={s} type="button" className="field-option" disabled={ways === 0} onClick={() => pick(s)}>
                       <span className="field-option__main">
-                        <span className="field-option__title">{STYLE_COPY[s].title}</span>
-                        <span className="field-option__blurb">{STYLE_COPY[s].blurb}</span>
+                        <span className="field-option__title">{copy(s).title}</span>
+                        <span className="field-option__blurb">{copy(s).blurb}</span>
                         <span className="field-option__where">{ways > 0 ? `${breakdown(uni.byDest)} · ${plural(ways, 'way', 'ways')} in all` : reasonText(s)}</span>
                       </span>
                       <span className="field-option__count">
@@ -147,6 +154,11 @@ export function FieldSearchScreen({ fieldId, index, rootGraphNodeId, onBack, onC
                   );
                 })}
               </div>
+              {offered.length < FIELD_STYLE_ORDER.length && (
+                <p className="field-steps__note">
+                  "Start in Malaysia, then go overseas" isn't shown: that route is for doing a pre-university or foundation year first, and you've already finished {startName}.
+                </p>
+              )}
             </section>
           ) : (
             <section className="field-steps" ref={topRef}>
@@ -155,9 +167,9 @@ export function FieldSearchScreen({ fieldId, index, rootGraphNodeId, onBack, onC
                   ← All options
                 </button>
               )}
-              <h3 className="field-steps__heading">{STYLE_COPY[style].title}</h3>
+              <h3 className="field-steps__heading">{copy(style).title}</h3>
               <p className="field-steps__hint">
-                {STYLE_COPY[style].blurb} {plural(uniCounts.total, 'university', 'universities')}, {plural(inStyle.length, 'way', 'ways')} to get there.
+                {copy(style).blurb} {plural(uniCounts.total, 'university', 'universities')}, {plural(inStyle.length, 'way', 'ways')} to get there.
               </p>
 
               <div className="field-filters">
