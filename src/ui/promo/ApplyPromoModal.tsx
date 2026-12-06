@@ -78,16 +78,3 @@ export function ApplyPromoModal({ onClose }: { onClose: () => void }) {
     </div>
   );
 }
-
-/** DEMO ONLY: the round button at the bottom of the canvas that opens the promotion pop-up. */
-export function ApplyPromoDemoButton() {
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <button type="button" className="apply-promo-trigger" onClick={() => setOpen(true)} title="Demo: show the Apply with Uni Enrol promotion" aria-label="Show the Apply with Uni Enrol promotion (demo)">
-        🎁
-      </button>
-      {open && <ApplyPromoModal onClose={() => setOpen(false)} />}
-    </>
-  );
-}

@@ -6,7 +6,6 @@ import { openUniversitiesCoursesPopup } from './ui/graph/scrollToCard';
 import { RecommendedPathwaysModal } from './ui/layout/RecommendedPathwaysModal';
 import { AskCounsellorMenu } from './ui/layout/AskCounsellorMenu';
 import { ShareMenu } from './ui/layout/ShareMenu';
-import { ApplyPromoDemoButton } from './ui/promo/ApplyPromoModal';
 import { GraphCanvas } from './ui/graph/GraphCanvas';
 import { MobileApplyBar } from './ui/mobile/MobileApplyBar';
 import { ApplyOffersButton } from './ui/layout/ApplyOffersButton';
@@ -256,7 +255,6 @@ function PathwayExplorer({
         )}
       </main>
       {isMobile && !rootUnset && <MobileApplyBar onClick={() => setCanvasApplyModalOpen(true)} />}
-      <ApplyPromoDemoButton />
       {!rootUnset && <ShareMenu variant="floating" shareLabel="canvas" triggerTitle="Share this canvas" />}
       {workspace === 'student' && (
         <AskCounsellorMenu

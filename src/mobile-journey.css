@@ -46,10 +46,9 @@
   padding: 0 0 120px;
 }
 
-/* Desktop-only furniture: the apply line (replaced by the floating bar) and the floating round buttons. */
+/* Desktop-only furniture: the apply line (replaced by the floating bar) and the floating share button. */
 :root[data-view='mobile'] .app-main__apply-case,
-:root[data-view='mobile'] .share-menu--floating,
-:root[data-view='mobile'] .apply-promo-trigger {
+:root[data-view='mobile'] .share-menu--floating {
   display: none;
 }
 
