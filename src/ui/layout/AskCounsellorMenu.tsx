@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { ApplyPartnerBanner } from './ApplyPartnerBanner';
 import { mockEmailPreviewUrl, whatsappLink } from '../../graph/counsellorContact';
 import { SPOTLIGHT_BLINK_OFF_MS, SPOTLIGHT_BLINK_ON_MS } from '../../hooks/useSpotlight';
 import { useAccountCreated } from '../../hooks/useWallGarden';
+import { useClickOutside } from '../../hooks/useClickOutside';
 import { setDemoView, showsNamedCounsellor, useDemoView } from '../../hooks/useDemoCounsellor';
 import { ASSIGNED_COUNSELLOR, initialsOf } from '../../data/assignedCounsellor';
 import { EmailIcon, WhatsAppIcon } from './ContactIcons';
@@ -82,6 +83,7 @@ export function AskCounsellorMenu({
   const [state, setState] = useState<AskCounsellorState>('closed');
   const [highlightApply, setHighlightApply] = useState(false);
   const [freeServicesOpen, setFreeServicesOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   // Once registered the student is matched with a named counsellor: the panel introduces him and every
   // action (WhatsApp, email, ready-to-apply) goes to him personally instead of the general inbox.
   const registered = useAccountCreated();
@@ -119,12 +121,16 @@ export function AskCounsellorMenu({
     setState('closed');
   }
 
+  // Tapping anywhere outside the box closes it. Not while the free-services pop-up is over it: that pop-up sits outside this element, and
+  // closing it must land back on this box.
+  useClickOutside(rootRef, state !== 'closed' && !freeServicesOpen, close);
+
   const triggerClassName = `ask-counsellor-menu__trigger ask-counsellor-menu__trigger--${variant}${
     variant === 'compact' && tone !== 'default' ? ` ask-counsellor-menu__trigger--compact-${tone}` : ''
   }`;
 
   return (
-    <div className={`ask-counsellor-menu ask-counsellor-menu--${variant}`}>
+    <div ref={rootRef} className={`ask-counsellor-menu ask-counsellor-menu--${variant}`}>
       {state !== 'closed' && (
         <div className={`ask-counsellor-menu__panel ask-counsellor-menu__panel--${panelPosition}`}>
           <div className="ask-counsellor-menu__panel-header">
