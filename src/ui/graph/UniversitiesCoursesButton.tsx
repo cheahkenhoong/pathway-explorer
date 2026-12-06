@@ -22,7 +22,7 @@ import {
 import { isCourseLevelGraphNodeId, resolveSelectedCourse } from '../../graph/courses';
 import type { CourseLevel } from '../../graph/courses';
 import { CoursePickerModal } from '../panels/CoursePickerModal';
-import { buildCourseId } from '../../graph/courses';
+import { buildCourseId, coursesFor } from '../../graph/courses';
 import { selectedTwinningKey, transferSpecFor, twinningOptionsFor, twinningSummaryFor } from '../../graph/twinningArrangements';
 import { useWorkingPathway } from '../../graph/store';
 import { fields, scholarships as meritScholarshipData, universities } from '../../graph/pathwayData';
@@ -574,6 +574,18 @@ export function UniversitiesCoursesButton({
         })()
       : undefined;
   const fieldDisplayName = graphNode.field ? (FIELD_NAMES_BY_COUNTRY[graphNode.countryDestination][graphNode.field] ?? graphNode.name) : graphNode.name;
+  // How many courses this university offers for the field, shown on the "Choose Course" button so the student sees there is a choice to make.
+  const courseCount =
+    showCoursePicker && selectedOption && graphNode.field
+      ? coursesFor({
+          fieldId: graphNode.field,
+          fieldDisplayName,
+          level: courseLevelForNode(graphNode.id),
+          institutionGraphNodeId: selectedOption.node.id,
+          institutionName: selectedOption.node.name,
+          offeringCourseName: selectedOption.edge.offeringCourseName ?? null,
+        }).length
+      : 0;
   const selectedCourse =
     treeNode.selectedCourseId && selectedOption && graphNode.field
       ? resolveSelectedCourse(treeNode.selectedCourseId, {
@@ -860,6 +872,14 @@ export function UniversitiesCoursesButton({
                     </button>
                   </div>
                 )}
+                {selectedOption && !showCoursePicker && (
+                  // Stages with no course list to pick from (Foundation, Pre-U, Diploma…): the programme is shown anyway, so every stage reads the same.
+                  <div className="course-picker-field">
+                    <div className="course-picker-field__static">
+                      <span className="course-picker-field__static-name">Course: {graphNode.name}</span>
+                    </div>
+                  </div>
+                )}
                 {showCoursePicker && (
                   <div className="course-picker-field">
                     {selectedCourse ? (
@@ -870,9 +890,14 @@ export function UniversitiesCoursesButton({
                         </button>
                       </div>
                     ) : (
-                      <button type="button" className="course-picker-field__trigger" onClick={() => setCoursePickerOpen(true)}>
-                        Choose Course
-                      </button>
+                      <>
+                        <p className="course-picker-field__prompt">Next: choose your course at {selectedOption?.node.name ?? 'this university'}</p>
+                        <button type="button" className="course-picker-field__trigger" onClick={() => setCoursePickerOpen(true)}>
+                          <span>Choose Course</span>
+                          {courseCount > 0 && <span className="course-picker-field__count">{courseCount} courses</span>}
+                          <span className="course-picker-field__arrow" aria-hidden="true">›</span>
+                        </button>
+                      </>
                     )}
                   </div>
                 )}

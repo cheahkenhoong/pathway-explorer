@@ -74,6 +74,9 @@ export function CoursePickerModal({
           </button>
         </div>
         <div className="modal-surface__body">
+          <button type="button" className="entry-point-selector__back course-picker__back" onClick={onClose}>
+            ← Back
+          </button>
           <p className="detail-panel__hint">
             {institutionName} — {fieldDisplayName} ({LEVEL_LABEL[level]}). Click a course to see details, or hit Select to add it
             to your pathway.
