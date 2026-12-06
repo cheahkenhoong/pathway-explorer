@@ -237,7 +237,6 @@ export function MobileJourneyHeader({
             label="Ask Counsellor"
             panelPosition="below-left"
             prefilledMessage={`Hi, could a counsellor check if my pathway "${activeName}" is workable?`}
-            subject={`Please check my pathway: ${activeName}`}
             panelTitle="Ask a Counsellor"
             panelNote="Ask us any questions or let us check if your pathway is workable."
             onReadyToApplyClick={onApply}

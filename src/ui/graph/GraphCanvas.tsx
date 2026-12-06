@@ -199,7 +199,6 @@ function PathwayBranch({
           label={treeNode.verified ? '✓ Pathway Verified' : 'Ask Counsellor'}
           panelPosition="below-left"
           prefilledMessage={`Hi, could a counsellor check if my pathway ending at "${finalDisplayNode.name}" is workable?`}
-          subject={`Please check my pathway: ${finalDisplayNode.name}`}
           panelTitle="Ask a Counsellor"
           panelNote="Ask us any questions or let us check if your pathway is workable."
           onReadyToApplyClick={() => setApplyModalOpen(true)}

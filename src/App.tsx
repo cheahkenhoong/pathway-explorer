@@ -32,7 +32,6 @@ import { AnalysisReportCountProvider } from './hooks/useAnalysisReportCount';
 import { RegistrationGateModal } from './ui/layout/RegistrationGateModal';
 import { CreditTransferNoticeModal } from './ui/panels/CreditTransferNoticeModal';
 import { collectApplicableStages } from './graph/summary';
-import { FreeServicesModal } from './ui/promo/FreeServicesModal';
 import { SAVED_PATHWAY_VERIFIED_EVENT, findMatchingLiveLeaves } from './graph/pathwayMatching';
 import type { SavedPathwayVerifiedDetail } from './graph/pathwayMatching';
 import { computeSavedPathwaySync, pathwayTopOf } from './graph/savedPathwaySync';
@@ -74,7 +73,6 @@ function PathwayExplorer({
   const [selectedTreeNodeId, setSelectedTreeNodeId] = useState<string | null>(pathway.rootId);
   const [startingPointOpen, setStartingPointOpen] = useState(false);
   const [canvasApplyModalOpen, setCanvasApplyModalOpen] = useState(false);
-  const [freeServicesOpen, setFreeServicesOpen] = useState(false);
   // Desktop: the row under the Apply bar that GraphCanvas draws the pathway bar into.
   const [pathwayBarSlot, setPathwayBarSlot] = useState<HTMLElement | null>(null);
   const actions = usePathwayActions(setSelectedTreeNodeId);
@@ -233,9 +231,6 @@ function PathwayExplorer({
         <div className="app-main__canvas-column">
           {!rootUnset && (
             <div className="app-main__apply-line">
-              <button type="button" className="app-main__free-services" onClick={() => setFreeServicesOpen(true)}>
-                See Our Free Services
-              </button>
               {/* Mobile has its own floating Apply bar (this banner is hidden there); desktop's sits in the dock below the canvas. */}
               {isMobile && <ApplyOffersButton onClick={() => setCanvasApplyModalOpen(true)} />}
               {/* Desktop: the pathway bar (pathway button, Discover More, + Add Pathway) is drawn here by GraphCanvas. */}
@@ -289,7 +284,6 @@ function PathwayExplorer({
           onClose={() => setCanvasApplyModalOpen(false)}
         />
       )}
-      {freeServicesOpen && <FreeServicesModal onClose={() => setFreeServicesOpen(false)} />}
       {workspace === 'student' && !isMobile && <AssistantPanel getEnv={getAssistantEnv as () => AssistantEnv} onApply={applyAssistantProposal} />}
       {startingPointOpen && (
         <StartingPointModal

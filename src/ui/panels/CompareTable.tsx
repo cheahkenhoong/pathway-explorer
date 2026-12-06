@@ -379,7 +379,6 @@ export function CompareTable({
                               label={s.verified ? '✓ Pathway Verified' : 'Ask Counsellor'}
                               panelPosition="above-right"
                               prefilledMessage={`Hi, could a counsellor check if my "${pathwayLabel(s)}" pathway is workable?`}
-                              subject={`Please check my pathway: ${s.name}`}
                               panelTitle="Ask a Counsellor"
                               panelNote="Ask us any questions or let us check if your pathway is workable."
                             />

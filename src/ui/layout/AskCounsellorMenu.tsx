@@ -1,13 +1,15 @@
-import { useEffect, useId, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ApplyPartnerBanner } from './ApplyPartnerBanner';
-import { mailtoLink, mockEmailPreviewUrl, whatsappLink } from '../../graph/counsellorContact';
+import { mockEmailPreviewUrl, whatsappLink } from '../../graph/counsellorContact';
 import { SPOTLIGHT_BLINK_OFF_MS, SPOTLIGHT_BLINK_ON_MS } from '../../hooks/useSpotlight';
 import { useAccountCreated } from '../../hooks/useWallGarden';
 import { setDemoView, showsNamedCounsellor, useDemoView } from '../../hooks/useDemoCounsellor';
 import { ASSIGNED_COUNSELLOR, initialsOf } from '../../data/assignedCounsellor';
 import { EmailIcon, WhatsAppIcon } from './ContactIcons';
+import { FreeServicesModal } from '../promo/FreeServicesModal';
 
-type AskCounsellorState = 'closed' | 'choose' | 'form' | 'sent';
+type AskCounsellorState = 'closed' | 'choose';
 
 type AskCounsellorVariant = 'floating' | 'inline' | 'compact';
 
@@ -18,26 +20,24 @@ interface AskCounsellorMenuProps {
   label: string;
   /** Where the popover opens relative to the trigger, so it never spills off-screen. */
   panelPosition: 'above-left' | 'above-right' | 'below-left' | 'below-right';
-  /** WhatsApp/email body, prefilled but editable once the student switches to the message form. */
+  /** The message WhatsApp opens with, ready to send. */
   prefilledMessage: string;
-  subject?: string;
   panelTitle?: string;
   /** Compact variant only — 'primary' styles the "Ready To Apply" button distinctly; 'positive'
    * is the same idea in the app's existing success/green color (var(--eligible)), used for
    * "Check Your Path" so it reads as a confirming, low-friction action rather than a generic ask. */
   tone?: 'default' | 'primary' | 'positive';
   triggerTitle?: string;
-  /** Extra context shown under the panel header, above the WhatsApp/Drop-a-Message options —
+  /** Extra context shown as plain text under the "Chat with Counsellor" button —
    * e.g. "Check Your Path"'s explanation of what the counsellor will do. Omitted entirely when
    * not set, so every other caller's panel is unchanged. */
   panelNote?: string;
-  /** Optional third quick-option in the choose panel, below WhatsApp/Drop a Message — unlike
-   * Drop a Message, this skips the phone-number form and opens a mock of the drafted email in a
+  /** Optional second quick-option in the choose panel, below "Chat with Counsellor": it opens a mock of the drafted email in a
    * new tab immediately (a "ready to apply" ping doesn't need a callback number collected first).
    * A mock rather than a real mailto: link so the reviewer sees the drafted message inside this
    * prototype's own browser instead of a hand-off to whatever mail app is (or isn't) installed —
    * see counsellorContact.ts's mockEmailPreviewUrl. Styled distinctly (solid accent color) to
-   * stand out from the other two options. Omitted entirely when not set, so every other caller's
+   * stand out from the chat button. Omitted entirely when not set, so every other caller's
    * panel is unchanged. */
   readyToApply?: { subject: string; message: string };
   /** Alternative to `readyToApply` — when set, the "Ready To Apply" option calls this instead of
@@ -59,12 +59,9 @@ interface AskCounsellorMenuProps {
   photoUrl?: string;
 }
 
-const DEFAULT_SUBJECT = 'Question from a Pathway Explorer student';
-
 /**
- * Shared "reach out to a counsellor" popover — WhatsApp deep link or a Drop-a-Message form that
- * opens the student's own email app via mailto:. Backend-free by design: both actions are
- * completed by the student in their own installed app, not sent by this app on their behalf.
+ * Shared "reach out to a counsellor" popover — a WhatsApp deep link, the "See Our Free Services" pop-up and (optionally) Ready To Apply.
+ * Backend-free by design: the chat is completed by the student in WhatsApp, not sent by this app on their behalf.
  * Reused as a floating trigger (App.tsx), an inline library button, and a compact per-column
  * button pair (Compare Table) — see variant/panelPosition.
  */
@@ -73,7 +70,6 @@ export function AskCounsellorMenu({
   label,
   panelPosition,
   prefilledMessage,
-  subject = DEFAULT_SUBJECT,
   panelTitle = 'Ask a Counsellor',
   tone = 'default',
   triggerTitle,
@@ -84,11 +80,8 @@ export function AskCounsellorMenu({
   photoUrl,
 }: AskCounsellorMenuProps) {
   const [state, setState] = useState<AskCounsellorState>('closed');
-  const [phone, setPhone] = useState('');
-  const [message, setMessage] = useState(prefilledMessage);
   const [highlightApply, setHighlightApply] = useState(false);
-  const phoneId = useId();
-  const messageId = useId();
+  const [freeServicesOpen, setFreeServicesOpen] = useState(false);
   // Once registered the student is matched with a named counsellor: the panel introduces him and every
   // action (WhatsApp, email, ready-to-apply) goes to him personally instead of the general inbox.
   const registered = useAccountCreated();
@@ -124,19 +117,6 @@ export function AskCounsellorMenu({
 
   function close() {
     setState('closed');
-    setPhone('');
-    setMessage(prefilledMessage);
-  }
-
-  function openForm() {
-    setMessage(prefilledMessage);
-    setState('form');
-  }
-
-  function sendMessage() {
-    const body = `Phone: ${phone}\n\n${message}`;
-    window.location.href = mailtoLink(subject, body, personal?.email);
-    setState('sent');
   }
 
   const triggerClassName = `ask-counsellor-menu__trigger ask-counsellor-menu__trigger--${variant}${
@@ -181,23 +161,26 @@ export function AskCounsellorMenu({
               </span>
             </div>
           )}
-          {panelNote && <p className="ask-counsellor-menu__panel-note">{panelNote}</p>}
-
           {state === 'choose' && (
             <>
-              <p className="ask-counsellor-menu__free">Our Services are FREE!</p>
+              <button
+                type="button"
+                className="ask-counsellor-menu__free"
+                onClick={() => setFreeServicesOpen(true)}
+              >
+                See Our Free Services
+              </button>
               <a
-                className="ask-counsellor-menu__option"
+                className="ask-counsellor-menu__option ask-counsellor-menu__option--chat"
                 href={whatsappLink(prefilledMessage, personal?.whatsappNumber)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setState('closed')}
               >
-                💬 WhatsApp Counsellor
+                <WhatsAppIcon size={18} tone="white" />
+                Chat with Counsellor
               </a>
-              <button type="button" className="ask-counsellor-menu__option" onClick={openForm}>
-                ✉️ Drop a Message (Email)
-              </button>
+              {panelNote && <p className="ask-counsellor-menu__panel-note">{panelNote}</p>}
               {onReadyToApplyClick ? (
                 <button
                   type="button"
@@ -225,56 +208,6 @@ export function AskCounsellorMenu({
               {(onReadyToApplyClick || readyToApplyUrl) && <ApplyPartnerBanner />}
             </>
           )}
-
-          {state === 'form' && (
-            <>
-              {personal && (
-                <p className="ask-counsellor-menu__to">
-                  To: {personal.name} ({personal.email})
-                </p>
-              )}
-              <label className="ask-counsellor-menu__label" htmlFor={phoneId}>
-                Your contact number
-              </label>
-              <input
-                id={phoneId}
-                className="ask-counsellor-menu__field"
-                type="tel"
-                value={phone}
-                autoFocus
-                placeholder="e.g. 012-345 6789"
-                onChange={(e) => setPhone(e.target.value)}
-              />
-              <label className="ask-counsellor-menu__label" htmlFor={messageId}>
-                Message
-              </label>
-              <textarea
-                id={messageId}
-                className="ask-counsellor-menu__field ask-counsellor-menu__field--message"
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-              />
-              <div className="ask-counsellor-menu__actions">
-                <button type="button" className="ask-counsellor-menu__back" onClick={() => setState('choose')}>
-                  ← Back
-                </button>
-                <button
-                  type="button"
-                  className="ask-counsellor-menu__send"
-                  disabled={phone.trim().length === 0}
-                  onClick={sendMessage}
-                >
-                  Send Message
-                </button>
-              </div>
-            </>
-          )}
-
-          {state === 'sent' && (
-            <p className="ask-counsellor-menu__sent">
-              Your email app should now be open with a message ready to send to {personal ? personal.name : 'your counsellor'}.
-            </p>
-          )}
         </div>
       )}
 
@@ -298,6 +231,8 @@ export function AskCounsellorMenu({
           label
         )}
       </button>
+      {/* "See Our Free Services" opens the how-it-works pop-up over this box (which stays open, so closing the pop-up lands back on it); in the page body, so no card or panel clips it. */}
+      {freeServicesOpen && createPortal(<FreeServicesModal onClose={() => setFreeServicesOpen(false)} />, document.body)}
     </div>
   );
 }
