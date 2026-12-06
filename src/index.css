@@ -2641,10 +2641,27 @@ button {
   cursor: pointer;
 }
 
-/* The header's own checkbox selects/clears every row in this university at once (see
- * RecommendedPathwaysModal.tsx's toggleGroup) — sized to match the per-row checkboxes below it. */
-.recommended-pathways-modal__university-header input[type='checkbox'] {
-  flex-shrink: 0;
+/* The bar itself: tapping it opens or closes the university's pathways (the checkbox beside it ticks them all). */
+.recommended-pathways-modal__university-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+}
+.recommended-pathways-modal__university-toggle .recommend-uni__chevron {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.recommended-pathways-modal__university-toggle[aria-expanded='true'] .recommend-uni__chevron {
+  transform: rotate(180deg);
 }
 
 .recommended-pathways-modal__university-name {

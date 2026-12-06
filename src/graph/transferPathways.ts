@@ -87,16 +87,15 @@ export const TRANSFER_CATEGORIES: TransferCategoryMeta[] = [
   {
     key: 'guaranteed',
     datasetCategory: 'Guaranteed Transfer',
-    title: 'Guaranteed Overseas Transfer Pathways',
-    description:
-      'Contractual agreement. Study part of your degree in Malaysia, then transfer overseas — the remaining years and final award are guaranteed by the partnership.',
+    title: 'Malaysian Unis with Overseas Pathways',
+    description: 'Study part of your degree in Malaysia, then transfer overseas. Guaranteed by partnership.',
     icon: '✈️',
     hasDestinationStep: true,
   },
   {
     key: 'foreign-award',
     datasetCategory: 'Foreign Award',
-    title: 'Foreign University Award Pathways',
+    title: 'Study in Malaysia, Get Foreign Uni Award',
     description: "3+0 / 4+0 delivered entirely in Malaysia. Earn a foreign university's own degree — no transfer at all.",
     icon: '🏅',
     hasDestinationStep: true,
@@ -104,9 +103,8 @@ export const TRANSFER_CATEGORIES: TransferCategoryMeta[] = [
   {
     key: 'precedent',
     datasetCategory: 'Precedent',
-    title: 'Popular Overseas Uni Transfers',
-    description:
-      'The overseas universities Malaysian students transfer to most, like Melbourne, Warwick and Manchester. Not guaranteed, but many past successes; assessed case by case.',
+    title: 'Popular Overseas Universities',
+    description: 'Where most Malaysian students transfer, like Melbourne, Warwick and Manchester. Not guaranteed.',
     icon: '🌟',
     hasDestinationStep: true,
   },
@@ -185,7 +183,7 @@ export interface OverseasUniversityGroup extends TransferUniversityGroup {
   studentsPlaced: number;
 }
 
-/** Groups routes by the overseas university the student transfers to — the "Popular Overseas Uni Transfers"
+/** Groups routes by the overseas university the student transfers to — the "Popular Overseas Universities"
  * picker leads with where students end up, the Malaysian starting points being the options underneath. Most
  * students placed first, then name. Routes without an overseas stage (Foreign Award) are left out. */
 export function groupTransferRoutesByOverseasUniversity(routes: TransferRouteRecord[]): OverseasUniversityGroup[] {

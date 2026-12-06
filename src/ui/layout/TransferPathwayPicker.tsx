@@ -109,10 +109,10 @@ interface TransferPathwayPickerProps {
 }
 
 /**
- * The Field of Study + destination picker and shortlist for Guaranteed Overseas Transfer / Foreign
- * University Award / Popular Overseas Uni Transfers — the three transfer categories, shared by one
+ * The Field of Study + destination picker and shortlist for Malaysian Unis with Overseas Pathways / Study in Malaysia, Get Foreign Uni Award /
+ * Popular Overseas Universities — the three transfer categories, shared by one
  * parameterized component since they mostly differ in dataset category (see transferPathways.ts's
- * TransferCategoryMeta). Popular Overseas Uni Transfers also leads with a strip of the overseas
+ * TransferCategoryMeta). Popular Overseas Universities also leads with a strip of the overseas
  * universities most Malaysian students transfer to, and groups its results by that overseas
  * university instead of the Malaysian one. Mirrors RecommendedPathwaysModal.tsx's own Field-of-Study-recommendations
  * flow (picker chips → shortlist grouped by university → tick → confirm) so the two feel like one
@@ -124,6 +124,15 @@ export function TransferPathwayPicker({ categoryMeta, index, onApply, onPlaced, 
   const [fieldOfStudy, setFieldOfStudy] = useState<string | null>(null);
   const [destination, setDestination] = useState<'UK' | 'Australia' | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  // Each university's pathways stay tucked away until its bar is tapped, the same as in the field search.
+  const [openGroups, setOpenGroups] = useState<Set<string>>(new Set());
+  const toggleOpen = (id: string) =>
+    setOpenGroups((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
   const byOverseas = categoryMeta.key === 'precedent';
 
   const fieldOptions = useMemo(() => fieldsOfStudyFor(categoryMeta.datasetCategory), [categoryMeta.datasetCategory]);
@@ -139,19 +148,6 @@ export function TransferPathwayPicker({ categoryMeta, index, onApply, onPlaced, 
       const next = new Set(prev);
       if (next.has(id)) next.delete(id);
       else next.add(id);
-      return next;
-    });
-  };
-
-  const toggleGroup = (group: TransferUniversityGroup) => {
-    const groupIds = group.routes.map((r) => r.id);
-    const allSelected = groupIds.every((id) => selectedIds.has(id));
-    setSelectedIds((prev) => {
-      const next = new Set(prev);
-      for (const id of groupIds) {
-        if (allSelected) next.delete(id);
-        else next.add(id);
-      }
       return next;
     });
   };
@@ -237,39 +233,33 @@ export function TransferPathwayPicker({ categoryMeta, index, onApply, onPlaced, 
               {groups.length === 0 && <p className="detail-panel__hint">No ready-made pathways match these filters yet.</p>}
               {groups.map((group) => {
                 const groupIds = group.routes.map((r) => r.id);
-                const allSelected = groupIds.every((id) => selectedIds.has(id));
-                const someSelected = !allSelected && groupIds.some((id) => selectedIds.has(id));
+                const pickedHere = groupIds.filter((id) => selectedIds.has(id)).length;
+                const isOpen = openGroups.has(group.universityId);
                 return (
                   <div key={group.universityId} className="recommended-pathways-modal__university">
-                    <label className="recommended-pathways-modal__university-header">
-                      <input
-                        type="checkbox"
-                        className="tick-checkbox"
-                        checked={allSelected}
-                        ref={(el) => {
-                          if (el) el.indeterminate = someSelected;
-                        }}
-                        onChange={() => toggleGroup(group)}
-                        title={`Select every pathway offered by ${group.university}`}
-                      />
-                      <span className="recommended-pathways-modal__university-name">
-                        <PathwayLogo name={group.university} size="lg" />
-                        <span className="pathway-group__text">
-                          <span>{group.university}</span>
-                          <span className="pathway-group__meta">
-                            {'country' in group ? `${COUNTRY_FLAG[group.country]} ${group.studentsPlaced} Malaysian students have transferred · ` : ''}
-                            {groupSummary(group, index)}
+                    <div className="recommended-pathways-modal__university-header">
+                      <button type="button" className="recommended-pathways-modal__university-toggle" aria-expanded={isOpen} onClick={() => toggleOpen(group.universityId)}>
+                        <span className="recommended-pathways-modal__university-name">
+                          <PathwayLogo name={group.university} size="lg" />
+                          <span className="pathway-group__text">
+                            <span>{group.university}</span>
+                            <span className="pathway-group__meta">
+                              {'country' in group ? `${COUNTRY_FLAG[group.country]} ${group.studentsPlaced} Malaysian students have transferred · ` : ''}
+                              {groupSummary(group, index)}
+                              {pickedHere > 0 && <span className="recommend-uni__picked"> · {pickedHere} ticked</span>}
+                            </span>
                           </span>
                         </span>
-                      </span>
-                      <span className="pathway-group__degrees">
-                        {'country' in group ? 'Start at' : 'Degrees from'}
-                        {[...new Set(group.routes.map((r) => ('country' in group ? r.homeUniversity : awardingUniversityFor(r).name)))].map((name) => (
-                          <PathwayLogo key={name} name={name} size="sm" />
-                        ))}
-                      </span>
-                    </label>
-                    {group.routes.map((route) => {
+                        <span className="pathway-group__degrees">
+                          {'country' in group ? 'Start at' : 'Degrees from'}
+                          {[...new Set(group.routes.map((r) => ('country' in group ? r.homeUniversity : awardingUniversityFor(r).name)))].map((name) => (
+                            <PathwayLogo key={name} name={name} size="sm" />
+                          ))}
+                        </span>
+                        <span className="recommend-uni__chevron" aria-hidden="true">▾</span>
+                      </button>
+                    </div>
+                    {isOpen && group.routes.map((route) => {
                       const estimatedCostMYR = estimateTransferRouteCostMYR(route, index);
                       const awarding = awardingUniversityFor(route);
                       const awardCountry = route.overseasStage?.country ?? route.country;

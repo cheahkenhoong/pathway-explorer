@@ -60,7 +60,7 @@ const transfer = (key: TransferCategoryKey) => TRANSFER_CATEGORIES.find((c) => c
 export const RECOMMEND_CATEGORIES: MenuCategory[] = [
   {
     key: 'fos',
-    title: 'Recommendation by Field of Study',
+    title: 'Uni Recommendation by FOS',
     hint: 'Browse by field, or see the top 10 Malaysian universities for AI, data, computing, accounting and engineering.',
     icon: '🎓',
     options: [

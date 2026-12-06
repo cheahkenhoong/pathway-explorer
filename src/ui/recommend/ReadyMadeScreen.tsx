@@ -85,7 +85,7 @@ export function ReadyMadeScreen({ index, rootGraphNodeId, onBack, onClose, onApp
   const mixesFields = scoped === null || scoped.length > 1;
 
   return (
-    <TopListShell title="Recommendations by Field of Study" onBack={onBack} onClose={onClose}>
+    <TopListShell title="Uni Recommendation by FOS" onBack={onBack} onClose={onClose}>
       <section className="recommend-readymade__block">
         <h3 className="recommend-readymade__heading">Field of study</h3>
         <div className="recommend-chips">

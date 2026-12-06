@@ -1,7 +1,7 @@
 import { TOP_AI_ARTICLE } from './relatedArticles';
 import type { RelatedArticle } from './relatedArticles';
 
-/** One "Top 10 universities in Malaysia for <field>" list in the Recommendation by Field of Study category. */
+/** One "Top 10 universities in Malaysia for <field>" list in the Uni Recommendation by FOS category. */
 export interface TopFieldList {
   /** Menu and screen key. */
   id: string;
