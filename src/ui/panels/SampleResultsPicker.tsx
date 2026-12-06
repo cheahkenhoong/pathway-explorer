@@ -92,7 +92,6 @@ export function SampleResultsPicker({
   }, [levelId, treeNodeId, pathway, index, resultsByLevel, aggregateResultsByLevel]);
 
   const choiceNeeded = rows.length > 1;
-  const [entryMet, setEntryMet] = useState(savedPresetId !== null);
   const [chosenId, setChosenId] = useState<string | null>(() => (savedPresetId === null ? null : (rows.find((r) => r.ids.includes(savedPresetId))?.id ?? null)));
 
   // Tell the box what the finished sample is (or that something is still open).
@@ -100,22 +99,22 @@ export function SampleResultsPicker({
   onPickRef.current = onPick;
   useEffect(() => {
     const row = choiceNeeded ? rows.find((r) => r.id === chosenId) : rows[0];
-    if (!entryMet || !row) return onPickRef.current(null);
+    if (!row) return onPickRef.current(null);
     onPickRef.current({ sample: row.sample, source: { kind: 'sample', presetId: row.id, label: row.label } });
-  }, [entryMet, chosenId, rows, choiceNeeded]);
+  }, [chosenId, rows, choiceNeeded]);
 
   return (
     <div className="sample-picker">
       <p className="sample-picker__intro">
-        No actual or trial results yet? No problem. Just pick any sample results to start with. You can change them, or switch to your real results, any time.
+        No results yet? Pick sample results to start. You can change them any time.
       </p>
 
       <section className="sample-picker__section">
         <h3 className="sample-picker__heading">Meeting Entry Requirements</h3>
-        <label className={`sample-check${entryMet ? ' sample-check--on' : ''}`}>
-          <input type="checkbox" checked={entryMet} onChange={(e) => setEntryMet(e.target.checked)} />
-          <span>I meet the minimum entry requirements for the courses I&apos;m considering, including any subject requirements.</span>
-        </label>
+        <p className="sample-check sample-check--on sample-check--static">
+          <span aria-hidden="true">✓</span>
+          <span>With sample results, the minimum entry requirements, including any subject requirements, are automatically met.</span>
+        </p>
       </section>
 
       <section className="sample-picker__section">
@@ -148,7 +147,7 @@ export function SampleResultsPicker({
           </p>
         )}
       </section>
-      {(!entryMet || (choiceNeeded && !chosenId)) && <p className="sample-picker__hint">Complete both sections to continue.</p>}
+      {choiceNeeded && !chosenId && <p className="sample-picker__hint">Pick your grades to continue.</p>}
     </div>
   );
 }

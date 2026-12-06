@@ -8493,6 +8493,18 @@ a.recommend-article:hover {
   background: var(--accent-bg);
 }
 
+/* A statement, not a choice: no checkbox, a tick mark in its place. */
+.sample-check--static {
+  margin: 0;
+  align-items: center;
+  cursor: default;
+}
+.sample-check--static > span:first-child {
+  flex: none;
+  font-weight: 900;
+  color: var(--accent);
+}
+
 .sample-picker__hint {
   margin: 0;
   font-size: 12px;
