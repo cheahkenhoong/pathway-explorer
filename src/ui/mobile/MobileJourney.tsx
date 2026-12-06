@@ -8,6 +8,7 @@ import { MobileJourneyHeader } from './MobileJourneyHeader';
 import { MobileStageCard } from './MobileStageCard';
 import { RootInstitutionPrompt } from '../graph/RootInstitutionPrompt';
 import { rootInstitutionState } from '../../graph/rootInstitution';
+import type { RecommendTarget } from '../recommend/recommendMenu';
 
 const COUNTRY_LONG = {
   MY: 'Malaysia',
@@ -57,7 +58,7 @@ export function MobileJourney({
   actions: PathwayActions;
   workspace: 'student' | 'counsellor';
   onOpenStartingPoint: () => void;
-  onOpenRecommended: (fieldId?: string) => void;
+  onOpenRecommended: (target?: RecommendTarget) => void;
   onApply: () => void;
 }) {
   const pathway = useWorkingPathway();

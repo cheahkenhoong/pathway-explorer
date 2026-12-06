@@ -12,7 +12,7 @@ const ENTRY_BADGE: Record<'comfortable' | 'just' | 'fail', PathwayBadge> = {
   just: { tone: 'warn', label: 'Just Meets' },
   fail: { tone: 'danger', label: 'Fails' },
 };
-const ROUTES_SHOWN = 3;
+const ROUTES_SHOWN = 10;
 const fieldName = fieldNameFor;
 
 /** 'report' is the personalised Report (generic wording, entry result shown); 'list' is a listicle (programme names, no entry result). */
@@ -43,7 +43,7 @@ export function RouteGroupList({ heading, routes, selected, onToggle, variant = 
 }
 
 /** `showField` names the field of study on the card, for lists that mix fields (the "All" views). */
-export function RouteRow({ route, checked, onToggle, variant = 'report', showField = false }: { route: RankedRoute; checked: boolean; onToggle: () => void; variant?: RouteVariant; showField?: boolean }) {
+export function RouteRow({ route, checked, onToggle, variant = 'report', showField = false, collapsible = true }: { route: RankedRoute; checked: boolean; onToggle: () => void; variant?: RouteVariant; showField?: boolean; collapsible?: boolean }) {
   const c = route.candidate;
   const entry = c.entry;
   const entryNotes = variant === 'report' ? [...(entry.progressionNote ? [entry.progressionNote] : []), ...entry.caveats] : [];
@@ -84,6 +84,7 @@ export function RouteRow({ route, checked, onToggle, variant = 'report', showFie
       }
       checked={checked}
       onToggle={onToggle}
+      collapsible={collapsible}
     />
   );
 }

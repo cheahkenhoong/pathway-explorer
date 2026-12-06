@@ -45,7 +45,7 @@ export function acronymOf(text: string): string {
 }
 
 /** How well one piece of text matches the query tokens: 0 for no match, else higher for a closer match. */
-function scoreText(text: string, query: string, tokens: readonly string[]): number {
+export function scoreText(text: string, query: string, tokens: readonly string[]): number {
   if (text === query) return 100;
   if (text.startsWith(query)) return 80;
   const words = text.split(' ');

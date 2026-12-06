@@ -2,6 +2,8 @@ import type { Dest, RankedRoute, RecommendCandidate, UniInfo } from './recommend
 import { routeStyleOf } from './recommendReportView';
 import type { RouteStyle } from './recommendReportView';
 import { isPopularUni } from '../data/readyMadeMock';
+import { QS_WORLD_LIMITS } from '../data/qsRanking';
+import type { QsWorldLimit } from '../data/qsRanking';
 
 /**
  * The logic behind the field-search results box (ui/recommend/FieldSearchScreen.tsx): routes to one field are first split by HOW they
@@ -15,10 +17,12 @@ export type FieldRouteSort = 'cost' | 'years' | 'popular';
 export const FIELD_STYLE_ORDER: readonly RouteStyle[] = ['local', 'local-predegree', 'local-transfer', 'overseas'];
 
 /** Routes shown on one page. */
-export const FIELD_PAGE_SIZE = 5;
+export const FIELD_PAGE_SIZE = 10;
 
 const toRoute = (candidate: RecommendCandidate): RankedRoute => ({ candidate, conditions: [], priorityMet: [], otherMet: 0 });
 const costOf = (r: RankedRoute) => r.candidate.netMYR ?? r.candidate.grossMYR;
+/** What a route costs the student: after scholarship when there is one, otherwise the gross fee. */
+export const routeCostMYR = costOf;
 
 /** A field's routes split by how they start. Every style is present, possibly empty. */
 export function routesByStyle(candidates: readonly RecommendCandidate[]): Record<RouteStyle, RankedRoute[]> {
@@ -35,6 +39,43 @@ export function countByDest(routes: readonly RankedRoute[]): Record<Dest, number
 }
 
 export const filterByDest = (routes: readonly RankedRoute[], dest: Dest | 'all'): RankedRoute[] => (dest === 'all' ? [...routes] : routes.filter((r) => r.candidate.dest === dest));
+
+/** Total-fee bands for the budget filter (MYR, whole pathway). `max` is exclusive; the last band has no ceiling. */
+export interface BudgetBand {
+  id: string;
+  label: string;
+  min: number;
+  max: number;
+}
+export const BUDGET_BANDS: readonly BudgetBand[] = [
+  { id: 'b1', label: 'Under RM100k', min: 0, max: 100_000 },
+  { id: 'b2', label: 'RM100k – 200k', min: 100_000, max: 200_000 },
+  { id: 'b3', label: 'RM200k – 300k', min: 200_000, max: 300_000 },
+  { id: 'b4', label: 'RM300k – 400k', min: 300_000, max: 400_000 },
+  { id: 'b5', label: 'Over RM400k', min: 400_000, max: Infinity },
+];
+
+/** Keeps the routes whose total fee falls in the band (null = no budget filter). */
+export function filterByBudget(routes: readonly RankedRoute[], band: BudgetBand | null): RankedRoute[] {
+  if (!band) return [...routes];
+  return routes.filter((r) => {
+    const c = costOf(r);
+    return c >= band.min && c < band.max;
+  });
+}
+
+/** The ranking choices: a university's QS World rank must be this number or better. */
+export const RANK_LIMITS = QS_WORLD_LIMITS;
+export type RankLimit = QsWorldLimit;
+
+/** Keeps the routes that end at a university ranked within the QS World top `limit` (unranked universities are left out). null = no ranking filter. */
+export function filterByRank(routes: readonly RankedRoute[], limit: RankLimit | null, uni: Record<string, UniInfo | undefined>): RankedRoute[] {
+  if (limit === null) return [...routes];
+  return routes.filter((r) => {
+    const q = uni[r.candidate.finalUniId]?.qsWorld;
+    return q != null && q <= limit;
+  });
+}
 
 /** What the "Popular" order needs to know about a route's university. */
 export interface PopularityEnv {

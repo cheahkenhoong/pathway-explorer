@@ -1,5 +1,6 @@
-import type { BudgetTier, ConditionKey, Dest, PrefValues } from '../../engines/recommendTypes';
+import type { BudgetTier, ConditionKey, Dest, PrefValues, QsPref } from '../../engines/recommendTypes';
 import { intakeLabel } from '../../data/intake';
+import { qsTopLabel } from '../../data/qsRanking';
 
 export const DEST_LABEL: Record<Dest, string> = { MY: 'Malaysia', AU: 'Australia', UK: 'United Kingdom' };
 
@@ -23,7 +24,7 @@ export const PREF_IS_PROTOTYPE: Partial<Record<ConditionKey, string>> = {
   intake: 'Intake months are typical patterns, not confirmed dates',
 };
 
-const QS_LABEL = { top20: 'Top 20', ranked: 'Ranked', any: '' } as const;
+const qsLabel = (pref: QsPref): string => (pref === 'any' ? '' : pref === 'ranked' ? 'Ranked' : qsTopLabel(Number(pref.slice(3))));
 
 /** A short, human summary of what the student set for a preference. */
 export function prefSummary(key: ConditionKey, p: PrefValues): string {
@@ -45,9 +46,9 @@ export function prefSummary(key: ConditionKey, p: PrefValues): string {
         any: '',
       }[p.campusDistance];
     case 'worldQs':
-      return QS_LABEL[p.worldQs];
+      return qsLabel(p.worldQs);
     case 'subjectQs':
-      return QS_LABEL[p.subjectQs];
+      return qsLabel(p.subjectQs);
     case 'intake':
       return p.intake ? intakeLabel(p.intake) : '';
   }

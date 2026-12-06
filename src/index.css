@@ -1355,8 +1355,8 @@ button {
   left: 0;
   width: 300px;
   /* Tall enough for the pinned Recommended strip plus a good run of options above it. */
-  /* Leaves room for the page above it and the Apply bar below, so the strip is never hidden behind it. */
-  max-height: clamp(340px, calc(100vh - 390px), 640px);
+  /* Tall, so the Start browsing list shows plenty of cards at once; the page scrolls a little further when the window is short. */
+  max-height: clamp(420px, calc(100vh - 250px), 820px);
   display: flex;
   flex-direction: column;
   background: var(--surface);
@@ -15092,4 +15092,328 @@ div.pw-card__main {
   color: #4b2bb8;
   border-color: #c9bfe6;
   font-weight: 800;
+}
+
+/* ---- "Build your path here" by level (StartBrowsing.tsx): country chips, level cards, one-level view ---- */
+.start-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 2px 8px;
+}
+.start-chip {
+  padding: 5px 12px;
+  border: 1.5px solid #cfc3f5;
+  border-radius: 999px;
+  background: var(--surface);
+  color: #3b1fa8;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.start-chip[aria-pressed='true'] {
+  border-color: #6d3bff;
+  background: #6d3bff;
+  color: #fff;
+}
+.start-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.start-level-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.start-level {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.start-level:hover,
+.start-level[aria-expanded='true'] {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.start-level--static {
+  cursor: default;
+}
+.start-level--static:hover {
+  border-color: var(--border);
+  background: var(--surface);
+}
+.start-level--side {
+  border-style: dashed;
+}
+.start-level__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.start-level__name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.start-level__count {
+  font-size: 12px;
+  font-weight: 800;
+  color: #3b1fa8;
+  white-space: nowrap;
+}
+.start-level__desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.start-level__flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.start-flag {
+  padding: 1px 8px;
+  border: 1px solid #cfc3f5;
+  border-radius: 999px;
+  background: #f1ebff;
+  color: #3b1fa8;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.start-level__countries {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 8px;
+}
+.start-level__country {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.start-level__country span:last-child {
+  color: #3b1fa8;
+}
+.start-level__country:hover {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.start-lead {
+  margin: 0 2px 8px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.start-subhead {
+  margin: 10px 2px 2px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.start-scroll {
+  gap: 8px;
+  padding-bottom: 10px;
+}
+
+/* Flags on the "How do you want to get there?" options: Malaysia → the country abroad. */
+.field-option__route {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.15rem;
+  line-height: 1;
+  margin: 2px 0 4px;
+}
+.field-option__arrow {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text-muted, #6b6b7a);
+}
+
+/* A university in the field-search results, closed to one bar and opened in full on tap (UniGroupCard.tsx). */
+.uni-group {
+  margin-bottom: 8px;
+}
+.uni-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #d8cff3;
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-h);
+}
+.uni-bar:hover {
+  border-color: #6d3bff;
+  background: #faf8ff;
+}
+.uni-group--open > .uni-bar {
+  border-color: #6d3bff;
+  background: #f4efff;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.uni-bar__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.uni-bar__name {
+  font-size: 15px;
+  font-weight: 800;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.uni-bar__sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.uni-bar__price {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+  font-size: 14px;
+}
+.uni-bar__price small {
+  font-size: 11px;
+  color: #2f7d91;
+  font-weight: 700;
+}
+.uni-bar__chevron {
+  flex: none;
+  color: #6d3bff;
+  transition: transform 0.2s ease;
+}
+.uni-group--open > .uni-bar .uni-bar__chevron {
+  transform: rotate(180deg);
+}
+.uni-group__body {
+  border: 1.5px solid #6d3bff;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
+  padding: 10px 10px 4px;
+  background: #fff;
+}
+.uni-group__body > .pathway-card {
+  margin-bottom: 10px;
+}
+.uni-group__body .uni-group__ways {
+  margin: 0 0 8px;
+  border-radius: 12px;
+  border: 1.5px solid #d8cff3;
+}
+.uni-group__body .uni-group__toggle {
+  border-top: 0;
+}
+.uni-group__toggle--static {
+  cursor: default;
+}
+.uni-group__toggle--static:hover {
+  background: #ede6ff;
+}
+
+/* A single pathway's bar carries its own tick box, so a list can be ticked without opening every bar. */
+.uni-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.uni-bar-row > .uni-bar {
+  flex: 1;
+  min-width: 0;
+}
+.uni-group--open .uni-bar-row > .uni-bar {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.uni-group--checked > .uni-bar-row > .uni-bar {
+  border-color: #6d3bff;
+  background: #f4efff;
+}
+
+/* Search suggestions in two groups (fields, universities) and the "pick a field at this university" step. */
+.field-search__group {
+  padding: 6px 10px 2px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.field-search__item--uni {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+.uni-fields__who {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.uni-fields__who span {
+  display: flex;
+  flex-direction: column;
+}
+.uni-fields__who small {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.uni-fields__area {
+  margin-top: 10px;
+}
+.uni-fields__area-name {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.uni-fields__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.uni-fields__chip {
+  padding: 7px 12px;
+  border: 1.5px solid #d8cff3;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3b1fa8;
+  cursor: pointer;
+}
+.uni-fields__chip:hover {
+  border-color: #6d3bff;
+  background: #f4efff;
 }

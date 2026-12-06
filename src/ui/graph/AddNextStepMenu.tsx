@@ -1,11 +1,13 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { validNextSteps } from '../../graph/traversal';
 import type { GraphIndex, StepOption } from '../../graph/traversal';
 import type { Country } from '../../types/graph';
 import { fields } from '../../graph/pathwayData';
 import { ukFields } from '../../graph/ukPathwayData';
 import { auFields } from '../../graph/auPathwayData';
-import { GENERIC_PREU_ROUTE_IDS } from '../../graph/generateFieldGraph';
+import { TYPE_BUCKET_LABEL, TYPE_BUCKET_ORDER, startViewKind, typeBucketFor } from '../../graph/stepBuckets';
+import { LevelList, SingleLevel } from './StartBrowsing';
+import type { TypeBucket } from '../../graph/stepBuckets';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { FieldSearchBox } from './FieldSearchBox';
 import { isFieldSearch } from '../../graph/fieldSearch';
@@ -16,6 +18,7 @@ import { buildCourseId } from '../../graph/courses';
 import { transferSpecFor, twinningOptionsFor } from '../../graph/twinningArrangements';
 import type { TransferSpec } from '../../types/pathway';
 import { UniLogo } from '../media/UniLogo';
+import type { RecommendTarget } from '../recommend/recommendMenu';
 
 /** MY ids are bare ('degree-'/'master-'); UK/AU are country-prefixed — independent duplicate of
  * DetailPanel.tsx's own courseLevelForNode (see this codebase's "independent literal copies over
@@ -44,8 +47,6 @@ const FIELD_NAMES_BY_COUNTRY: Record<Country, Record<string, string>> = {
   AU: Object.fromEntries(auFields.map((f) => [f.id, f.name])),
 };
 
-const PREU_ROUTE_ID_SET = new Set(GENERIC_PREU_ROUTE_IDS);
-
 /** Display name for each country a next-step option can lead to — the ONLY place a new country
  * needs a line added when its dataset lands; every group label below is composed from this plus
  * TYPE_BUCKET_LABEL, so adding e.g. `AU: 'Australia'` here is enough for grouping/labelling to
@@ -73,43 +74,6 @@ const COUNTRY_FLAG: Record<Country, string> = {
   AU: '🇦🇺',
 };
 
-/**
- * The "shape" a next step takes, independent of country — grouped up front so a student picks a
- * track (Pre-University / Foundation / Diploma / Certificate / Bachelor's / Master's / PhD)
- * before ever seeing a field-of-study list, per the real-world decision order (spec discussion:
- * "choose Pre-U... or Foundation or Diploma instead of choosing the FOS"). Combined with the
- * option's own `countryDestination` (via stepGroupKey) rather than baked into the bucket itself,
- * so the same 8 buckets serve every country's options — a node's group is never just "Other"
- * with no country context, and no new bucket ids are needed when a new country's data lands.
- */
-type TypeBucket = 'preu' | 'foundation' | 'navitas' | 'diploma' | 'certificate' | 'degree' | 'master' | 'phd' | 'professional' | 'other';
-
-const TYPE_BUCKET_ORDER: TypeBucket[] = [
-  'preu',
-  'foundation',
-  'navitas',
-  'diploma',
-  'certificate',
-  'degree',
-  'master',
-  'phd',
-  'professional',
-  'other',
-];
-
-const TYPE_BUCKET_LABEL: Record<TypeBucket, string> = {
-  preu: 'Pre-University',
-  foundation: 'Foundation',
-  navitas: 'Navitas Pathway Programme',
-  diploma: 'Diploma',
-  certificate: 'Certificate / Vocational',
-  degree: "Bachelor's",
-  master: "Master's",
-  phd: 'PhD',
-  professional: 'Professional Qualification',
-  other: 'Other',
-};
-
 const TYPE_BUCKET_SUBTITLE: Record<TypeBucket, string> = {
   preu: 'STPM, A-Level, IBDP, AUSMAT, SACE, CIMP, MUFY, Matrikulasi',
   foundation: 'Foundation programmes, by field of study',
@@ -122,38 +86,6 @@ const TYPE_BUCKET_SUBTITLE: Record<TypeBucket, string> = {
   professional: 'Standalone professional programmes (e.g. ACCA), run alongside standard academic study',
   other: '',
 };
-
-/** Ids of the ACCA entry-point nodes (see data/seed/fields/acca.ts) — hand-checked literal list,
- * matching this codebase's "independent literal copies over coupling" convention rather than
- * importing acca.ts's node array just to derive ids from it. */
-const PROFESSIONAL_QUALIFICATION_ID_SET = new Set(['acca-direct', 'acca-diploma-entry', 'acca-degree-entry']);
-
-function typeBucketFor(option: StepOption): TypeBucket {
-  const id = option.node.id;
-  if (PREU_ROUTE_ID_SET.has(id)) return 'preu';
-  // Non-MY ids carry a `{country}-` prefix (uk-foundation-year, au-degree-{field}, ...) ahead of
-  // the same shape MY ids already use — strip it (derived from the option's own
-  // countryDestination, not a hardcoded literal) so one set of patterns covers every country,
-  // including ones added after this code was written.
-  const prefix = `${option.node.countryDestination.toLowerCase()}-`;
-  const unprefixed = option.node.countryDestination !== 'MY' && id.startsWith(prefix) ? id.slice(prefix.length) : id;
-  // The Navitas Pathway Programme's entry-level node gets its own top-level group — a sibling
-  // tile next to "Foundation" in the Add Next Step list, not nested inside it (deliberate
-  // positioning choice: it's a distinct, lower-bar alternative route, not just another field
-  // option within the regular Foundation bucket). Checked before the generic 'foundation-'
-  // prefix match below, which would otherwise also catch it. Only the entry node (not the
-  // per-field uk-degree-navitas-{field}/au-degree-navitas-{field} Bachelor's it leads to, which
-  // stays in the regular 'degree' bucket alongside the standard Bachelor's options).
-  if (unprefixed === 'foundation-navitas') return 'navitas';
-  if (unprefixed.startsWith('foundation-')) return 'foundation';
-  if (unprefixed.startsWith('diploma-')) return 'diploma';
-  if (unprefixed === 'certificate-vocational') return 'certificate';
-  if (PROFESSIONAL_QUALIFICATION_ID_SET.has(unprefixed)) return 'professional';
-  if (unprefixed.startsWith('degree-')) return 'degree';
-  if (unprefixed.startsWith('master-')) return 'master';
-  if (unprefixed.startsWith('phd-')) return 'phd';
-  return 'other';
-}
 
 /** `"MY:preu"`, `"UK:degree"`, etc. — a plain composite string rather than a fixed enum, since
  * the set of valid keys grows automatically with COUNTRY_NAME, no new group ids to maintain. */
@@ -214,7 +146,7 @@ interface AddNextStepMenuProps {
   /** When given, a pinned strip at the bottom of the menu offers Recommended Pathways (it stays in view however far the
    * list is scrolled). Left out where it does not apply, such as from Bachelor's level onwards. */
   /** Opens the Recommended Pathways box; with a field id it opens straight on that field's routes (from the search box). */
-  onRecommended?: (fieldId?: string) => void;
+  onRecommended?: (target?: RecommendTarget) => void;
 }
 
 /**
@@ -239,24 +171,39 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
   const searching = onRecommended !== undefined && isFieldSearch(fieldQuery);
   const [countryFilter, setCountryFilter] = useState<Country | null>(null);
   const [groupFilter, setGroupFilter] = useState<string | null>(null);
+  /** "Build your path here" by level: the country chip, the level card opened to show its countries, and a level settled across the chosen countries. */
+  const [levelCountry, setLevelCountry] = useState<Country | 'ALL'>('ALL');
+  const [openLevel, setOpenLevel] = useState<TypeBucket | null>(null);
+  const [levelBucket, setLevelBucket] = useState<TypeBucket | null>(null);
   const [mode, setMode] = useState<'fos' | 'university' | null>(null);
   const [universityId, setUniversityId] = useState<string | null>(null);
   const [coursePickerOption, setCoursePickerOption] = useState<StepOption | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   const groupsPresent = useMemo(() => {
     const present = new Set(options.map(stepGroupKey));
     return GROUP_KEY_ORDER.filter((g) => present.has(g));
   }, [options]);
-  const useGroups = groupsPresent.length > 1;
+  /** How the first screen opens: a list of levels, one level with many programmes, or country first (see graph/stepBuckets.ts). */
+  const startKind = useMemo(() => startViewKind(options), [options]);
+  const useGroups = groupsPresent.length > 1 || startKind === 'single';
   /** Countries the options lead to, in display order: with more than one, the menu asks where to study before anything else. */
   const countriesPresent = useMemo(() => COUNTRY_ORDER.filter((c) => groupsPresent.some((g) => groupCountry(g) === c)), [groupsPresent]);
 
   const groupScoped = useMemo(() => {
-    if (!useGroups || groupFilter === null) return options;
-    return options.filter((o) => stepGroupKey(o) === groupFilter);
-  }, [options, useGroups, groupFilter]);
+    if (useGroups && groupFilter !== null) return options.filter((o) => stepGroupKey(o) === groupFilter);
+    // A level settled from the Start browsing list, across the chosen country (or all of them).
+    // In the one-level view a professional route (ACCA) is not a level of its own: it is listed with that level's fields of study.
+    if (levelBucket !== null) {
+      return options.filter((o) => {
+        const b = typeBucketFor(o);
+        return (b === levelBucket || (startKind === 'single' && b === 'professional')) && (levelCountry === 'ALL' || o.node.countryDestination === levelCountry);
+      });
+    }
+    return options;
+  }, [options, useGroups, groupFilter, levelBucket, levelCountry, startKind]);
 
   const fieldChips = useMemo(() => {
     const namesById = new Map<string, string>();
@@ -264,7 +211,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
       const id = option.node.field;
       if (!id || namesById.has(id)) continue;
       const names = FIELD_NAMES_BY_COUNTRY[option.node.countryDestination];
-      namesById.set(id, names[id] ?? id);
+      namesById.set(id, names[id] ?? (id === 'acca' ? 'ACCA (professional)' : id));
     }
     return Array.from(namesById, ([id, name]) => ({ id, name })).sort((a, b) => a.name.localeCompare(b.name));
   }, [groupScoped]);
@@ -330,10 +277,20 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     setQuery('');
     setCountryFilter(null);
     setGroupFilter(null);
+    setLevelCountry('ALL');
+    setOpenLevel(null);
+    setLevelBucket(null);
     setMode(null);
     setUniversityId(null);
     setCoursePickerOption(null);
   };
+
+  // The menu is tall: when it opens, or its contents change, the page scrolls just far enough to bring all of it above the Apply bar.
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => menuRef.current?.scrollIntoView({ block: 'nearest' }));
+    return () => cancelAnimationFrame(frame);
+  }, [open, openLevel, levelBucket, groupFilter, countryFilter, mode, universityId]);
 
   // A click inside a pop-up opened from this menu (the Recommended Pathways box) is not "outside": the menu stays open under it.
   useClickOutside(containerRef, open, (event) => {
@@ -349,6 +306,9 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     setQuery('');
     setCountryFilter(null);
     setGroupFilter(null);
+    setLevelCountry('ALL');
+    setOpenLevel(null);
+    setLevelBucket(null);
     setMode(null);
     setUniversityId(null);
     requestAnimationFrame(() => inputRef.current?.focus());
@@ -367,8 +327,18 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     requestAnimationFrame(() => inputRef.current?.focus());
   };
 
+  /** From the one-level Start browsing view: the level was tapped, so the next screen asks how to find it (by field or by university). */
+  const openLevelBucket = (bucket: TypeBucket) => {
+    setLevelBucket(bucket);
+    setMode(null);
+    setUniversityId(null);
+    setQuery('');
+  };
+
   const backToGroupPicker = () => {
     setGroupFilter(null);
+    setLevelBucket(null);
+    setOpenLevel(null);
     setMode(null);
     setUniversityId(null);
     setQuery('');
@@ -386,8 +356,10 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
   };
 
   const showFilter = groupScoped.length > 6;
+  /** The list spans several countries (a level browsed across All), so each row carries its flag. */
+  const mixedScope = new Set(groupScoped.map((o) => o.node.countryDestination)).size > 1;
   const activeFieldName = query.trim().toLowerCase();
-  const showGroupPicker = useGroups && groupFilter === null;
+  const showGroupPicker = useGroups && groupFilter === null && levelBucket === null;
   const showCountryPicker = showGroupPicker && countriesPresent.length > 1 && countryFilter === null;
   const hasInstitutionDimension = universityOptions.length > 0;
   const showModePicker = !showGroupPicker && hasInstitutionDimension && mode === null;
@@ -411,19 +383,38 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
         {label}
       </button>
       {open && (
-        <div className={`add-next-step__menu${showUniversityFields ? ' add-next-step__menu--tall' : ''}`}>
+        <div ref={menuRef} className={`add-next-step__menu${showUniversityFields ? ' add-next-step__menu--tall' : ''}`}>
           {onRecommended && (
             <FieldSearchBox
               index={index}
               query={fieldQuery}
               onQueryChange={setFieldQuery}
-              onPick={(fieldId) => {
-                // The Recommended Pathways box opens on this field's routes; the menu stays open under it, as for the strip below.
-                onRecommended(fieldId);
+              onPick={(target) => {
+                // The Recommended Pathways box opens on this field's routes (or the university's fields); the menu stays open under it, as for the strip below.
+                onRecommended(target);
               }}
             />
           )}
-          {searching ? null : showCountryPicker ? (
+          {searching ? null : showGroupPicker && (startKind === 'levels' || startKind === 'single') ? (
+            <>
+              {/* Two clear ways to start: search a field (above), or browse (below). */}
+              {onRecommended && (
+                <>
+                  <div className="add-next-step__or" role="separator">
+                    <span>or</span>
+                  </div>
+                  <h4 className="add-next-step__section-title">Build your path here</h4>
+                </>
+              )}
+              <div className="add-next-step__group-picker start-scroll">
+                {startKind === 'levels' ? (
+                  <LevelList options={options} country={levelCountry} onCountry={(c) => (setLevelCountry(c), setOpenLevel(null))} openLevel={openLevel} onOpenLevel={setOpenLevel} onPickGroup={pickGroup} />
+                ) : (
+                  <SingleLevel options={options} country={levelCountry} onCountry={setLevelCountry} onOpenLevel={openLevelBucket} />
+                )}
+              </div>
+            </>
+          ) : showCountryPicker ? (
             <>
             {/* Two clear ways to start: search a field (above), or browse by destination (below). */}
             {onRecommended && (
@@ -431,7 +422,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
                 <div className="add-next-step__or" role="separator">
                   <span>or</span>
                 </div>
-                <h4 className="add-next-step__section-title">Start browsing here</h4>
+                <h4 className="add-next-step__section-title">Build your path here</h4>
               </>
             )}
             <div className="add-next-step__group-picker">
@@ -481,6 +472,15 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
             </div>
           ) : showModePicker ? (
             <div className="add-next-step__group-picker">
+              {/* A start with a single group (such as CIMP or Matrikulasi) goes straight to how to find it: still two ways to start. */}
+              {onRecommended && !useGroups && (
+                <>
+                  <div className="add-next-step__or" role="separator">
+                    <span>or</span>
+                  </div>
+                  <h4 className="add-next-step__section-title">Build your path here</h4>
+                </>
+              )}
               {useGroups && (
                 <button type="button" className="add-next-step__back" onClick={backToGroupPicker}>
                   ← All types
@@ -564,7 +564,10 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
                       className="add-next-step__option"
                       onClick={() => pick(option)}
                     >
-                      <span className="add-next-step__option-type">{TYPE_LABEL[option.node.type]}</span>
+                      <span className="add-next-step__option-type">
+                        {mixedScope ? `${COUNTRY_FLAG[option.node.countryDestination]} ` : ''}
+                        {TYPE_LABEL[option.node.type]}
+                      </span>
                       <span className="add-next-step__option-name">{option.node.name}</span>
                     </button>
                   ))
@@ -611,6 +614,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
                       <UniLogo name={u.node.name} reserveSpace />
                       <span className="add-next-step__option-text">
                         <span className="add-next-step__option-type">
+                          {mixedScope ? `${COUNTRY_FLAG[u.node.countryDestination]} ` : ''}
                           {u.count} option{u.count === 1 ? '' : 's'}
                         </span>
                         <span className="add-next-step__option-name">{u.node.name}</span>

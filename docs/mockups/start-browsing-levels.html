@@ -1,0 +1,252 @@
+<title>Start Browsing Sketch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: the app's own "Add next stage" menu shown twice side by side (today vs proposed), the proposed one live. */
+:root {
+  --bg: #f6f4f8;
+  --surface: #ffffff;
+  --ink: #16151a;
+  --muted: #6b6775;
+  --line: #e4dfee;
+  --accent: #6d3bff;
+  --accent-ink: #3b1fa8;
+  --accent-soft: #f1ebff;
+  --accent-line: #cfc3f5;
+  --red: #b52436;
+  --good: #0b7a4c;
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15131b; --surface: #1f1c28; --ink: #f1eff6; --muted: #a29eb0; --line: #34303f;
+    --accent: #9b7bff; --accent-ink: #cdbfff; --accent-soft: #2a2442; --accent-line: #4a3f78; --red: #ff7a8a; --good: #4fd29a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15131b; --surface: #1f1c28; --ink: #f1eff6; --muted: #a29eb0; --line: #34303f;
+  --accent: #9b7bff; --accent-ink: #cdbfff; --accent-soft: #2a2442; --accent-line: #4a3f78; --red: #ff7a8a; --good: #4fd29a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 14px; line-height: 1.5;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 28px; }
+h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { margin: 6px 0 0; max-width: 62ch; color: var(--muted); }
+.tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.tabs button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 700; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px; align-items: start; }
+.col { display: grid; gap: 10px; min-width: 0; }
+.col-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.col-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+.tag { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; }
+.tag--old { background: var(--line); color: var(--muted); }
+.tag--new { background: var(--accent); color: #fff; }
+.menu { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(40,30,70,.12); overflow: hidden; max-width: 380px; width: 100%; }
+.find { padding: 12px; background: var(--accent-soft); border-bottom: 1px solid var(--accent-line); }
+.find b { display: block; font-size: 15px; color: var(--accent-ink); margin-bottom: 7px; }
+.find .box { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border: 2px solid var(--accent); border-radius: 12px; background: var(--surface); color: var(--muted); }
+.or { display: flex; align-items: center; gap: 10px; margin: 10px 14px 4px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.browse { padding: 4px 12px 14px; display: grid; gap: 8px; }
+.browse h3 { margin: 4px 2px 0; font-size: 15px; font-weight: 800; }
+.country { display: grid; gap: 2px; text-align: left; width: 100%; padding: 10px 12px; border: 1.5px solid var(--red); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+.country b { color: var(--red); font-size: 15px; }
+.country small { color: var(--muted); font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border: 1.5px solid var(--accent-line); border-radius: 999px; background: var(--surface); color: var(--accent-ink); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.level { width: 100%; text-align: left; display: grid; gap: 6px; padding: 11px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.level:hover, .level[aria-expanded="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.level-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.level-name { font-size: 15px; font-weight: 800; }
+.level-count { font-size: 12px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+.level-desc { color: var(--muted); font-size: 12.5px; }
+.flags { display: flex; gap: 6px; flex-wrap: wrap; }
+.flag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 800; border: 1px solid var(--accent-line); }
+.sub { display: grid; gap: 5px; margin-top: 2px; }
+.subrow { display: flex; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line); font-weight: 700; }
+.subrow span:last-child { color: var(--accent-ink); }
+.empty { padding: 10px 2px; color: var(--muted); }
+.note { margin: 0; font-size: 12.5px; color: var(--muted); max-width: 46ch; }
+.why { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.why div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.why b { display: block; margin-bottom: 4px; }
+.why p { margin: 0; color: var(--muted); font-size: 13px; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Start browsing: levels first or country first?</h1>
+    <p class="lede">The "Add next stage" menu today asks for a country first. The proposal lists the levels first when there is more than one, shows which countries offer each, and keeps country as a filter. When the student's start leaves only one level, the level step disappears and the menu opens on what is left to choose. Try the three starting points, then the chips and cards on the right.</p>
+  </header>
+
+  <div class="tabs" role="group" aria-label="Where the student starts">
+    <button type="button" id="t-spm" aria-pressed="true">After SPM</button>
+    <button type="button" id="t-al" aria-pressed="false">After A-Level or similar</button>
+    <button type="button" id="t-dip" aria-pressed="false">After a Diploma in Business</button>
+  </div>
+
+  <div class="pair">
+    <section class="col" aria-labelledby="h-old">
+      <div class="col-head"><h2 id="h-old">Today</h2><span class="tag tag--old">Country first</span></div>
+      <div class="menu">
+        <div class="find"><b>Find your field of study</b><div class="box">🔍 e.g. coding, doctor, zoology…</div></div>
+        <div class="or">or</div>
+        <div class="browse" id="old"></div>
+      </div>
+      <p class="note" id="old-note"></p>
+    </section>
+
+    <section class="col" aria-labelledby="h-new">
+      <div class="col-head"><h2 id="h-new">Proposed</h2><span class="tag tag--new">Levels first</span></div>
+      <div class="menu">
+        <div class="find"><b>Find your field of study</b><div class="box">🔍 e.g. coding, doctor, zoology…</div></div>
+        <div class="or">or</div>
+        <div class="browse">
+          <h3>Start browsing here</h3>
+          <p class="note" id="new-lead" style="margin:0"></p>
+          <div class="chips" id="filters" role="group" aria-label="Country"></div>
+          <div id="levels" style="display:grid;gap:8px"></div>
+        </div>
+      </div>
+      <p class="note" id="new-note"></p>
+    </section>
+  </div>
+
+  <section class="why" aria-label="What changes">
+    <div><b>Fewer dead ends</b><p>After SPM the UK and Australia hold just Foundation and Navitas, so two of today's three country cards open short lists.</p></div>
+    <div><b>Abroad is visible early</b><p>"Foundation" shows 🇲🇾 🇬🇧 🇦🇺 on one card, so a student who would never open "Study in the UK" sees it is an option.</p></div>
+    <div><b>Country still works</b><p>A student set on one country taps its chip once and every card narrows to it.</p></div>
+    <div><b>No empty step</b><p>When only one level is left (A-Level and similar), the level list is skipped and the student goes straight to choosing the field or the university.</p></div>
+  </section>
+</div>
+
+<script>
+const FLAG = { MY: '🇲🇾', UK: '🇬🇧', AU: '🇦🇺' };
+const NAME = { MY: 'Malaysia', UK: 'United Kingdom', AU: 'Australia' };
+// Real option counts from the app's graph, per level and country.
+const DATA = {
+  spm: {
+    today: [
+      { c: 'MY', n: 60, sub: 'Pre-University · Foundation · Diploma · Certificate / Vocational · Professional' },
+      { c: 'UK', n: 49, sub: 'Foundation · Navitas Pathway Programme' },
+      { c: 'AU', n: 51, sub: 'Foundation · Navitas Pathway Programme' },
+    ],
+    note: 'Two of the three cards open a list of just Foundation and Navitas.',
+    levels: [
+      { name: 'Pre-University', desc: 'Usually 1 to 2 years. Leads to a degree.', by: { MY: 9 } },
+      { name: 'Foundation', desc: 'About 1 year. Leads to a degree.', by: { MY: 34, UK: 48, AU: 50 } },
+      { name: 'Diploma', desc: '2 to 3 years. Work-ready, or top up to a degree.', by: { MY: 15 } },
+      { name: 'Navitas Pathway Programme', desc: 'A lower-bar route into a UK or Australian degree.', by: { UK: 1, AU: 1 } },
+      { name: 'Certificate / Vocational', desc: 'Short, practical study.', by: { MY: 1 } },
+      { name: 'Professional (ACCA)', desc: 'An industry qualification.', by: { MY: 1 } },
+    ],
+  },
+  al: {
+    mode: 'single',
+    today: [
+      { c: 'MY', n: 40, sub: 'Degree · Choose by university' },
+      { c: 'UK', n: 46, sub: 'Degree' },
+      { c: 'AU', n: 48, sub: 'Degree' },
+    ],
+    note: 'Every country offers the same level, so the country step only asks the student to pick where.',
+    lead: "You have finished A-Level, so the next level is a Bachelor's degree. Choose where, then how.",
+    level: { name: "Bachelor's degree", desc: 'Typically 3 to 4 years at a university.', by: { MY: 32, UK: 46, AU: 48 } },
+    ways: [
+      { name: 'By field of study', desc: 'Browse programmes by subject area.', unit: 'programmes' },
+      { name: 'By university', desc: 'Pick an institution first, then its course.' },
+    ],
+    footnote: 'Also applies to STPM, UEC, IB Diploma, AUSMAT, SACE and a Science Foundation. After CIMP, MUFY or Matrikulasi only Malaysia is offered, so the chips are not shown at all.',
+  },
+  dip: {
+    mode: 'dest',
+    today: [
+      { c: 'MY', n: 18, sub: "Bachelor's in Business · Continue at a university" },
+      { c: 'UK', n: 2, sub: "Bachelor's in Business · UK top-up" },
+      { c: 'AU', n: 1, sub: "Bachelor's in Business" },
+    ],
+    note: 'One programme per country, so country-first is already right here. The gain is showing what each country gives.',
+    newNote: 'Same choice as today, but each card now says what that country gives, including the shorter UK top-up.',
+    lead: 'The field is fixed (Business), so the choice is where to finish the degree.',
+    rows: [
+      { c: 'MY', name: "Bachelor's in Business", sub: 'Continue at a Malaysian university (17 to choose from).' },
+      { c: 'UK', name: "Bachelor's in Business", sub: 'Full degree at a UK university.' },
+      { c: 'UK', name: 'UK top-up degree', sub: 'Final year only, for a Diploma holder.', badge: 'Shorter' },
+      { c: 'AU', name: "Bachelor's in Business", sub: 'Full degree at an Australian university.' },
+    ],
+  },
+};
+let start = 'spm', filter = 'ALL', open = null;
+const $ = (id) => document.getElementById(id);
+
+function renderOld() {
+  const d = DATA[start];
+  $('old').innerHTML = '<h3>Start browsing here</h3>' + d.today.map((r) =>
+    `<button type="button" class="country"><b>Study in ${NAME[r.c]} ${FLAG[r.c]}</b><small>${r.sub}</small><small>${r.n} options</small></button>`).join('');
+  $('old-note').textContent = d.note;
+}
+function chipsFor(countries) {
+  $('filters').hidden = countries.length < 2;
+  $('filters').innerHTML = ['ALL', ...countries].map((c) =>
+    `<button type="button" class="chip" data-f="${c}" aria-pressed="${filter === c}">${c === 'ALL' ? 'All' : FLAG[c] + ' ' + c}</button>`).join('');
+}
+function renderNew() {
+  const d = DATA[start];
+  $('new-lead').textContent = d.lead || '';
+  $('new-lead').hidden = !d.lead;
+  if (d.mode === 'single') return renderSingle(d);
+  if (d.mode === 'dest') return renderDest(d);
+  const countries = ['MY', 'UK', 'AU'].filter((c) => d.levels.some((l) => l.by[c]));
+  chipsFor(countries);
+  const shown = d.levels.map((l) => ({ ...l, cs: Object.keys(l.by).filter((c) => filter === 'ALL' || c === filter) })).filter((l) => l.cs.length);
+  $('levels').innerHTML = shown.length ? shown.map((l) => {
+    const total = l.cs.reduce((n, c) => n + l.by[c], 0);
+    const isOpen = open === l.name;
+    const sub = isOpen ? `<div class="sub">${l.cs.map((c) => `<div class="subrow"><span>${FLAG[c]} ${NAME[c]}</span><span>${l.by[c]} options ›</span></div>`).join('')}</div>` : '';
+    return `<button type="button" class="level" data-l="${l.name}" aria-expanded="${isOpen}">
+      <span class="level-top"><span class="level-name">${l.name}</span><span class="level-count">${total} option${total === 1 ? '' : 's'}</span></span>
+      <span class="level-desc">${l.desc}</span>
+      <span class="flags">${l.cs.map((c) => `<span class="flag">${FLAG[c]} ${c}</span>`).join('')}</span>${sub}</button>`;
+  }).join('') : '<p class="empty">Nothing at this level in that country.</p>';
+  $('new-note').textContent = filter === 'ALL' ? 'Tap a card with several countries to see them. A one-country card goes straight to its options.' : `Filtered to ${NAME[filter]}. Tap All to see every country again.`;
+}
+function renderSingle(d) {
+  const countries = Object.keys(d.level.by);
+  chipsFor(countries);
+  const cs = countries.filter((c) => filter === 'ALL' || c === filter);
+  const total = cs.reduce((n, c) => n + d.level.by[c], 0);
+  $('levels').innerHTML = `<div class="level" style="cursor:default">
+      <span class="level-top"><span class="level-name">${d.level.name}</span><span class="level-count">${total} programmes</span></span>
+      <span class="level-desc">${d.level.desc}</span>
+      <span class="flags">${cs.map((c) => `<span class="flag">${FLAG[c]} ${d.level.by[c]}</span>`).join('')}</span></div>
+    <h3 style="margin:6px 2px 0;font-size:13px;color:var(--muted)">Then choose how to find it</h3>` +
+    d.ways.map((w) => `<button type="button" class="level"><span class="level-top"><span class="level-name">${w.name}</span><span class="level-count">›</span></span><span class="level-desc">${w.desc}</span></button>`).join('');
+  $('new-note').textContent = d.footnote;
+}
+function renderDest(d) {
+  $('filters').hidden = true;
+  $('levels').innerHTML = d.rows.map((r) => `<button type="button" class="level"><span class="level-top"><span class="level-name">${FLAG[r.c]} ${r.name}</span>${r.badge ? `<span class="flag">${r.badge}</span>` : ''}</span><span class="level-desc">${r.sub}</span></button>`).join('');
+  $('new-note').textContent = d.newNote || d.note;
+}
+function render() { renderOld(); renderNew(); }
+document.addEventListener('click', (e) => {
+  const f = e.target.closest('[data-f]'); if (f) { filter = f.dataset.f; open = null; return render(); }
+  const l = e.target.closest('[data-l]'); if (l) { open = open === l.dataset.l ? null : l.dataset.l; return render(); }
+});
+function setStart(s) {
+  start = s; filter = 'ALL'; open = null;
+  $('t-spm').setAttribute('aria-pressed', s === 'spm'); $('t-al').setAttribute('aria-pressed', s === 'al'); $('t-dip').setAttribute('aria-pressed', s === 'dip');
+  render();
+}
+$('t-spm').onclick = () => setStart('spm'); $('t-al').onclick = () => setStart('al'); $('t-dip').onclick = () => setStart('dip');
+render();
+</script>

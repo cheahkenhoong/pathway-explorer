@@ -51,6 +51,8 @@ interface Props {
   details?: ReactNode;
   checked: boolean;
   onToggle: () => void;
+  /** Closed to one slim bar until tapped (the default, so lists fit more on a page). False when the card already sits inside an opened bar. */
+  collapsible?: boolean;
 }
 
 const COUNTRY: Record<Dest, { flag: string; name: string }> = {
@@ -132,7 +134,52 @@ function stageSegments(stages: PathwayStageView[]): { label: string; when: strin
  * split bar), the cost, and a few badges. The stage-by-stage breakdown, fees and notes sit behind
  * "Details". The tick and the details toggle are separate controls, so opening details never ticks.
  */
-export function PathwayCard({ degreeFrom, title, stages, totalYears, totalFee, estimated = false, scholarship, badges = [], details, checked, onToggle }: Props) {
+export function PathwayCard({ collapsible = true, ...card }: Props) {
+  const [expanded, setExpanded] = useState(false);
+  const bodyId = useId();
+  if (!collapsible) return <PathwayCardBody {...card} />;
+  const { degreeFrom, title, stages, totalYears, totalFee, estimated = false, scholarship, checked, onToggle } = card;
+  const countries = stages.map((s) => s.country).filter((c, i, all) => all.indexOf(c) === i);
+  const price = scholarship ? scholarship.net : totalFee ? `${estimated ? 'Est. ' : ''}${totalFee}` : 'Fee to be confirmed';
+  return (
+    <div className={`uni-group${expanded ? ' uni-group--open' : ''}${checked ? ' uni-group--checked' : ''}`}>
+      <div className="uni-bar-row">
+      <input type="checkbox" className="tick-checkbox uni-bar__tick" checked={checked} onChange={onToggle} aria-label={`Add ${degreeFrom.name} pathway to my canvas`} />
+      <button type="button" className="uni-bar" aria-expanded={expanded} aria-controls={bodyId} onClick={() => setExpanded(!expanded)}>
+        <PathwayLogo name={degreeFrom.name} size="md" />
+        <span className="uni-bar__main">
+          <span className="uni-bar__name">{degreeFrom.name}</span>
+          <span className="uni-bar__sub">
+            <span className="uni-bar__flags" aria-hidden="true">
+              {countries.map((c, i) => (
+                <span key={c}>
+                  {i > 0 && ' → '}
+                  {COUNTRY[c].flag}
+                </span>
+              ))}
+            </span>{' '}
+            {title} · {formatYears(totalYears)}
+          </span>
+        </span>
+        <span className="uni-bar__price">
+          <strong>{price}</strong>
+          {scholarship && <small>after scholarship</small>}
+        </span>
+        <svg className="uni-group__chevron uni-bar__chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6" />
+        </svg>
+      </button>
+      </div>
+      {expanded && (
+        <div className="uni-group__body" id={bodyId}>
+          <PathwayCardBody {...card} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PathwayCardBody({ degreeFrom, title, stages, totalYears, totalFee, estimated = false, scholarship, badges = [], details, checked, onToggle }: Omit<Props, 'collapsible'>) {
   const [open, setOpen] = useState(false);
   const detailsId = useId();
   const stops = journeyStops(stages);
@@ -173,7 +220,7 @@ export function PathwayCard({ degreeFrom, title, stages, totalYears, totalFee, e
           >
             <span className="pathway-bar__label">{g.label}</span>
             <span className="pathway-bar__when">
-              {g.country !== 'MY' && `${COUNTRY[g.country].flag} `}
+              {`${COUNTRY[g.country].flag} `}
               {g.when}
             </span>
           </span>

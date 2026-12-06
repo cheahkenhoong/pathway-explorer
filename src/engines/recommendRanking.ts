@@ -139,7 +139,7 @@ function qsCondition(
       ? result(key, 'unknown', `No ${label} data on file`, 0, quality)
       : result(key, 'unmet', `Not ranked in ${label}`, 0, quality);
   }
-  const met = pref === 'top20' ? rank <= 20 : true;
+  const met = pref === 'ranked' ? true : rank <= Number(pref.slice(3));
   return result(key, met ? 'met' : 'unmet', `${label} #${rank}`, rankCloseness(rank), quality);
 }
 

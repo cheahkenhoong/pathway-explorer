@@ -40,12 +40,13 @@ import { ADD_COUNSELLOR_PATHWAY_EVENT } from './graph/counsellorPathways';
 import { DELETE_PATHWAY_EVENT } from './graph/deletePathwayEvent';
 import type { DeletePathwayDetail } from './graph/deletePathwayEvent';
 import type { AddCounsellorPathwayDetail } from './graph/counsellorPathways';
+import type { RecommendTarget } from './ui/recommend/recommendMenu';
 
 function PathwayExplorer({
   onSwitchStart,
   workspace,
   recommendedPickerOpen,
-  recommendedFieldId,
+  recommendedTarget,
   onOpenRecommendedPicker,
   onCloseRecommendedPicker,
   pendingAssistantChain,
@@ -63,8 +64,8 @@ function PathwayExplorer({
    * that setting a new root triggers is exactly why this is a prop, not useState here. */
   recommendedPickerOpen: boolean;
   /** The field the student searched for in Add next stage, so the picker opens on its routes (also lives in App(), for the same reason). */
-  recommendedFieldId: string | null;
-  onOpenRecommendedPicker: (fieldId?: string) => void;
+  recommendedTarget: RecommendTarget | null;
+  onOpenRecommendedPicker: (target?: RecommendTarget) => void;
   onCloseRecommendedPicker: () => void;
 }) {
   const pathway = useWorkingPathway();
@@ -314,7 +315,7 @@ function PathwayExplorer({
         <RecommendedPathwaysModal
           index={actions.index}
           rootGraphNodeId={rootGraphNodeId ?? UNSET_ROOT_GRAPH_NODE_ID}
-          initialFieldId={recommendedFieldId}
+          initialTarget={recommendedTarget}
           onChangeStart={() => setStartingPointOpen(true)}
           onApply={(chains) => actions.applyRecommendedPathways(chains)}
           onClose={onCloseRecommendedPicker}
@@ -352,14 +353,14 @@ function App() {
   // is actually visible can ever trigger this, so a single shared flag (not per-workspace) is
   // safe here.
   const [recommendedPickerPending, setRecommendedPickerPending] = useState(false);
-  const [recommendedFieldId, setRecommendedFieldId] = useState<string | null>(null);
-  const openRecommendedPicker = (fieldId?: string) => {
-    setRecommendedFieldId(fieldId ?? null);
+  const [recommendedTarget, setRecommendedTarget] = useState<RecommendTarget | null>(null);
+  const openRecommendedPicker = (target?: RecommendTarget) => {
+    setRecommendedTarget(target ?? null);
     setRecommendedPickerPending(true);
   };
   const closeRecommendedPicker = () => {
     setRecommendedPickerPending(false);
-    setRecommendedFieldId(null);
+    setRecommendedTarget(null);
   };
 
   const studentInitialPathway = useMemo(() => {
@@ -398,7 +399,7 @@ function App() {
                           setStudentRootGraphNodeId(rootId);
                         }}
                         recommendedPickerOpen={recommendedPickerPending}
-                        recommendedFieldId={recommendedFieldId}
+                        recommendedTarget={recommendedTarget}
                         onOpenRecommendedPicker={openRecommendedPicker}
                         onCloseRecommendedPicker={closeRecommendedPicker}
                       />
@@ -413,7 +414,7 @@ function App() {
                         onAssistantChainApplied={() => undefined}
                         onAssistantStartAndApply={() => undefined}
                         recommendedPickerOpen={recommendedPickerPending}
-                        recommendedFieldId={recommendedFieldId}
+                        recommendedTarget={recommendedTarget}
                         onOpenRecommendedPicker={openRecommendedPicker}
                         onCloseRecommendedPicker={closeRecommendedPicker}
                       />

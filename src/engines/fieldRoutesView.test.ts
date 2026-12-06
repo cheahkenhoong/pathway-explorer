@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { graph } from '../data/seed';
 import { buildIndex } from '../graph/traversal';
 import { buildCandidateIndex, degreeProvidersFor } from '../graph/recommendCandidates';
-import { FIELD_PAGE_SIZE, FIELD_STYLE_ORDER, countByDest, filterByDest, groupByUniversity, groupRange, pageWindow, universityCounts, paginate, partnerOf, routesByStyle, sortRoutes, styleEmptyReason } from './fieldRoutesView';
+import { BUDGET_BANDS, RANK_LIMITS, filterByBudget, filterByRank, routeCostMYR, FIELD_PAGE_SIZE, FIELD_STYLE_ORDER, countByDest, filterByDest, groupByUniversity, groupRange, pageWindow, universityCounts, paginate, partnerOf, routesByStyle, sortRoutes, styleEmptyReason } from './fieldRoutesView';
 import { routeStyleOf } from './recommendReportView';
 import { isPopularUni } from '../data/readyMadeMock';
 
@@ -102,12 +102,12 @@ describe('field routes view', () => {
 });
 
 describe('paging', () => {
-  const items = Array.from({ length: 12 }, (_, i) => i + 1);
-  it('shows five a page and says which', () => {
-    expect(FIELD_PAGE_SIZE).toBe(5);
+  const items = Array.from({ length: 25 }, (_, i) => i + 1);
+  it('shows ten a page and says which', () => {
+    expect(FIELD_PAGE_SIZE).toBe(10);
     const p1 = paginate(items, 1);
-    expect(p1).toMatchObject({ items: [1, 2, 3, 4, 5], page: 1, pages: 3, from: 1, to: 5, total: 12 });
-    expect(paginate(items, 3)).toMatchObject({ items: [11, 12], from: 11, to: 12 });
+    expect(p1).toMatchObject({ items: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], page: 1, pages: 3, from: 1, to: 10, total: 25 });
+    expect(paginate(items, 3)).toMatchObject({ items: [21, 22, 23, 24, 25], from: 21, to: 25 });
   });
   it('clamps a page number into range and copes with an empty list', () => {
     expect(paginate(items, 99).page).toBe(3);
@@ -180,5 +180,27 @@ describe('one card per university', () => {
     expect(counts.byDest.MY).toBe(0);
     expect(counts.byDest.UK + counts.byDest.AU).toBe(counts.total);
     expect(counts.total).toBeLessThan(preDegree.length);
+  });
+});
+
+describe('budget and ranking filters', () => {
+  const cands = build('compsci', 'spm');
+  const routes = Object.values(routesByStyle(cands.candidates)).flat();
+
+  it('budget bands cover every route exactly once', () => {
+    const per = BUDGET_BANDS.map((b) => filterByBudget(routes, b));
+    expect(per.reduce((n, r) => n + r.length, 0)).toBe(routes.length);
+    for (const [i, b] of BUDGET_BANDS.entries()) expect(per[i].every((r) => routeCostMYR(r) >= b.min && routeCostMYR(r) < b.max)).toBe(true);
+    expect(filterByBudget(routes, null)).toHaveLength(routes.length);
+  });
+
+  it('ranking keeps only universities inside the QS top N, and top 100 is within top 200', () => {
+    const uni = cands.uni;
+    const t100 = filterByRank(routes, 100, uni);
+    const t300 = filterByRank(routes, 200, uni);
+    expect(t100.length).toBeLessThanOrEqual(t300.length);
+    expect(t300.every((r) => (uni[r.candidate.finalUniId]?.qsWorld ?? Infinity) <= 200)).toBe(true);
+    expect(filterByRank(routes, null, uni)).toHaveLength(routes.length);
+    expect(RANK_LIMITS).toEqual([50, 100, 200, 500]);
   });
 });

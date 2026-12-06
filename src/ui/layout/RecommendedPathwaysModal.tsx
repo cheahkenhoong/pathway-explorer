@@ -6,6 +6,9 @@ import { TransferPathwayPicker } from './TransferPathwayPicker';
 import { QsRankedScreen } from '../recommend/QsRankedScreen';
 import { QsSubjectScreen } from '../recommend/QsSubjectScreen';
 import { FieldSearchScreen } from '../recommend/FieldSearchScreen';
+import { UniFieldsScreen } from '../recommend/UniFieldsScreen';
+import { screenForTarget } from '../recommend/recommendMenu';
+import type { RecommendTarget } from '../recommend/recommendMenu';
 import { ReadyMadeScreen } from '../recommend/ReadyMadeScreen';
 import { TopFieldScreen } from '../recommend/TopFieldScreen';
 import { UniShowcaseScreen } from '../recommend/UniShowcaseScreen';
@@ -53,8 +56,8 @@ interface RecommendedPathwaysModalProps {
    * stays open rather than closing on a no-op. */
   onApply: (chains: ChainStep[][]) => boolean;
   onClose: () => void;
-  /** A field the student searched for in Add next stage: the box opens straight on that field's routes. */
-  initialFieldId?: string | null;
+  /** What the student searched for in Add next stage: a field (its routes), a university (its fields) or both: the box opens straight there. */
+  initialTarget?: RecommendTarget | null;
   /** Opens the starting-point box from the field's routes ("Routes from SPM · Change"). */
   onChangeStart?: () => void;
 }
@@ -70,8 +73,11 @@ type Place = { kind: 'home' } | { kind: 'category'; category: CategoryKey } | { 
  * After a successful add, swaps to a one-time "what to do next" message (see `justAdded` below)
  * instead of just closing, unless the student has previously dismissed it for good.
  */
-export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onClose, initialFieldId = null, onChangeStart }: RecommendedPathwaysModalProps) {
-  const [place, setPlace] = useState<Place>(initialFieldId ? { kind: 'screen', screen: `field:${initialFieldId}`, category: 'fos' } : { kind: 'home' });
+export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onClose, initialTarget = null, onChangeStart }: RecommendedPathwaysModalProps) {
+  const [place, setPlace] = useState<Place>(() => {
+    const screen = initialTarget ? screenForTarget(initialTarget) : null;
+    return screen ? { kind: 'screen', screen, category: 'fos' } : { kind: 'home' };
+  });
   const [justAdded, setJustAdded] = useState(false);
 
   /** Shared by every category's confirm button — checks getHideAddedInfo() so a student who's
@@ -90,8 +96,10 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
   /** Back from a screen: to its category's options, or home when the category only has that one screen. */
   const backFromScreen = () => {
     if (place.kind !== 'screen') return goHome();
-    // A field opened from the search box has no menu behind it: Back returns to the canvas.
-    if (place.screen.startsWith('field:')) return onClose();
+    // A field's routes at a university opened from the search box go back to that university's fields; a field or a university's fields on its
+    // own have no menu behind them: Back returns to the canvas.
+    if (place.screen.startsWith('field:') && place.screen.includes('@')) return setPlace({ kind: 'screen', screen: `uni:${place.screen.split('@')[1]}`, category: 'fos' });
+    if (place.screen.startsWith('field:') || place.screen.startsWith('uni:')) return onClose();
     const cat = categoryOf(place.category);
     setPlace(cat.options.length > 1 ? { kind: 'category', category: cat.key } : { kind: 'home' });
   };
@@ -217,7 +225,14 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
 
   const screen = place.screen;
   if (screen === 'fos-browse') return <ReadyMadeScreen {...common} />;
-  if (screen.startsWith('field:')) return <FieldSearchScreen key={screen} {...common} fieldId={screen.slice(6)} onChangeStart={onChangeStart} />;
+  if (screen.startsWith('field:')) {
+    const [fieldId, uniId] = screen.slice(6).split('@');
+    return <FieldSearchScreen key={screen} {...common} fieldId={fieldId} uniId={uniId} onChangeStart={onChangeStart} />;
+  }
+  if (screen.startsWith('uni:')) {
+    const uniId = screen.slice(4);
+    return <UniFieldsScreen key={screen} {...common} uniId={uniId} onPickField={(fieldId) => setPlace({ kind: 'screen', screen: `field:${fieldId}@${uniId}`, category: 'fos' })} onChangeStart={onChangeStart} />;
+  }
   if (screen === 'qs-subject') return <QsSubjectScreen {...common} />;
   if (screen === 'qs:MY' || screen === 'qs:UK' || screen === 'qs:AU') return <QsRankedScreen key={screen} {...common} dest={screen.slice(3) as 'MY' | 'UK' | 'AU'} topN={10} />;
   if (screen.startsWith('top:')) {

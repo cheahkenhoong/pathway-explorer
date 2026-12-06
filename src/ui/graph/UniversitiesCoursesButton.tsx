@@ -38,6 +38,7 @@ import { OPEN_UNIVERSITIES_COURSES_EVENT, openEntryRequirementPopup } from './sc
 import { CostAnalysisButton } from './CostAnalysisButton';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 import { UniLogo } from '../media/UniLogo';
+import { QS_SUBJECT_LIMITS, QS_SUBJECT_TITLE, QS_WORLD_LIMITS, QS_WORLD_TITLE, qsTopLabel } from '../../data/qsRanking';
 
 /** Field id -> display name, per destination country — independent duplicate of DetailPanel's
  * (now-deleted)/AddNextStepMenu.tsx's/GraphCanvas.tsx's own FIELD_NAMES_BY_COUNTRY (see this
@@ -400,13 +401,14 @@ function InstitutionListControls({
               )}
               {hasQsData && (
                 <label className="institution-controls__field">
-                  QS World Ranking 2026
+                  {QS_WORLD_TITLE}
                   <select value={filters.qsMaxRank ?? ''} onChange={(e) => set('qsMaxRank', e.target.value ? Number(e.target.value) : null)}>
                     <option value="">Any</option>
-                    <option value="50">Top 50</option>
-                    <option value="100">Top 100</option>
-                    <option value="200">Top 200</option>
-                    <option value="500">Top 500</option>
+                    {QS_WORLD_LIMITS.map((n) => (
+                      <option key={n} value={n}>
+                        {qsTopLabel(n)}
+                      </option>
+                    ))}
                   </select>
                 </label>
               )}
@@ -427,12 +429,14 @@ function InstitutionListControls({
               <div className="institution-controls__subject-row">
                 {hasSubjectData && (
                   <label className="institution-controls__field">
-                    Subject ranking (simulated)
+                    {QS_SUBJECT_TITLE}
                     <select value={filters.subjectMaxRank ?? ''} onChange={(e) => set('subjectMaxRank', e.target.value ? Number(e.target.value) : null)}>
                       <option value="">Any</option>
-                      <option value="50">Top 50</option>
-                      <option value="100">Top 100</option>
-                      <option value="200">Top 200</option>
+                      {QS_SUBJECT_LIMITS.map((n) => (
+                        <option key={n} value={n}>
+                          {qsTopLabel(n)}
+                        </option>
+                      ))}
                     </select>
                   </label>
                 )}

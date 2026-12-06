@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { HOME_CITY_OPTIONS, MY_STATES } from '../../data/recommendPlaceholders';
 import { rollingQuarters, intakeLabel } from '../../data/intake';
+import { QS_SUBJECT_LIMITS, QS_WORLD_LIMITS, qsTopLabel } from '../../data/qsRanking';
 import type { DistancePref, PrefValues, QsPref } from '../../engines/recommendTypes';
 import type { RecommendForm } from '../../engines/recommendForm';
 import { needsHome, toggleInList } from '../../engines/recommendForm';
@@ -21,15 +22,17 @@ const DISTANCE_OPTIONS: { value: DistancePref; label: string }[] = [
   { value: 'outOfState', label: 'Out of state' },
 ];
 
-function QsChips({ value, onPick, topLabel }: { value: QsPref; onPick: (v: QsPref) => void; topLabel: string }) {
+function QsChips({ value, onPick, limits }: { value: QsPref; onPick: (v: QsPref) => void; limits: readonly number[] }) {
   return (
     <>
       <Chip active={value === 'any'} onClick={() => onPick('any')}>
         No preference
       </Chip>
-      <Chip active={value === 'top20'} onClick={() => onPick('top20')}>
-        {topLabel}
-      </Chip>
+      {limits.map((n) => (
+        <Chip key={n} active={value === `top${n}`} onClick={() => onPick(`top${n}`)}>
+          {qsTopLabel(n)}
+        </Chip>
+      ))}
       <Chip active={value === 'ranked'} onClick={() => onPick('ranked')} title="Any QS rank counts">
         Any QS rank
       </Chip>
@@ -45,7 +48,6 @@ export function PreferencesSection({ form, now, onChange }: Props) {
   const hasLocalPart = form.dests.includes('MY') || abroad.length > 0;
   const homeState = form.home?.state ?? '';
   const cities = HOME_CITY_OPTIONS.filter((o) => o.state === homeState);
-  const malaysiaOnly = form.dests.length > 0 && form.dests.every((d) => d === 'MY');
   const intakeKey = (q: { year: number; quarter: number }) => `${q.year}-${q.quarter}`;
 
   return (
@@ -133,15 +135,12 @@ export function PreferencesSection({ form, now, onChange }: Props) {
         </>
       )}
 
-      <ChipGroup label="QS world rank" hint="Of the university you graduate from">
-        <QsChips value={p.worldQs} onPick={(v) => set({ worldQs: v })} topLabel="Top 20" />
+      <ChipGroup label="QS World Ranking" hint="Of the university you graduate from">
+        <QsChips value={p.worldQs} onPick={(v) => set({ worldQs: v })} limits={QS_WORLD_LIMITS} />
       </ChipGroup>
-      {p.worldQs === 'top20' && malaysiaOnly && (
-        <p className="recommend-note recommend-note--warn">No Malaysian university is in the QS Top 20.</p>
-      )}
 
-      <ChipGroup label="QS subject rank" badge={PREF_IS_PROTOTYPE.subjectQs}>
-        <QsChips value={p.subjectQs} onPick={(v) => set({ subjectQs: v })} topLabel="Top 20" />
+      <ChipGroup label="QS Subject Ranking" badge={PREF_IS_PROTOTYPE.subjectQs}>
+        <QsChips value={p.subjectQs} onPick={(v) => set({ subjectQs: v })} limits={QS_SUBJECT_LIMITS} />
       </ChipGroup>
 
       <ChipGroup label="Intake" badge={PREF_IS_PROTOTYPE.intake}>

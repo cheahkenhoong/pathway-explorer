@@ -199,7 +199,8 @@ export const CONDITION_KEYS: readonly ConditionKey[] = [
   'intake',
 ];
 
-export type QsPref = 'top20' | 'ranked' | 'any';
+/** A QS ranking preference: no preference, any ranked university, or inside the top N (the ladder is in data/qsRanking.ts; 'top20' from older saved forms still works). */
+export type QsPref = 'any' | 'ranked' | `top${number}`;
 export type DistancePref = 'onCampus' | 'within30' | 'over30SameState' | 'outOfState' | 'any';
 
 export interface IntakeChoice {

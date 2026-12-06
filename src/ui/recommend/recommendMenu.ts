@@ -8,12 +8,27 @@ export type ScreenKey =
   | 'fos-browse'
   | `top:${string}`
   | `field:${string}`
+  | `uni:${string}`
   | TransferCategoryKey
   | `showcase:${string}`
   | 'qs:MY'
   | 'qs:UK'
   | 'qs:AU'
   | 'qs-subject';
+
+/** Where a search asks the Recommended Pathways box to open: a field (its routes), a university (to pick a field there), or both (that field's routes into that university). */
+export interface RecommendTarget {
+  fieldId?: string;
+  uniId?: string;
+}
+
+/** The screen a search target opens: `field:<id>`, `uni:<institution id>`, or `field:<id>@<institution id>`. */
+export function screenForTarget(t: RecommendTarget): ScreenKey | null {
+  if (t.fieldId && t.uniId) return `field:${t.fieldId}@${t.uniId}`;
+  if (t.fieldId) return `field:${t.fieldId}`;
+  if (t.uniId) return `uni:${t.uniId}`;
+  return null;
+}
 
 export type CategoryKey = 'fos' | 'guaranteed' | 'foreign-award' | 'precedent' | 'showcase' | 'ranking';
 
