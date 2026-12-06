@@ -55,6 +55,9 @@ export interface PathwayActions {
   /** Changes a student-built transfer's split, country or university (see graph/store.ts's SET_TRANSFER). */
   updateTransfer: (transferTreeNodeId: string, transfer: TransferSpec) => void;
   removeBranch: (pathwayTreeNodeId: string) => void;
+  /** The ✕ on a stage card: takes the stage and everything after it off. When it is a pathway's first card the pathway is not deleted; it
+   * stays on as an empty new pathway (back to the starting card with "Add next stage"). */
+  removeStage: (pathwayTreeNodeId: string) => void;
   /** Bulk-toggles `minimized` for every node in the root-to-`pathwayTreeNodeId` (a leaf) ancestor
    * chain at once — see types/pathway.ts's `minimized` doc comment. */
   toggleMinimizeChain: (pathwayTreeNodeId: string) => void;
@@ -193,6 +196,13 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
 
   const removeBranch = (pathwayTreeNodeId: string) => {
     dispatch({ type: 'REMOVE_NODE', pathwayTreeNodeId });
+  };
+
+  const removeStage = (pathwayTreeNodeId: string) => {
+    const isFirstStage = pathway.nodes[pathwayTreeNodeId]?.parentId === pathway.rootId;
+    dispatch({ type: 'REMOVE_NODE', pathwayTreeNodeId });
+    // Show the empty pathway (the "new pathway" state) rather than another pathway.
+    if (isFirstStage) dispatch({ type: 'SELECT_PATHWAY', topId: null });
   };
 
   const toggleMinimizeChain = (pathwayTreeNodeId: string) => {
@@ -429,6 +439,7 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     setTwinning,
     updateTransfer,
     removeBranch,
+    removeStage,
     toggleMinimizeChain,
     toggleMinimizeAll,
     selectNode,

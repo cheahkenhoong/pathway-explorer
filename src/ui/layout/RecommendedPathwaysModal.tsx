@@ -158,7 +158,7 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
               <>
                 <div className="recommend-dashboard__toolbar">
                   <button type="button" className="entry-point-selector__back" onClick={goHome}>
-                    ← All categories
+                    ← Back
                   </button>
                 </div>
                 <p className="recommend-menu__intro">

@@ -8,6 +8,7 @@ import type { Pathway } from '../../types/pathway';
 import type { SavedPathwaySnapshot } from '../../types/savedPathway';
 import { formatCost, formatDuration } from '../../utils/format';
 import { ShareMenu } from '../layout/ShareMenu';
+import { PathwayLogo } from '../recommend/PathwayCard';
 
 /** Short eligibility wording for a pathway card (local copy, house convention: independent literal copies). */
 const ELIGIBILITY: Record<EligibilityState, { text: string; tone: 'ok' | 'maybe' | 'no' | 'unknown' }> = {
@@ -108,8 +109,9 @@ export function PathwaysSummary({ pathway, actions, workspace, activeId, pending
             </div>
             {tops.length > 0 && (
               <div className="pw-card__actions">
-                <button type="button" className="pw-card__cancel" onClick={onCancelNew}>
-                  Cancel
+                {/* An empty pathway has nothing to lose, so Delete drops it at once and goes back to the last pathway. */}
+                <button type="button" className="pw-card__delete" title={`Delete ${pendingName}`} aria-label={`Delete ${pendingName}`} onClick={onCancelNew}>
+                  {TRASH}
                 </button>
               </div>
             )}
@@ -133,9 +135,13 @@ function PathwayFacts({ snap }: { snap: SavedPathwaySnapshot }) {
       <ol className="pw-card__route">
         {start && <li className="pw-card__stage pw-card__stage--start">{start.name}</li>}
         {stages.map((s, i) => (
-          <li key={`${s.graphNodeId}-${i}`} className="pw-card__stage">
-            <span className="pw-card__stage-name">{s.name}</span>
-            <span className={`pw-card__uni${s.universityName ? '' : ' pw-card__uni--todo'}`}>{s.universityName ?? 'University not chosen yet'}</span>
+          <li key={`${s.graphNodeId}-${i}`} className="pw-card__stage pw-card__stage--uni">
+            {/* The stage's university crest (a school placeholder until one is chosen), beside its course and university. */}
+            <PathwayLogo name={s.universityName ?? null} size="md" />
+            <span className="pw-card__stage-text">
+              <span className="pw-card__stage-name">{s.name}</span>
+              <span className={`pw-card__uni${s.universityName ? '' : ' pw-card__uni--todo'}`}>{s.universityName ?? 'University not chosen yet'}</span>
+            </span>
           </li>
         ))}
       </ol>

@@ -117,6 +117,7 @@ export function MobileJourney({
                 onPick={(option, institutionId, courseId, twinning) => actions.expand(last.id, option, institutionId, courseId, twinning)}
                 label="Add next stage"
                 onRecommended={lastGraphNode && isBachelorOrBeyond(lastGraphNode.id) ? undefined : onOpenRecommended}
+                showFieldSearch={last === root}
               />
               {last !== root && lastGraphNode && <TransferBuilderSlot treeNode={last} graphNode={lastGraphNode} index={index} actions={actions} />}
             </div>

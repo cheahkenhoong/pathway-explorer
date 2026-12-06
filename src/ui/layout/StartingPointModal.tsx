@@ -139,7 +139,7 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
             {tier === 'secondary' && (
               <>
                 <button type="button" className="entry-point-selector__back" onClick={() => setTier(null)}>
-                  ← All stages
+                  ← Back
                 </button>
                 <div className="entry-point-selector__options">
                   {SECONDARY_QUALIFICATION_IDS.map((id) => (
@@ -154,7 +154,7 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
             {tier === 'preu' && (
               <>
                 <button type="button" className="entry-point-selector__back" onClick={() => setTier(null)}>
-                  ← All stages
+                  ← Back
                 </button>
                 <div className="entry-point-selector__options">
                   {GENERIC_PREU_ROUTE_IDS.map((id) => (
@@ -169,7 +169,7 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
             {tier !== null && FIELD_LEVEL_TIERS.has(tier) && (
               <>
                 <button type="button" className="entry-point-selector__back" onClick={() => setTier(null)}>
-                  ← All stages
+                  ← Back
                 </button>
                 <div className="entry-point-selector__options">
                   {tier === 'foundation' &&

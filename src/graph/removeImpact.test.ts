@@ -11,10 +11,10 @@ function build() {
 }
 
 describe('removeImpact', () => {
-  it('flags a top stage as taking the whole pathway, named, even when it is the only stage', () => {
+  it('treats a top stage like any other: it asks only when later stages go with it', () => {
     const p = build();
-    expect(removeImpact(p, 'top2')).toEqual({ kind: 'pathway', pathwayName: 'Pathway 2' });
-    expect(removeImpact(p, 'top1')).toEqual({ kind: 'pathway', pathwayName: 'Pathway 1' });
+    expect(removeImpact(p, 'top2').kind).toBe('stage');
+    expect(removeImpact(p, 'top1').kind).toBe('later-stages');
   });
   it('flags a middle stage as taking the later stages, and the last stage as only itself', () => {
     let p = build();

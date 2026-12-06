@@ -161,3 +161,9 @@ export function levelSummaries(options: StepOption[], country: Country | 'ALL'):
     return { bucket, byCountry, total: Object.values(byCountry).reduce((n, x) => n + (x ?? 0), 0) };
   });
 }
+
+/** The country the level screens open on: Malaysia when the options lead there, otherwise the first country they do lead to. */
+export function defaultLevelCountry(options: StepOption[]): Country | null {
+  const present = COUNTRY_ORDER_ALL.filter((c) => options.some((o) => o.node.countryDestination === c));
+  return present.includes('MY') ? 'MY' : (present[0] ?? null);
+}

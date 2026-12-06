@@ -326,8 +326,8 @@ export function MobileStageCard({
               <button
                 type="button"
                 className="m-card__close"
-                aria-label={impact.kind === 'pathway' ? `Remove ${impact.pathwayName}` : impact.kind === 'later-stages' ? 'Remove this stage and the ones after it' : 'Remove this stage'}
-                onClick={() => (impact.kind === 'stage' ? actions.removeBranch(treeNodeId) : setConfirmRemove(true))}
+                aria-label={impact.kind === 'later-stages' ? 'Remove this stage and the ones after it' : 'Remove this stage'}
+                onClick={() => (impact.kind === 'stage' ? actions.removeStage(treeNodeId) : setConfirmRemove(true))}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" />
@@ -338,18 +338,14 @@ export function MobileStageCard({
         </div>
         {confirmRemove && (
           <MobileSheet label="Remove this stage" onClose={() => setConfirmRemove(false)}>
-            <div className="m-sheet__title">{impact.kind === 'pathway' ? `Remove ${impact.pathwayName}?` : 'Remove this stage?'}</div>
-            <div className="m-sheet__text">
-              {impact.kind === 'pathway'
-                ? `This takes the whole pathway with it${treeNode.childrenIds.length > 0 ? ', including every stage in it' : ''}. This can't be undone.`
-                : 'The stages after it in this pathway will be removed too.'}
-            </div>
+            <div className="m-sheet__title">Remove this stage?</div>
+            <div className="m-sheet__text">The stages after it in this pathway will be removed too.</div>
             <button
               type="button"
               className="m-btn m-btn--danger"
               onClick={() => {
                 setConfirmRemove(false);
-                actions.removeBranch(treeNodeId);
+                actions.removeStage(treeNodeId);
               }}
             >
               Remove

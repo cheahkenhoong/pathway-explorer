@@ -5,7 +5,7 @@ import type { Country } from '../../types/graph';
 import { fields } from '../../graph/pathwayData';
 import { ukFields } from '../../graph/ukPathwayData';
 import { auFields } from '../../graph/auPathwayData';
-import { TYPE_BUCKET_LABEL, TYPE_BUCKET_ORDER, startViewKind, typeBucketFor } from '../../graph/stepBuckets';
+import { TYPE_BUCKET_LABEL, defaultLevelCountry, TYPE_BUCKET_ORDER, startViewKind, typeBucketFor } from '../../graph/stepBuckets';
 import { LevelList, SingleLevel } from './StartBrowsing';
 import type { TypeBucket } from '../../graph/stepBuckets';
 import { useClickOutside } from '../../hooks/useClickOutside';
@@ -147,6 +147,9 @@ interface AddNextStepMenuProps {
    * list is scrolled). Left out where it does not apply, such as from Bachelor's level onwards. */
   /** Opens the Recommended Pathways box; with a field id it opens straight on that field's routes (from the search box). */
   onRecommended?: (target?: RecommendTarget) => void;
+  /** Show the "search a field or university" box (and the "or / Build your path here" divider under it). Only for the menu right
+   * after the starting point: a search result starts a new pathway, so it would mislead on a later stage that merely adds one. */
+  showFieldSearch?: boolean;
 }
 
 /**
@@ -163,17 +166,18 @@ interface AddNextStepMenuProps {
  * below) — some buckets a mixed-country options array can contain (e.g. a bare 'other'-type step)
  * have no institution dimension at all, so there's nothing to choose "by university" from.
  */
-export function AddNextStepMenu({ options, index, onPick, label = '+ Add next stage', onRecommended }: AddNextStepMenuProps) {
+export function AddNextStepMenu({ options, index, onPick, label = '+ Add next stage', onRecommended, showFieldSearch = false }: AddNextStepMenuProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   /** What the student typed in the "search a field" box at the top (only offered where Recommended Pathways are). */
   const [fieldQuery, setFieldQuery] = useState('');
-  const searching = onRecommended !== undefined && isFieldSearch(fieldQuery);
+  const withSearch = onRecommended !== undefined && showFieldSearch;
+  const searching = withSearch && isFieldSearch(fieldQuery);
   const [countryFilter, setCountryFilter] = useState<Country | null>(null);
   const [groupFilter, setGroupFilter] = useState<string | null>(null);
-  /** "Build your path here" by level: the country chip, the level card opened to show its countries, and a level settled across the chosen countries. */
-  const [levelCountry, setLevelCountry] = useState<Country | 'ALL'>('ALL');
-  const [openLevel, setOpenLevel] = useState<TypeBucket | null>(null);
+  /** "Build your path here" by level: the country the student switched to (null = not yet, so it opens on Malaysia) and a level settled in it. */
+  const [pickedLevelCountry, setPickedLevelCountry] = useState<Country | null>(null);
+  const levelCountry: Country = pickedLevelCountry ?? defaultLevelCountry(options) ?? 'MY';
   const [levelBucket, setLevelBucket] = useState<TypeBucket | null>(null);
   const [mode, setMode] = useState<'fos' | 'university' | null>(null);
   const [universityId, setUniversityId] = useState<string | null>(null);
@@ -199,7 +203,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     if (levelBucket !== null) {
       return options.filter((o) => {
         const b = typeBucketFor(o);
-        return (b === levelBucket || (startKind === 'single' && b === 'professional')) && (levelCountry === 'ALL' || o.node.countryDestination === levelCountry);
+        return (b === levelBucket || (startKind === 'single' && b === 'professional')) && o.node.countryDestination === levelCountry;
       });
     }
     return options;
@@ -277,8 +281,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     setQuery('');
     setCountryFilter(null);
     setGroupFilter(null);
-    setLevelCountry('ALL');
-    setOpenLevel(null);
+    setPickedLevelCountry(null);
     setLevelBucket(null);
     setMode(null);
     setUniversityId(null);
@@ -290,7 +293,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     if (!open) return;
     const frame = requestAnimationFrame(() => menuRef.current?.scrollIntoView({ block: 'nearest' }));
     return () => cancelAnimationFrame(frame);
-  }, [open, openLevel, levelBucket, groupFilter, countryFilter, mode, universityId]);
+  }, [open, levelBucket, groupFilter, countryFilter, mode, universityId]);
 
   // A click inside a pop-up opened from this menu (the Recommended Pathways box) is not "outside": the menu stays open under it.
   useClickOutside(containerRef, open, (event) => {
@@ -306,8 +309,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     setQuery('');
     setCountryFilter(null);
     setGroupFilter(null);
-    setLevelCountry('ALL');
-    setOpenLevel(null);
+    setPickedLevelCountry(null);
     setLevelBucket(null);
     setMode(null);
     setUniversityId(null);
@@ -338,7 +340,6 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
   const backToGroupPicker = () => {
     setGroupFilter(null);
     setLevelBucket(null);
-    setOpenLevel(null);
     setMode(null);
     setUniversityId(null);
     setQuery('');
@@ -384,7 +385,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
       </button>
       {open && (
         <div ref={menuRef} className={`add-next-step__menu${showUniversityFields ? ' add-next-step__menu--tall' : ''}`}>
-          {onRecommended && (
+          {withSearch && (
             <FieldSearchBox
               index={index}
               query={fieldQuery}
@@ -398,7 +399,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
           {searching ? null : showGroupPicker && (startKind === 'levels' || startKind === 'single') ? (
             <>
               {/* Two clear ways to start: search a field (above), or browse (below). */}
-              {onRecommended && (
+              {withSearch && (
                 <>
                   <div className="add-next-step__or" role="separator">
                     <span>or</span>
@@ -408,16 +409,16 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
               )}
               <div className="add-next-step__group-picker start-scroll">
                 {startKind === 'levels' ? (
-                  <LevelList options={options} country={levelCountry} onCountry={(c) => (setLevelCountry(c), setOpenLevel(null))} openLevel={openLevel} onOpenLevel={setOpenLevel} onPickGroup={pickGroup} />
+                  <LevelList options={options} country={levelCountry} onCountry={setPickedLevelCountry} onPickGroup={pickGroup} />
                 ) : (
-                  <SingleLevel options={options} country={levelCountry} onCountry={setLevelCountry} onOpenLevel={openLevelBucket} />
+                  <SingleLevel options={options} country={levelCountry} onCountry={setPickedLevelCountry} onOpenLevel={openLevelBucket} />
                 )}
               </div>
             </>
           ) : showCountryPicker ? (
             <>
             {/* Two clear ways to start: search a field (above), or browse by destination (below). */}
-            {onRecommended && (
+            {withSearch && (
               <>
                 <div className="add-next-step__or" role="separator">
                   <span>or</span>
@@ -448,7 +449,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
             <div className="add-next-step__group-picker">
               {countriesPresent.length > 1 && (
                 <button type="button" className="add-next-step__back" onClick={() => setCountryFilter(null)}>
-                  ← All countries
+                  ← Back
                 </button>
               )}
               {groupsPresent
@@ -473,7 +474,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
           ) : showModePicker ? (
             <div className="add-next-step__group-picker">
               {/* A start with a single group (such as CIMP or Matrikulasi) goes straight to how to find it: still two ways to start. */}
-              {onRecommended && !useGroups && (
+              {withSearch && !useGroups && (
                 <>
                   <div className="add-next-step__or" role="separator">
                     <span>or</span>
@@ -483,7 +484,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
               )}
               {useGroups && (
                 <button type="button" className="add-next-step__back" onClick={backToGroupPicker}>
-                  ← All types
+                  ← Back
                 </button>
               )}
               <button type="button" className="add-next-step__group-card" onClick={() => setMode('fos')}>
@@ -514,7 +515,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
               ) : (
                 useGroups && (
                   <button type="button" className="add-next-step__back" onClick={backToGroupPicker}>
-                    ← All types
+                    ← Back
                   </button>
                 )
               )}

@@ -235,9 +235,7 @@ function PathwayBranch({
       <div className="modal-overlay" onClick={() => setConfirmRemove(false)} {...{ [WALL_GARDEN_EXEMPT_ATTR]: 'true' }}>
         <div className="modal-surface pathway-delete-confirm" role="alertdialog" aria-label="Remove" onClick={(e) => e.stopPropagation()}>
           <p className="pathway-delete-confirm__text">
-            {impact.kind === 'pathway'
-              ? `Delete ${impact.pathwayName}${treeNode.childrenIds.length > 0 ? ' and every stage in it' : ''}: Are you sure?`
-              : 'Remove this stage and the ones after it: Are you sure?'}
+            Remove this stage and the ones after it: Are you sure?
           </p>
           <div className="pathway-delete-confirm__actions">
             <button
@@ -245,7 +243,7 @@ function PathwayBranch({
               className="pathway-delete-confirm__yes"
               onClick={() => {
                 setConfirmRemove(false);
-                actions.removeBranch(treeNodeId);
+                actions.removeStage(treeNodeId);
               }}
             >
               Yes
@@ -275,7 +273,7 @@ function PathwayBranch({
           feeBreakdown={feeBreakdown}
           minimized={treeNode.minimized ?? false}
           onSelect={isRoot ? onOpenStartingPoint : handleCardClick}
-          onRemove={() => (impact.kind === 'stage' ? actions.removeBranch(treeNodeId) : setConfirmRemove(true))}
+          onRemove={() => (impact.kind === 'stage' ? actions.removeStage(treeNodeId) : setConfirmRemove(true))}
         />
         <div ref={setSavingsSlot} className="card-savings-slot" />
         {/* The pathway bar (pathway button, its Discover More buttons, "+ Add Pathway") is drawn in the row under the Apply bar. */}
@@ -399,6 +397,7 @@ function PathwayBranch({
             onPick={(option, institutionId, courseId, twinning) => actions.expand(treeNodeId, option, institutionId, courseId, twinning)}
             label="+ Add next stage"
             onRecommended={isBachelorOrBeyond(graphNode.id) ? undefined : onOpenRecommended}
+            showFieldSearch={isRoot}
           />
         )}
         {!hasChildren && <TransferBuilderSlot treeNode={treeNode} graphNode={graphNode} index={index} actions={actions} />}
