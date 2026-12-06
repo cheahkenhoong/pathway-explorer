@@ -1,9 +1,11 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { RankedRoute } from '../../engines/recommendTypes';
 import { formatYears } from '../../engines/recommendReportView';
 import { groupRange } from '../../engines/fieldRoutesView';
 import type { PartnerGroup, UniGroup } from '../../engines/fieldRoutesView';
 import { formatMYR } from '../../utils/format';
+import { coursesFor, isCourseLevelGraphNodeId } from '../../graph/courses';
+import { fieldNameFor } from '../../graph/fieldCatalog';
 import { UniLogo } from '../media/UniLogo';
 import { PathwayLogo } from './PathwayCard';
 import { RouteRow } from './RouteList';
@@ -24,10 +26,21 @@ interface Props {
  * "Sunway to Sunderland" are one Sunderland bar, not two cards.
  */
 export function UniGroupCard({ group, selected, onToggle }: Props) {
-  const [shownId, setShownId] = useState(group.routes[0].candidate.id);
+  // Opens on the university's own Malaysian campus when it has one (Monash Malaysia for Monash), otherwise on the best route.
+  const homePartner = group.partners.find((p) => p.key === group.homeCampusKey);
+  const [shownId, setShownId] = useState((homePartner?.routes[0] ?? group.routes[0]).candidate.id);
   const [expanded, setExpanded] = useState(false);
   const [moreFor, setMoreFor] = useState<string | null>(null);
   const bodyId = useId();
+  const shownRef = useRef<HTMLDivElement | null>(null);
+  // Tapping another way to get here swaps the route shown above the list; bring that route back into view if the list pushed it off screen.
+  const showWay = (id: string) => {
+    setShownId(id);
+    requestAnimationFrame(() => {
+      const el = shownRef.current;
+      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    });
+  };
   const shown = group.routes.find((r) => r.candidate.id === shownId) ?? group.routes[0];
   const { fromCostMYR, fromYears, afterScholarship } = groupRange(group);
   const institutions = group.partners.filter((p) => p.name !== null).length;
@@ -71,7 +84,10 @@ export function UniGroupCard({ group, selected, onToggle }: Props) {
       </button>
       {expanded && (
         <div className="uni-group__body" id={bodyId}>
-          <RouteRow route={shown} checked={selected.has(shown.candidate.id)} onToggle={() => onToggle(shown)} variant="report" collapsible={false} />
+          <div ref={shownRef} className="uni-group__shown">
+            <RouteRow route={shown} checked={selected.has(shown.candidate.id)} onToggle={() => onToggle(shown)} variant="report" collapsible={false} />
+            <CourseLine route={shown} />
+          </div>
           {ways > 1 && (
             <div className="uni-group__ways">
               <div className="uni-group__toggle uni-group__toggle--static">
@@ -84,7 +100,7 @@ export function UniGroupCard({ group, selected, onToggle }: Props) {
               </div>
               <ul className="uni-group__list">
                 {group.partners.map((p) => (
-                  <PartnerRow key={p.key} partner={p} shownId={shown.candidate.id} bestId={best} moreOpen={moreFor === p.key} onMore={() => setMoreFor(moreFor === p.key ? null : p.key)} onShow={setShownId} />
+                  <PartnerRow key={p.key} partner={p} isHome={p.key === group.homeCampusKey} shownId={shown.candidate.id} bestId={best} moreOpen={moreFor === p.key} onMore={() => setMoreFor(moreFor === p.key ? null : p.key)} onShow={showWay} />
                 ))}
               </ul>
             </div>
@@ -95,7 +111,7 @@ export function UniGroupCard({ group, selected, onToggle }: Props) {
   );
 }
 
-function PartnerRow({ partner, shownId, bestId, moreOpen, onMore, onShow }: { partner: PartnerGroup; shownId: string; bestId: string; moreOpen: boolean; onMore: () => void; onShow: (id: string) => void }) {
+function PartnerRow({ partner, isHome, shownId, bestId, moreOpen, onMore, onShow }: { partner: PartnerGroup; isHome: boolean; shownId: string; bestId: string; moreOpen: boolean; onMore: () => void; onShow: (id: string) => void }) {
   const lead = partner.routes[0];
   const rest = partner.routes.slice(1);
   const here = partner.routes.some((r) => r.candidate.id === shownId);
@@ -108,6 +124,7 @@ function PartnerRow({ partner, shownId, bestId, moreOpen, onMore, onShow }: { pa
         <span className="uni-way__main">
           <span className="uni-way__name">
             {label}
+            {isHome && key === partner.key && <span className="uni-way__best">Own campus</span>}
             {r.candidate.id === bestId && <span className="uni-way__best">Best for this sort</span>}
           </span>
           <span className="uni-way__sub">{sub}</span>
@@ -132,5 +149,29 @@ function PartnerRow({ partner, shownId, bestId, moreOpen, onMore, onShow }: { pa
         </>
       )}
     </li>
+  );
+}
+
+/**
+ * The course this route ends in, and the specialisations the university offers, as information rather than a choice: nothing has to be
+ * picked before adding the pathway (the course is chosen later, in the card's "2. Choose Uni & Course"). Hidden when the route has no
+ * degree stage with a course list.
+ */
+function CourseLine({ route }: { route: RankedRoute }) {
+  const c = route.candidate;
+  const degree = [...c.stages].reverse().find((st) => isCourseLevelGraphNodeId(st.graphNodeId));
+  if (!degree) return null;
+  const options = coursesFor({ fieldId: c.fieldId, fieldDisplayName: fieldNameFor(c.fieldId), level: 'degree', institutionGraphNodeId: degree.providerId, institutionName: degree.providerName, offeringCourseName: degree.courseName ?? null });
+  const specialisations = options.map((o) => o.modifier).filter((m): m is string => m !== null);
+  return (
+    <p className="uni-group__course">
+      <strong>Course:</strong> {options[0].name}
+      {specialisations.length > 0 && (
+        <>
+          {' '}
+          · specialisations you can pick after adding: {specialisations.join(', ')}
+        </>
+      )}
+    </p>
   );
 }

@@ -121,6 +121,18 @@ function offeringEdge(index: GraphIndex, degreeNodeId: string, institutionId: st
   return edge && edge.offeringCostMYR !== undefined && edge.offeringDurationMonths !== undefined ? { cost: edge.offeringCostMYR, months: edge.offeringDurationMonths } : null;
 }
 
+/**
+ * The Malaysian branch campus of an overseas university (Monash University Malaysia for Monash University), or null when it has none.
+ * Read from the branch campuses in the table above, so there is one list of them.
+ */
+export function homeCampusFor(overseasInstitutionId: string): string | null {
+  for (const [myId, set] of Object.entries(TWINNING_PARTNERS)) {
+    if (!set.branch) continue;
+    if (set.uk.some((n) => ukId(n) === overseasInstitutionId) || set.au.some((n) => auId(n) === overseasInstitutionId)) return myId;
+  }
+  return null;
+}
+
 /** Whether this Malaysian university lists this overseas institution as a twinning partner (for any field). */
 export function isTwinningPair(myInstitutionId: string, targetInstitutionId: string): boolean {
   const set = TWINNING_PARTNERS[myInstitutionId];

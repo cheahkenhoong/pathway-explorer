@@ -12344,6 +12344,7 @@ a.recommend-article:hover {
 @media (max-width: 560px) {
   .pathway-card__hero { flex-wrap: wrap; }
   .pathway-card__price { flex-basis: 100%; flex-direction: row; align-items: baseline; gap: 8px; text-align: left; padding-left: 30px; }
+  .pathway-card__headline { flex-basis: 0; min-width: 8rem; }
   .pathway-journey__award { margin-left: 0; }
   .pathway-group__degrees { display: none; }
 }
@@ -15417,3 +15418,25 @@ div.pw-card__main {
   border-color: #6d3bff;
   background: #f4efff;
 }
+
+/* The course line under a university card's route: information only, no choice to make before adding. */
+.uni-group__course {
+  margin: 0 12px 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f4efff;
+  color: #3b3552;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+/* The route shown above a university's list of ways: scrolled back into view when another way is tapped. */
+.uni-group__shown {
+  scroll-margin-top: 8px;
+}
+
+/* Mobile view on a wide window (the phone column): the media query above sees the whole window, so repeat it for the mobile switch. The headline gets the
+   row to itself and the fee sits under it on one line, instead of squeezing "Your degree from…" into a sliver beside a long price. */
+:root[data-view='mobile'] .pathway-card__hero { flex-wrap: wrap; }
+:root[data-view='mobile'] .pathway-card__headline { flex-basis: 0; min-width: 8rem; }
+:root[data-view='mobile'] .pathway-card__price { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding-left: 30px; }

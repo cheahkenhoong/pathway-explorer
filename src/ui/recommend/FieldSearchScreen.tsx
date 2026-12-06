@@ -221,6 +221,7 @@ export function FieldSearchScreen({ fieldId, uniId, index, rootGraphNodeId, onBa
                     ))}
                   </div>
                 )}
+                {!uniId && (
                 <div className="recommend-chips" role="group" aria-label="Budget">
                   <span className="field-filters__label">Budget</span>
                   <Chip active={budget === null} onClick={() => (setBudget(null), setPageNo(1))}>
@@ -234,6 +235,7 @@ export function FieldSearchScreen({ fieldId, uniId, index, rootGraphNodeId, onBa
                     ) : null,
                   )}
                 </div>
+                )}
                 {!uniId && (
                 <div className="recommend-chips" role="group" aria-label="University ranking">
                   <span className="field-filters__label">QS World</span>
@@ -249,6 +251,7 @@ export function FieldSearchScreen({ fieldId, uniId, index, rootGraphNodeId, onBa
                   )}
                 </div>
                 )}
+                {!uniId && (
                 <div className="recommend-chips" role="group" aria-label="Sort by">
                   <span className="field-filters__label">Sort by</span>
                   {SORT_ORDER.map((k) => (
@@ -257,6 +260,7 @@ export function FieldSearchScreen({ fieldId, uniId, index, rootGraphNodeId, onBa
                     </Chip>
                   ))}
                 </div>
+                )}
               </div>
 
               {rank !== null && <p className="field-steps__note">{QS_WORLD_TITLE}. {QS_UNRANKED_NOTE}</p>}

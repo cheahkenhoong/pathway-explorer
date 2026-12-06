@@ -3,6 +3,7 @@ import { routeStyleOf } from './recommendReportView';
 import type { RouteStyle } from './recommendReportView';
 import { isPopularUni } from '../data/readyMadeMock';
 import { QS_WORLD_LIMITS } from '../data/qsRanking';
+import { homeCampusFor } from '../graph/twinningArrangements';
 import type { QsWorldLimit } from '../data/qsRanking';
 
 /**
@@ -160,6 +161,8 @@ export interface UniGroup {
   dest: Dest;
   routes: RankedRoute[];
   partners: PartnerGroup[];
+  /** The key of the university's own Malaysian branch campus among `partners` (shown first and opened by default), or null. */
+  homeCampusKey: string | null;
 }
 
 /** The Malaysian college a route starts at before the overseas degree (Taylor's, Sunway…), or null when it has none. */
@@ -191,7 +194,10 @@ export function groupByUniversity(routes: readonly RankedRoute[], sort: FieldRou
       if (group) group.routes.push(r);
       else partners.set(key, { key, name: p?.name ?? null, routes: [r] });
     }
-    return { uniId, uniName: rs[0].candidate.finalUniName, dest: rs[0].candidate.dest, routes: rs, partners: [...partners.values()] };
+    // An overseas university's own Malaysian branch campus (Monash Malaysia for Monash) comes first, ahead of other colleges.
+    const home = homeCampusFor(uniId);
+    const ordered = [...partners.values()].sort((a, b) => Number(b.key === home) - Number(a.key === home));
+    return { uniId, uniName: rs[0].candidate.finalUniName, dest: rs[0].candidate.dest, routes: rs, partners: ordered, homeCampusKey: home && partners.has(home) ? home : null };
   });
 }
 

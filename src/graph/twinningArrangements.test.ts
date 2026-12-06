@@ -4,8 +4,9 @@ import { buildIndex } from './traversal';
 import { createPathway, pathwayReducer } from './store';
 import { mergeSyntheticTransfers } from './syntheticTransfers';
 import { FIELD_CATALOG } from './fieldCatalog';
-import { TWINNING_PARTNERS, isTwinningPair, officialChildrenToRemove, planTwinningChange, selectedTwinningKey, splitsForPair, transferSpecFor, twinningOptionsFor, twinningSummaryFor } from './twinningArrangements';
+import { TWINNING_PARTNERS, homeCampusFor, isTwinningPair, officialChildrenToRemove, planTwinningChange, selectedTwinningKey, splitsForPair, transferSpecFor, twinningOptionsFor, twinningSummaryFor } from './twinningArrangements';
 import { buildCandidateIndex } from './recommendCandidates';
+import { groupByUniversity } from '../engines/fieldRoutesView';
 import type { TwinningOption } from './twinningArrangements';
 
 const index = buildIndex(graph);
@@ -185,5 +186,24 @@ describe('Find your field of study uses the same arrangements', () => {
     expect(eng.has('2+2')).toBe(true);
     const med = new Set(transfers('medicine').map((c) => `${c.split!.localYears}+${c.split!.abroadYears}`));
     expect([...med].some((l) => l === '2+3' || l === '3+2')).toBe(true);
+  });
+});
+
+describe('home campus of an overseas university', () => {
+  it('finds the Malaysian branch campus of the universities that have one', () => {
+    expect(homeCampusFor('au-inst-monash-university')).toBe('inst-monash');
+    expect(homeCampusFor('uk-inst-university-of-nottingham')).toBe('inst-nottingham');
+    expect(homeCampusFor('uk-inst-university-of-sunderland')).toBeNull();
+  });
+});
+
+describe('a university card puts its own Malaysian campus first', () => {
+  it('lists Monash Malaysia ahead of other colleges for Monash', () => {
+    const ci = buildCandidateIndex({ index, fieldId: 'compsci', rootNodeId: 'spm', resultsByLevel: {} as never, aggregateResultsByLevel: {} as never });
+    const routes = ci.candidates.filter((c) => c.finalUniId === 'au-inst-monash-university').map((candidate) => ({ candidate }) as never);
+    const group = groupByUniversity(routes, 'popular', { uni: ci.uni });
+    expect(group).toHaveLength(1);
+    expect(group[0].homeCampusKey).toBe('inst-monash');
+    expect(group[0].partners[0].key).toBe('inst-monash');
   });
 });
