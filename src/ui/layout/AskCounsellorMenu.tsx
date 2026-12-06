@@ -178,7 +178,8 @@ export function AskCounsellorMenu({
                 onClick={() => setState('closed')}
               >
                 <WhatsAppIcon size={18} tone="white" />
-                Chat with Counsellor
+                {/* Once the student has a named counsellor, the button names them; until then it is the general inbox. */}
+                {personal ? `Chat with ${personal.name}` : 'Chat with Counsellor'}
               </a>
               {panelNote && <p className="ask-counsellor-menu__panel-note">{panelNote}</p>}
               {onReadyToApplyClick ? (
