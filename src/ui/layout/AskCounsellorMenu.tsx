@@ -50,7 +50,7 @@ interface AskCounsellorMenuProps {
   /** Externally forces this popover open, e.g. from the "Your Progress" dropdown's "Ready To
    * Apply" row pointing the student at one canvas card (see GraphCanvas.tsx's
    * useReadyToApplyClaim) — a NEW value (any value > the previous one) re-opens the panel and
-   * briefly shines its own "🎯 Ready To Apply" option, even if the panel was already open or had
+   * briefly shines its own "Ready To Apply" option, even if the panel was already open or had
    * been closed again since the last trigger. 0/undefined never opens anything, so every other
    * caller is unaffected. */
   forceOpenNonce?: number;
@@ -191,7 +191,8 @@ export function AskCounsellorMenu({
                     onReadyToApplyClick();
                   }}
                 >
-                  🎯 Ready To Apply
+                  <span className="ask-counsellor-menu__target" aria-hidden="true">🎯</span>
+                  Ready To Apply
                 </button>
               ) : (
                 readyToApplyUrl && (
@@ -202,7 +203,8 @@ export function AskCounsellorMenu({
                     rel="noopener noreferrer"
                     onClick={() => setState('closed')}
                   >
-                    🎯 Ready To Apply
+                    <span className="ask-counsellor-menu__target" aria-hidden="true">🎯</span>
+                    Ready To Apply
                   </a>
                 )
               )}

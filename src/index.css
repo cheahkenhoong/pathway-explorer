@@ -1976,6 +1976,15 @@ button {
   transition: box-shadow 0.3s ease-out;
 }
 
+.ask-counsellor-menu__option--apply {
+  gap: 12px;
+}
+/* The bullseye: bigger than the words, with room before them. */
+.ask-counsellor-menu__target {
+  font-size: 20px;
+  line-height: 1;
+}
+
 .ask-counsellor-menu__option--apply:hover {
   color: white;
   opacity: 0.9;
