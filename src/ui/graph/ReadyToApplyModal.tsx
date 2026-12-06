@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useWallGarden } from '../../hooks/useWallGarden';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 import { ApplyPartnerBanner } from '../layout/ApplyPartnerBanner';
-import { ApplyJourneyArt } from './ApplyJourneyArt';
+import { PathwayLogo } from '../recommend/PathwayCard';
 import { useWorkingPathway } from '../../graph/store';
 import { resultsBehind } from '../../graph/sampleFlag';
 import { RESULT_TYPE_LABEL } from '../../types/eligibility';
@@ -113,7 +113,6 @@ export function ReadyToApplyModal({ stages, onSubmit, onClose }: ReadyToApplyMod
             ✕
           </button>
         </div>
-        <ApplyJourneyArt />
         <div className="modal-surface__body">
           <p className="detail-panel__hint">Choose the one university course you're ready to submit an application for</p>
           <ApplyPartnerBanner />
@@ -139,7 +138,8 @@ export function ReadyToApplyModal({ stages, onSubmit, onClose }: ReadyToApplyMod
                           disabled={stage.needsDecision || stage.applied}
                           onChange={() => setChosen(stage.treeNodeId)}
                         />
-                        <span>
+                        <PathwayLogo name={stage.needsDecision ? null : stage.universityName} size="md" />
+                        <span className="ready-to-apply-modal__text">
                           <strong>{stage.label}</strong>
                           {stage.needsDecision ? (
                             <span className="ready-to-apply-modal__university ready-to-apply-modal__university--missing">

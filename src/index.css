@@ -5981,7 +5981,7 @@ button {
 
 .ready-to-apply-modal__option {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
   padding: 10px;
   border: 1px solid var(--border);
@@ -6016,6 +6016,12 @@ button {
   color: var(--text-h);
 }
 
+.ready-to-apply-modal__text {
+  min-width: 0;
+}
+.ready-to-apply-modal__option .pathway-logo {
+  flex: none;
+}
 .ready-to-apply-modal__university {
   display: block;
   font-size: 11.5px;
@@ -10900,44 +10906,7 @@ a.recommend-article:hover {
   animation: free-services-in 0.25s ease-out both;
 }
 
-/* Ready To Apply: illustration, livelier header, highlighted ticked rows, bigger Submit and the note under it. */
-.apply-art {
-  display: block;
-  flex: none;
-  width: 100%;
-  height: 130px;
-}
-.apply-art__student {
-  animation: apply-art-walk 0.9s ease-in-out infinite;
-}
-.apply-art__cap {
-  animation: apply-art-toss 3s ease-in-out infinite;
-}
-.apply-art__cap--b { animation-delay: 0.7s; }
-.apply-art__cap--c { animation-delay: 1.4s; }
-.apply-art__confetti {
-  animation: apply-art-twinkle 2.2s ease-in-out infinite;
-}
-@keyframes apply-art-walk {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-@keyframes apply-art-toss {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-9px) rotate(8deg); }
-}
-@keyframes apply-art-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.45; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .apply-art__student,
-  .apply-art__cap,
-  .apply-art__confetti {
-    animation: none;
-  }
-}
-
+/* Ready To Apply: livelier header, highlighted ticked rows, bigger Submit and the note under it. */
 .ready-to-apply-modal {
   overflow: hidden;
 }
