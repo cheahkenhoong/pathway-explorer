@@ -1968,6 +1968,7 @@ button {
  * readyToApply prop), styled as a solid purple fill so it stands out from the other two plain
  * outlined options as the "I'm ready to commit" action. */
 .ask-counsellor-menu__option--apply {
+  justify-content: center;
   border-color: var(--accent);
   background: var(--accent);
   color: white;
