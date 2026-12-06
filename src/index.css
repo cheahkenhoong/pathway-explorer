@@ -3256,7 +3256,7 @@ button {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 7px;
   min-width: 0;
 }
 
@@ -3301,11 +3301,6 @@ button {
   white-space: nowrap;
 }
 
-.saved-pathways-library__row-summary {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
 .saved-pathways-library__row-date {
   font-size: 11px;
   color: var(--text-muted);
@@ -3320,20 +3315,6 @@ button {
   gap: 6px;
   flex-shrink: 0;
   width: 160px;
-}
-
-.saved-pathways-library__delete {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 4px 6px;
-  border-radius: 6px;
-}
-
-.saved-pathways-library__delete:hover {
-  background: rgba(209, 66, 90, 0.12);
-  color: var(--ineligible);
 }
 
 .saved-pathways-library__footer {
@@ -9154,28 +9135,6 @@ a.recommend-article:hover {
   align-items: center;
   justify-content: center;
   line-height: 1;
-}
-
-.saved-pathways-library__steps {
-  margin: 3px 0 2px;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-
-.saved-pathways-library__step {
-  font-size: 12px;
-  color: var(--text);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.saved-pathways-library__step span {
-  color: var(--accent);
-  font-weight: 700;
 }
 
 /* The round white badge popping off a button's top-left corner, like the star on My Student Life. */

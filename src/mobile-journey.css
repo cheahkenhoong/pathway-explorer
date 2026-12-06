@@ -1555,3 +1555,28 @@
   min-height: 44px;
   font-size: 14px;
 }
+
+/* The Compare box's pathway list: the Delete pill sits on its own line under the route (not beside it), so the route keeps the full width. */
+:root[data-view='mobile'] .saved-pathways-library__row {
+  flex-wrap: wrap;
+}
+:root[data-view='mobile'] .saved-pathways-library__row .saved-pathways-library__row-main {
+  flex: 1 1 0;
+  min-width: 0;
+}
+:root[data-view='mobile'] .saved-pathways-library__row .pw-card__actions {
+  order: 3;
+  flex: 1 1 100%;
+  flex-direction: row;
+  justify-content: flex-end;
+  padding: 0;
+}
+:root[data-view='mobile'] .saved-pathways-library__row .pw-card__actions > * {
+  flex: 0 0 auto;
+}
+:root[data-view='mobile'] .saved-pathways-library__row .pw-card__actions .pw-card__delete {
+  width: auto;
+  min-width: 92px;
+  height: 34px;
+  padding: 0 14px;
+}

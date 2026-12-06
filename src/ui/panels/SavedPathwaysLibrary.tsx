@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSavedPathways } from '../../hooks/useSavedPathways';
-import { formatCost, formatDuration } from '../../utils/format';
+import { PathwayDeleteButton, PathwayFacts } from '../graph/PathwaysSummary';
 import { ModalDoneFooter } from '../layout/ModalDoneFooter';
 import { SampleBadgeForSnapshot } from './SampleResultsNote';
 import { DiscoverTitleIcon } from '../graph/DiscoverTitleIcon';
@@ -94,22 +94,8 @@ export function SavedPathwaysLibrary({ onCompare, onClose }: SavedPathwaysLibrar
                       </span>
                       <SampleBadgeForSnapshot snapshot={s} />
                     </div>
-                    <span className="saved-pathways-library__row-summary">
-                      {formatDuration({ minMonths: s.totalDurationMonths.minMonths, maxMonths: s.totalDurationMonths.maxMonths })} ·{' '}
-                      {formatCost(s.totalCostGrossMYR)}
-                    </span>
-                    {/* Each step after the starting qualification: where, and what — long names trail off with … */}
-                    <ul className="saved-pathways-library__steps">
-                      {s.stages.slice(1).map((stage, i) => {
-                        const what = stage.courseName ?? stage.name;
-                        const text = stage.universityName ? `${stage.universityName} - ${what}` : what;
-                        return (
-                          <li key={`${stage.graphNodeId}-${i}`} className="saved-pathways-library__step" title={text}>
-                            <span aria-hidden="true">→</span> {text}
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    {/* The route and totals exactly as the "Your pathways" dropdown shows them: a crest per stage, programme and university. */}
+                    <PathwayFacts snap={s} />
                     <span className="saved-pathways-library__row-date">
                       {s.source ? 'Updates automatically as you change this pathway' : `Added ${new Date(s.savedAt).toLocaleDateString()}`}
                     </span>
@@ -134,18 +120,16 @@ export function SavedPathwaysLibrary({ onCompare, onClose }: SavedPathwaysLibrar
                       </button>
                     </span>
                   ) : (
-                    <button
-                      type="button"
-                      className="saved-pathways-library__delete"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setConfirmId(s.id);
-                      }}
-                      title={s.source ? 'Delete this pathway' : 'Remove this entry'}
-                      aria-label={`Delete ${s.name}`}
-                    >
-                      🗑
-                    </button>
+                    <div className="pw-card__actions" onClick={(e) => e.stopPropagation()}>
+                      <PathwayDeleteButton
+                        name={s.name}
+                        title={s.source ? 'Delete this pathway' : 'Remove this entry'}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setConfirmId(s.id);
+                        }}
+                      />
+                    </div>
                   )}
                 </div>
               ))}

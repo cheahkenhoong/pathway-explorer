@@ -24,6 +24,15 @@ const TRASH = (
     <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5" />
   </svg>
 );
+/** The red "Delete" pill (trash icon and label) used for a pathway in the dropdown and in the Compare box's list. It styles itself inside a
+ * `.pw-card__actions` wrapper. */
+export function PathwayDeleteButton({ name, onClick, title }: { name: string; onClick: (e: React.MouseEvent<HTMLButtonElement>) => void; title?: string }) {
+  return (
+    <button type="button" className="pw-card__delete" title={title ?? `Delete ${name}`} aria-label={`Delete ${name}`} onClick={onClick}>
+      {TRASH}
+    </button>
+  );
+}
 const CHECK = (
   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -88,9 +97,7 @@ export function PathwaysSummary({ pathway, actions, workspace, activeId, pending
               </button>
               <div className="pw-card__actions">
                 <ShareMenu variant="inline" className="share-menu--pathway pw-card__share" shareLabel="pathway" triggerTitle={`Share ${name}`} />
-                <button type="button" className="pw-card__delete" title={`Delete ${name}`} aria-label={`Delete ${name}`} onClick={() => onDelete(id)}>
-                  {TRASH}
-                </button>
+                <PathwayDeleteButton name={name} onClick={() => onDelete(id)} />
               </div>
             </div>
           );
@@ -110,9 +117,7 @@ export function PathwaysSummary({ pathway, actions, workspace, activeId, pending
             {tops.length > 0 && (
               <div className="pw-card__actions">
                 {/* An empty pathway has nothing to lose, so Delete drops it at once and goes back to the last pathway. */}
-                <button type="button" className="pw-card__delete" title={`Delete ${pendingName}`} aria-label={`Delete ${pendingName}`} onClick={onCancelNew}>
-                  {TRASH}
-                </button>
+                <PathwayDeleteButton name={pendingName} onClick={onCancelNew} />
               </div>
             )}
           </div>
@@ -122,9 +127,29 @@ export function PathwaysSummary({ pathway, actions, workspace, activeId, pending
   );
 }
 
-/** The route (start, then each stage with its university) and the pathway's totals. */
-function PathwayFacts({ snap }: { snap: SavedPathwaySnapshot }) {
+/** The route as a timeline: the starting point, then each stage with its university crest, programme and university. */
+function PathwayRoute({ snap }: { snap: SavedPathwaySnapshot }) {
   const [start, ...stages] = snap.stages;
+  return (
+    <ol className="pw-card__route">
+      {start && <li className="pw-card__stage pw-card__stage--start">{start.name}</li>}
+      {stages.map((s, i) => (
+        <li key={`${s.graphNodeId}-${i}`} className="pw-card__stage pw-card__stage--uni">
+          {/* The stage's university crest (a school placeholder until one is chosen), beside its course and university. */}
+          <PathwayLogo name={s.universityName ?? null} size="md" />
+          <span className="pw-card__stage-text">
+            <span className="pw-card__stage-name">{s.name}</span>
+            <span className={`pw-card__uni${s.universityName ? '' : ' pw-card__uni--todo'}`}>{s.universityName ?? 'University not chosen yet'}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** The route (start, then each stage with its university) and the pathway's totals: how a pathway reads in the "Your pathways" dropdown
+ * and in the Compare box's list. */
+export function PathwayFacts({ snap }: { snap: SavedPathwaySnapshot }) {
   const gross = snap.totalCostGrossMYR;
   const scholarships = snap.scholarshipValueMYR;
   const hasScholarships = scholarships.max > 0;
@@ -132,19 +157,7 @@ function PathwayFacts({ snap }: { snap: SavedPathwaySnapshot }) {
   const eligibility = snap.eligibility ? ELIGIBILITY[snap.eligibility] : null;
   return (
     <>
-      <ol className="pw-card__route">
-        {start && <li className="pw-card__stage pw-card__stage--start">{start.name}</li>}
-        {stages.map((s, i) => (
-          <li key={`${s.graphNodeId}-${i}`} className="pw-card__stage pw-card__stage--uni">
-            {/* The stage's university crest (a school placeholder until one is chosen), beside its course and university. */}
-            <PathwayLogo name={s.universityName ?? null} size="md" />
-            <span className="pw-card__stage-text">
-              <span className="pw-card__stage-name">{s.name}</span>
-              <span className={`pw-card__uni${s.universityName ? '' : ' pw-card__uni--todo'}`}>{s.universityName ?? 'University not chosen yet'}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
+      <PathwayRoute snap={snap} />
       <span className="pw-card__facts">
         <span className="pw-card__fact">
           <span className="pw-card__fact-label">Length</span>
