@@ -60,7 +60,8 @@ export function GraphCanvas({ selectedTreeNodeId, actions, workspace, onOpenStar
 
   if (rootGraphNodeId === UNSET_ROOT_GRAPH_NODE_ID) {
     return (
-      <div className="graph-canvas">
+      // The warm backdrop belongs to this landing screen only: choosing a starting point returns the canvas to its plain background.
+      <div className="graph-canvas graph-canvas--landing">
         <h1 className="start-here-title">
           Use Pathway Explorer To Discover and <em className="start-here-title__apply">Apply</em> To Universities Directly
         </h1>

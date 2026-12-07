@@ -2158,14 +2158,6 @@ button {
   justify-content: flex-end;
 }
 
-/* Start Here — the pathway root before a real qualification is chosen (see
- * graph/store.ts's UNSET_ROOT_GRAPH_NODE_ID, StartHereCard.tsx). Sized to match .node-card so
- * the canvas doesn't jump once a real card replaces it. */
-.start-here-card {
-  width: 210px;
-  flex-shrink: 0;
-}
-
 /* Centred headline above the Start Here card, shown only before a starting point is chosen. */
 .start-here-title {
   margin: 0 auto 28px;
@@ -2182,12 +2174,112 @@ button {
   color: var(--topbar-bg);
 }
 
-/* The Start Here card with the Tutorial box stacked under it, shown only before a starting point is chosen. */
+/* The Start Here picture with the Tutorial box stacked under it, shown only before a starting point is chosen. */
 .start-here-column {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  align-items: flex-start;
+  align-items: center;
+  align-self: stretch;
+}
+
+/* ---- Landing screen: a warm red-to-yellow backdrop (Uni Enrol's), a white headline and the student as one big Start Here button. The
+ * colours are fixed rather than themed, since the artwork's white line drawings need the warm ground in either theme. ---- */
+.graph-canvas.graph-canvas--landing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    radial-gradient(100% 75% at 100% 0%, #ffe27d 0%, rgba(255, 178, 90, 0.8) 38%, transparent 72%),
+    linear-gradient(60deg, #96202c 0%, #c4283a 22%, #e63946 45%, #f8744b 66%, #ff9d52 84%, #ffc765 100%);
+}
+.graph-canvas--landing .start-here-title {
+  margin: 0 auto 8px;
+  font-size: clamp(22px, 2.6vw, 30px);
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(110, 10, 25, 0.35);
+}
+.graph-canvas--landing .start-here-title__apply {
+  color: #ffe27d;
+}
+.start-hero {
+  position: relative;
+  display: block;
+  width: var(--hero-w);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  container-type: inline-size;
+}
+/* The picture's width: it fits the screen's height as well as its width. Kept on the column so the tutorial box can be placed against it. */
+.graph-canvas--landing .start-here-column {
+  --hero-w: min(600px, 100%, max(320px, calc((100svh - 290px) * 1.03)));
+}
+/* The tutorial box rides up over the globe, just under the boy's feet: 18% of the picture's width from its bottom edge. */
+.graph-canvas--landing .tutorial-card {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(var(--hero-w) * -0.18 - 14px);
+  box-shadow: 0 8px 22px rgba(90, 10, 25, 0.35);
+}
+.start-hero__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+/* The laptop lid, as fractions of the picture. Its lower edge is left to the opera house line drawing that crosses it. */
+.start-hero__lid {
+  position: absolute;
+  left: 33.9%;
+  top: 38.4%;
+  width: 29.4%;
+  height: 13.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2cqw;
+  text-align: center;
+}
+.start-hero__cta {
+  padding: 1.5cqw 3.2cqw;
+  border-radius: 999px;
+  background: #b52436;
+  color: #fff;
+  font-size: 4.2cqw;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 0.8cqw 2cqw rgba(150, 20, 40, 0.4);
+  animation: start-hero-pulse 2.2s ease-in-out infinite;
+  transition: background 0.15s ease;
+}
+.start-hero__hint {
+  font-size: 2.1cqw;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #5a1620;
+}
+.start-hero:hover .start-hero__cta,
+.start-hero:focus-visible .start-hero__cta {
+  background: #e63946;
+}
+.start-hero:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+@keyframes start-hero-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-hero__cta {
+    animation: none;
+  }
 }
 
 /* Tutorial box: one slim row, "Tutorial / How To Use" on the left and a red play button with the video's length on the right. */
@@ -2476,44 +2568,6 @@ button {
   border: 1px solid var(--ineligible);
   background: var(--ineligible);
   color: #fff;
-}
-
-.start-here-card__button {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-  border: 1.5px dashed var(--accent);
-  border-radius: 10px;
-  background: var(--accent-bg);
-  color: var(--text-h);
-  padding: 28px 14px;
-}
-
-.start-here-card__button:hover {
-  background: var(--accent);
-  color: #fff;
-}
-
-.start-here-card__button:hover .start-here-card__hint {
-  color: #fff;
-  opacity: 0.85;
-}
-
-.start-here-card__icon {
-  font-size: 26px;
-}
-
-.start-here-card__title {
-  font-weight: 700;
-  font-size: 14px;
-}
-
-.start-here-card__hint {
-  font-size: 11.5px;
-  color: var(--text-muted);
 }
 
 /* Starting Point modal */

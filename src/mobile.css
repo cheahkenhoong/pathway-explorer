@@ -231,19 +231,22 @@
 /* ---- Start Here ---- */
 
 :root[data-view='mobile'] .start-here-title {
-  margin: 8px 0 20px;
+  margin: 8px 0 12px;
   font-size: 22px;
-  text-align: left;
 }
 
 :root[data-view='mobile'] .start-here-column,
-:root[data-view='mobile'] .start-here-card,
 :root[data-view='mobile'] .tutorial-card {
   width: 100%;
 }
 
-:root[data-view='mobile'] .start-here-column {
-  align-items: stretch;
+:root[data-view='mobile'] .graph-canvas--landing .start-here-column {
+  --hero-w: 100%;
+}
+
+:root[data-view='mobile'] .graph-canvas--landing .tutorial-card {
+  width: 72%;
+  align-self: center;
 }
 
 /* "Uni, Course, Life" on the Life tab: the story fills the sheet up to its usual height. */
