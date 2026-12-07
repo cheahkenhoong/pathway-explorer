@@ -36,6 +36,9 @@ export function UniGroupCard({ group, selected, onToggle }: Props) {
   // Tapping another way to get here swaps the route shown above the list; bring that route back into view if the list pushed it off screen.
   const showWay = (id: string) => {
     setShownId(id);
+    // The tick follows the choice: switching away from a ticked route ticks the new one instead, so nothing stays ticked out of sight.
+    const next = group.routes.find((r) => r.candidate.id === id);
+    if (next && !selected.has(id) && group.routes.some((r) => selected.has(r.candidate.id))) onToggle(next);
     requestAnimationFrame(() => {
       const el = shownRef.current;
       if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start', behavior: 'smooth' });

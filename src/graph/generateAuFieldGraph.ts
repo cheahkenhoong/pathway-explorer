@@ -11,10 +11,10 @@ import { fees as myFees } from './pathwayData';
 import { auEntryRules, auFees, auFields, auFoundation, auPostgraduate, auUniversities } from './auPathwayData';
 import { FOUNDATION_TRACK_ROUTE_IDS, SCIENCE_ENGINEERING_HEALTH_FIELD_IDS } from './generateFieldGraph';
 
-/** AU's own recognised direct-degree routes (entry_rules.json.direct_degree keys, mapped back to
- * the shared MY qualification node ids) — same route-id set the UK dataset recognises (AU
- * doesn't recognise CIMP/MUFY/Matrikulasi either, per SPEC_Australia.md's routes list). */
-const AU_DIRECT_DEGREE_ROUTE_IDS = ['a_level', 'stpm', 'ibdp', 'uec', 'ausmat', 'sace'];
+/** The qualifications that lead straight into an Australian degree (the shared MY qualification node ids). MUFY (Monash University
+ * Foundation Year) is included at the user's direction: it is accepted by Monash and other Australian universities, though not listed in
+ * SPEC_Australia.md. CIMP and Matrikulasi are not. */
+const AU_DIRECT_DEGREE_ROUTE_IDS = ['a_level', 'stpm', 'ibdp', 'uec', 'ausmat', 'sace', 'mufy'];
 
 /** The secondary qualification ids that feed the AU Foundation Year — same 3-id list as
  * generateUkFieldGraph.ts's identical table (independent literal copy, per house convention of
@@ -284,7 +284,7 @@ export function generateAuFieldGraph(): GeneratedAuGraph {
       });
     }
 
-    // Direct-degree entry from A-Level/STPM/IBDP/UEC/AUSMAT/SACE, and from the AU Foundation Year.
+    // Direct-degree entry from A-Level/STPM/IBDP/UEC/AUSMAT/SACE/MUFY, and from the AU Foundation Year.
     for (const routeId of AU_DIRECT_DEGREE_ROUTE_IDS) {
       edges.push({ id: `e-${routeId}-${degreeId}`, from: routeId, to: degreeId, kind: 'OPTIONAL', validity: 'VALID' });
     }

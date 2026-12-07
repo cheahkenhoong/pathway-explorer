@@ -213,3 +213,18 @@ export function universityCounts(routes: readonly RankedRoute[]): { total: numbe
   for (const r of routes) seen[r.candidate.dest].add(r.candidate.finalUniId);
   return { total: seen.MY.size + seen.UK.size + seen.AU.size, byDest: { MY: seen.MY.size, UK: seen.UK.size, AU: seen.AU.size } };
 }
+
+/**
+ * Ticking a route on the field-search screen. A university card shows one route at a time, so at most one of its routes can be ticked: a tick
+ * left on a route that is no longer on show would be added without the student seeing it. Ticks on other universities (or on the same
+ * university under another way of studying) are left alone.
+ */
+export function toggleOnePerCard(selected: ReadonlyMap<string, RankedRoute>, route: RankedRoute): Map<string, RankedRoute> {
+  const next = new Map(selected);
+  if (next.delete(route.candidate.id)) return next;
+  for (const [id, other] of next) {
+    if (other.candidate.finalUniId === route.candidate.finalUniId && other.candidate.intent === route.candidate.intent) next.delete(id);
+  }
+  next.set(route.candidate.id, route);
+  return next;
+}

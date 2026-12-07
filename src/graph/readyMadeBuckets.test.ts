@@ -134,7 +134,7 @@ describe('mock data helpers', () => {
 
   it('openDestinationsFor reads the progression edges', () => {
     expect(openDestinationsFor(index, 'a_level', 'compsci').sort()).toEqual(['AU', 'MY', 'UK']);
-    expect(openDestinationsFor(index, 'mufy', 'compsci')).toEqual(['MY']);
+    expect(openDestinationsFor(index, 'mufy', 'compsci').sort()).toEqual(['AU', 'MY']);
   });
 
   it('professional routes exist for accounting-type fields only', () => {

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { announcePathwaysPlaced } from '../../graph/pathwaysPlacedEvent';
 import type { GraphIndex } from '../../graph/traversal';
 import type { ChainStep } from '../../graph/recommendedPathways';
 import { TRANSFER_CATEGORIES } from '../../graph/transferPathways';
@@ -84,6 +85,7 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
    * dismissed the message for good just closes straight back to the canvas regardless of which
    * category placed the pathways. */
   const handlePlaced = () => {
+    announcePathwaysPlaced();
     if (getHideAddedInfo()) onClose();
     else setJustAdded(true);
   };

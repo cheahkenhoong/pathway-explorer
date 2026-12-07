@@ -5,7 +5,7 @@ import { degreeProvidersFor, rootKindOf } from '../../graph/recommendCandidates'
 import { fieldNameFor } from '../../graph/fieldCatalog';
 import { shortQualificationName } from '../../graph/qualificationLabel';
 import type { RouteStyle } from '../../engines/recommendReportView';
-import { BUDGET_BANDS, FIELD_STYLE_ORDER, RANK_LIMITS, filterByBudget, filterByDest, filterByRank, groupByUniversity, paginate, routesByStyle, styleEmptyReason, universityCounts } from '../../engines/fieldRoutesView';
+import { BUDGET_BANDS, FIELD_STYLE_ORDER, RANK_LIMITS, filterByBudget, filterByDest, filterByRank, groupByUniversity, paginate, toggleOnePerCard, routesByStyle, styleEmptyReason, universityCounts } from '../../engines/fieldRoutesView';
 import type { BudgetBand, FieldRouteSort, RankLimit } from '../../engines/fieldRoutesView';
 import type { Dest, RankedRoute } from '../../engines/recommendTypes';
 import { DESTS } from '../../engines/recommendTypes';
@@ -114,13 +114,7 @@ export function FieldSearchScreen({ fieldId, uniId, index, rootGraphNodeId, onBa
     setPageNo(n);
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
   };
-  const toggle = (route: RankedRoute) =>
-    setSelected((prev) => {
-      const next = new Map(prev);
-      if (next.has(route.candidate.id)) next.delete(route.candidate.id);
-      else next.set(route.candidate.id, route);
-      return next;
-    });
+  const toggle = (route: RankedRoute) => setSelected((prev) => toggleOnePerCard(prev, route));
   const breakdown = (counts: Record<Dest, number>) =>
     DESTS.filter((d) => counts[d] > 0)
       .map((d) => `${FLAG[d]} ${DEST_LABEL[d]} ${counts[d]}`)

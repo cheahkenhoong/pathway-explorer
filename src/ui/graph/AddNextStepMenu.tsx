@@ -7,6 +7,7 @@ import { ukFields } from '../../graph/ukPathwayData';
 import { auFields } from '../../graph/auPathwayData';
 import { TYPE_BUCKET_LABEL, defaultLevelCountry, TYPE_BUCKET_ORDER, startViewKind, typeBucketFor } from '../../graph/stepBuckets';
 import { LevelList, SingleLevel } from './StartBrowsing';
+import { PATHWAYS_PLACED_EVENT } from '../../graph/pathwaysPlacedEvent';
 import { TopUpCard, TopUpPicker } from './TopUpPicker';
 import { directTopUps, topUpRoutesFrom, topUpUniversities } from '../../graph/ukTopUp';
 import type { TopUpRoute } from '../../graph/ukTopUp';
@@ -297,6 +298,15 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     setUniversityId(null);
     setCoursePickerOption(null);
   };
+
+  // Pathways added from the search box (or Recommended Pathways) go straight to the canvas: this menu does not stay open over it.
+  const closeRef = useRef(closeMenu);
+  closeRef.current = closeMenu;
+  useEffect(() => {
+    const onPlaced = () => closeRef.current();
+    window.addEventListener(PATHWAYS_PLACED_EVENT, onPlaced);
+    return () => window.removeEventListener(PATHWAYS_PLACED_EVENT, onPlaced);
+  }, []);
 
   // The menu is tall: when it opens, or its contents change, the page scrolls just far enough to bring all of it above the Apply bar.
   useEffect(() => {

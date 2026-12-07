@@ -341,9 +341,8 @@ function App() {
   // Set by the "Try Recommended Pathways" strip at the bottom of Add next stage — lives here, above the
   // WorkingPathwayProvider remount that setting a new root triggers, so the Recommended
   // Pathways picker still opens on the FRESH pathway once that remount completes. Both
-  // workspaces stay mounted (see the display:contents/none toggle below), and only whichever one
-  // is actually visible can ever trigger this, so a single shared flag (not per-workspace) is
-  // safe here.
+  // workspaces stay mounted (see the display:contents/none toggle below), so the one flag is
+  // handed only to the workspace on show; otherwise the hidden one opens a second, unseen picker.
   const [recommendedPickerPending, setRecommendedPickerPending] = useState(false);
   const [recommendedTarget, setRecommendedTarget] = useState<RecommendTarget | null>(null);
   const openRecommendedPicker = (target?: RecommendTarget) => {
@@ -390,7 +389,7 @@ function App() {
                           setAssistantChain(chain);
                           setStudentRootGraphNodeId(rootId);
                         }}
-                        recommendedPickerOpen={recommendedPickerPending}
+                        recommendedPickerOpen={recommendedPickerPending && activeWorkspace === 'student'}
                         recommendedTarget={recommendedTarget}
                         onOpenRecommendedPicker={openRecommendedPicker}
                         onCloseRecommendedPicker={closeRecommendedPicker}
@@ -405,7 +404,7 @@ function App() {
                         pendingAssistantChain={null}
                         onAssistantChainApplied={() => undefined}
                         onAssistantStartAndApply={() => undefined}
-                        recommendedPickerOpen={recommendedPickerPending}
+                        recommendedPickerOpen={recommendedPickerPending && activeWorkspace === 'counsellor'}
                         recommendedTarget={recommendedTarget}
                         onOpenRecommendedPicker={openRecommendedPicker}
                         onCloseRecommendedPicker={closeRecommendedPicker}
