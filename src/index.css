@@ -15363,14 +15363,19 @@ div.pw-card__main {
   margin-bottom: 0;
 }
 
-/* "Diploma + UK Top-Up Degree": its card stands out from the plain level cards. */
-.start-level.start-level--topup {
-  border: 1.5px dashed var(--accent);
-  background: var(--accent-bg);
-}
+/* "Diploma + UK Top-Up Degree": the shortcut shown to a student already on a Diploma. */
 .add-next-step__topup-shortcut {
   flex: none;
   display: flex;
   flex-direction: column;
   padding: 2px 4px 8px;
+}
+
+/* The counselling photo (transparent background) closing the "How Our Services Work" box. */
+.free-services__photo {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
 }

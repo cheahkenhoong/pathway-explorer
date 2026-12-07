@@ -10,7 +10,7 @@ export const TOP_UP_NAME = 'Diploma + UK Top-Up Degree';
 /** The card that opens the picker, styled like a level card. */
 export function TopUpCard({ title, description, count, onOpen }: { title: string; description: string; count: string; onOpen: () => void }) {
   return (
-    <button type="button" className="start-level start-level--topup" onClick={onOpen}>
+    <button type="button" className="start-level" onClick={onOpen}>
       <span className="start-level__top">
         <span className="start-level__name">{title}</span>
         <span className="start-level__count">{count}</span>

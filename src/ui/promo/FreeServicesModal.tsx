@@ -72,6 +72,14 @@ export function FreeServicesModal({ onClose }: { onClose: () => void }) {
               </li>
             ))}
           </ol>
+          <img
+            className="free-services__photo"
+            src={`${import.meta.env.BASE_URL}promo/free-services-counselling.webp`}
+            alt="A Uni Enrol counsellor going through options on a laptop with a student"
+            width={773}
+            height={479}
+            loading="lazy"
+          />
         </div>
 
         <ModalDoneFooter onClose={onClose} className="free-services__footer">
