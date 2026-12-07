@@ -15362,3 +15362,15 @@ div.pw-card__main {
 .compare-table__back {
   margin-bottom: 0;
 }
+
+/* "Diploma + UK Top-Up Degree": its card stands out from the plain level cards. */
+.start-level.start-level--topup {
+  border: 1.5px dashed var(--accent);
+  background: var(--accent-bg);
+}
+.add-next-step__topup-shortcut {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 4px 8px;
+}

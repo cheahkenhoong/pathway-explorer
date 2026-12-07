@@ -1,4 +1,6 @@
+import { Fragment } from 'react';
 import type { Country } from '../../types/graph';
+import { TOP_UP_NAME, TopUpCard } from './TopUpPicker';
 import type { StepOption } from '../../graph/traversal';
 import { COUNTRY_ORDER_ALL, TYPE_BUCKET_BLURB, TYPE_BUCKET_LABEL, levelSummaries } from '../../graph/stepBuckets';
 import type { TypeBucket } from '../../graph/stepBuckets';
@@ -30,6 +32,9 @@ interface LevelListProps {
   onCountry: (c: Country) => void;
   /** A level and country were settled: `${country}:${bucket}`, the same group key the rest of the menu uses. */
   onPickGroup: (groupKey: string) => void;
+  /** "Diploma + UK Top-Up Degree": offered when some Diploma here leads to a UK final year. Shown under the Diploma card in Malaysia, and
+   * after the UK's own levels. */
+  topUp?: { fields: number; onOpen: () => void };
 }
 
 /**
@@ -37,22 +42,30 @@ interface LevelListProps {
  * level with a plain line and how many options it has in the chosen country. The chips switch country (Malaysia first); a level card goes
  * straight on, as the country is already settled.
  */
-export function LevelList({ options, country, onCountry, onPickGroup }: LevelListProps) {
+export function LevelList({ options, country, onCountry, onPickGroup, topUp }: LevelListProps) {
   const levels = levelSummaries(options, country);
+  const topUpText = country === 'MY' ? 'Top up with 1 year in the UK to receive a degree' : country === 'UK' ? 'Take your diploma in Malaysia, finish with 1 year in the UK' : null;
+  const topUpCard = topUp && topUpText ? <TopUpCard key="uk-top-up" title={TOP_UP_NAME} description={topUpText} count={plural(topUp.fields, 'field', 'fields')} onOpen={topUp.onOpen} /> : null;
+  // In Malaysia it follows the Diploma card; elsewhere it comes last.
+  const afterDiploma = levels.some((l) => l.bucket === 'diploma');
   return (
     <>
       <CountryChips countries={countriesIn(options)} value={country} onChange={onCountry} />
       <div className="start-levels">
         {levels.length === 0 && <p className="add-next-step__empty">Nothing at this level in that country.</p>}
         {levels.map((l) => (
-          <button key={l.bucket} type="button" className="start-level" onClick={() => onPickGroup(`${country}:${l.bucket}`)}>
-            <span className="start-level__top">
-              <span className="start-level__name">{TYPE_BUCKET_LABEL[l.bucket]}</span>
-              <span className="start-level__count">{plural(l.total, 'option', 'options')}</span>
-            </span>
-            <span className="start-level__desc">{TYPE_BUCKET_BLURB[l.bucket]}</span>
-          </button>
+          <Fragment key={l.bucket}>
+            <button type="button" className="start-level" onClick={() => onPickGroup(`${country}:${l.bucket}`)}>
+              <span className="start-level__top">
+                <span className="start-level__name">{TYPE_BUCKET_LABEL[l.bucket]}</span>
+                <span className="start-level__count">{plural(l.total, 'option', 'options')}</span>
+              </span>
+              <span className="start-level__desc">{TYPE_BUCKET_BLURB[l.bucket]}</span>
+            </button>
+            {l.bucket === 'diploma' && topUpCard}
+          </Fragment>
         ))}
+        {!afterDiploma && topUpCard}
       </div>
     </>
   );

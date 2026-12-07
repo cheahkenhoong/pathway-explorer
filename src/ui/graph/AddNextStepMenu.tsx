@@ -7,6 +7,9 @@ import { ukFields } from '../../graph/ukPathwayData';
 import { auFields } from '../../graph/auPathwayData';
 import { TYPE_BUCKET_LABEL, defaultLevelCountry, TYPE_BUCKET_ORDER, startViewKind, typeBucketFor } from '../../graph/stepBuckets';
 import { LevelList, SingleLevel } from './StartBrowsing';
+import { TopUpCard, TopUpPicker } from './TopUpPicker';
+import { directTopUps, topUpRoutesFrom, topUpUniversities } from '../../graph/ukTopUp';
+import type { TopUpRoute } from '../../graph/ukTopUp';
 import type { TypeBucket } from '../../graph/stepBuckets';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { FieldSearchBox } from './FieldSearchBox';
@@ -150,6 +153,8 @@ interface AddNextStepMenuProps {
   /** Show the "search a field or university" box (and the "or / Build your path here" divider under it). Only for the menu right
    * after the starting point: a search result starts a new pathway, so it would mislead on a later stage that merely adds one. */
   showFieldSearch?: boolean;
+  /** Adds "Diploma + UK Top-Up Degree": the Diploma (when `diploma` is given) and then the UK final year, at `institutionId` if chosen. */
+  onPickTopUp?: (diploma: StepOption | null, topUp: StepOption, institutionId?: string) => void;
 }
 
 /**
@@ -166,12 +171,16 @@ interface AddNextStepMenuProps {
  * below) — some buckets a mixed-country options array can contain (e.g. a bare 'other'-type step)
  * have no institution dimension at all, so there's nothing to choose "by university" from.
  */
-export function AddNextStepMenu({ options, index, onPick, label = '+ Add next stage', onRecommended, showFieldSearch = false }: AddNextStepMenuProps) {
+export function AddNextStepMenu({ options, index, onPick, label = '+ Add next stage', onRecommended, showFieldSearch = false, onPickTopUp }: AddNextStepMenuProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   /** What the student typed in the "search a field" box at the top (only offered where Recommended Pathways are). */
   const [fieldQuery, setFieldQuery] = useState('');
   const withSearch = onRecommended !== undefined && showFieldSearch;
+  /** The "Diploma + UK Top-Up Degree" screens are open. */
+  const [topUpOpen, setTopUpOpen] = useState(false);
+  const topUpRoutes = useMemo(() => topUpRoutesFrom(index, options), [index, options]);
+  const topUpDirect = useMemo(() => directTopUps(options), [options]);
   const searching = withSearch && isFieldSearch(fieldQuery);
   const [countryFilter, setCountryFilter] = useState<Country | null>(null);
   const [groupFilter, setGroupFilter] = useState<string | null>(null);
@@ -282,6 +291,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     setCountryFilter(null);
     setGroupFilter(null);
     setPickedLevelCountry(null);
+    setTopUpOpen(false);
     setLevelBucket(null);
     setMode(null);
     setUniversityId(null);
@@ -310,6 +320,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
     setCountryFilter(null);
     setGroupFilter(null);
     setPickedLevelCountry(null);
+    setTopUpOpen(false);
     setLevelBucket(null);
     setMode(null);
     setUniversityId(null);
@@ -318,6 +329,11 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
 
   const pick = (option: StepOption, institutionId?: string, courseId?: string, twinning?: TransferSpec) => {
     onPick(option, institutionId, courseId, twinning);
+    closeMenu();
+  };
+
+  const pickTopUp = (route: TopUpRoute, institutionId?: string) => {
+    onPickTopUp?.(route.diploma, route.topUp, institutionId);
     closeMenu();
   };
 
@@ -396,7 +412,15 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
               }}
             />
           )}
-          {searching ? null : showGroupPicker && (startKind === 'levels' || startKind === 'single') ? (
+          {/* A student already on a Diploma gets the UK final year as a shortcut on the first screen, whichever country is showing. */}
+          {onPickTopUp && !searching && !topUpOpen && topUpDirect.length > 0 && groupFilter === null && levelBucket === null && mode === null && countryFilter === null && (
+            <div className="add-next-step__topup-shortcut">
+              <TopUpCard title="Finish with 1 year in the UK (Top-Up)" description="Your diploma counts, so only the final year is studied in the UK" count={`${topUpDirect.reduce((n, r) => n + topUpUniversities(index, r).length, 0)} universities`} onOpen={() => setTopUpOpen(true)} />
+            </div>
+          )}
+          {searching ? null : topUpOpen ? (
+            <TopUpPicker index={index} routes={topUpRoutes.length > 0 ? topUpRoutes : topUpDirect} onBack={() => setTopUpOpen(false)} onPick={pickTopUp} />
+          ) : showGroupPicker && (startKind === 'levels' || startKind === 'single') ? (
             <>
               {/* Two clear ways to start: search a field (above), or browse (below). */}
               {withSearch && (
@@ -409,7 +433,13 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
               )}
               <div className="add-next-step__group-picker start-scroll">
                 {startKind === 'levels' ? (
-                  <LevelList options={options} country={levelCountry} onCountry={setPickedLevelCountry} onPickGroup={pickGroup} />
+                  <LevelList
+                    options={options}
+                    country={levelCountry}
+                    onCountry={setPickedLevelCountry}
+                    onPickGroup={pickGroup}
+                    topUp={onPickTopUp && topUpRoutes.length > 0 ? { fields: topUpRoutes.length, onOpen: () => setTopUpOpen(true) } : undefined}
+                  />
                 ) : (
                   <SingleLevel options={options} country={levelCountry} onCountry={setPickedLevelCountry} onOpenLevel={openLevelBucket} />
                 )}

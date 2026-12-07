@@ -398,6 +398,7 @@ function PathwayBranch({
             label="+ Add next stage"
             onRecommended={isBachelorOrBeyond(graphNode.id) ? undefined : onOpenRecommended}
             showFieldSearch={isRoot}
+            onPickTopUp={(diploma, topUp, institutionId) => actions.expandTopUp(treeNodeId, diploma, topUp, institutionId)}
           />
         )}
         {!hasChildren && <TransferBuilderSlot treeNode={treeNode} graphNode={graphNode} index={index} actions={actions} />}

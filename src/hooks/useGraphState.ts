@@ -54,6 +54,9 @@ export interface PathwayActions {
   setTwinning: (treeNodeId: string, spec: TransferSpec | null) => boolean;
   /** Changes a student-built transfer's split, country or university (see graph/store.ts's SET_TRANSFER). */
   updateTransfer: (transferTreeNodeId: string, transfer: TransferSpec) => void;
+  /** "Diploma + UK Top-Up Degree": adds the Diploma under the node (skipped when the student is already on it) and then the UK final year,
+   * with its university when one was chosen. */
+  expandTopUp: (parentTreeNodeId: string, diploma: StepOption | null, topUp: StepOption, institutionId?: string) => void;
   removeBranch: (pathwayTreeNodeId: string) => void;
   /** The ✕ on a stage card: takes the stage and everything after it off. When it is a pathway's first card the pathway is not deleted; it
    * stays on as an empty new pathway (back to the starting card with "Add next stage"). */
@@ -159,6 +162,24 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
       // A twinning option picked in the course box wins over the one auto-attached arrangement.
       const transfer = twinning ?? officialTwinningTransferFor(option.node, institutionId);
       if (transfer) dispatch({ type: 'ADD_TRANSFER', parentId: childId, transfer });
+    }
+    onSelect?.(childId);
+  };
+
+  const expandTopUp = (parentTreeNodeId: string, diploma: StepOption | null, topUp: StepOption, institutionId?: string) => {
+    let parentId = parentTreeNodeId;
+    if (diploma) {
+      parentId = newId('ptn');
+      dispatch({ type: 'ADD_CHILD', parentId: parentTreeNodeId, graphNodeId: diploma.node.id, edgeId: diploma.edge.id, childId: parentId });
+      track('node_expanded', diploma.node.id, diploma.node.type);
+    }
+    const childId = newId('ptn');
+    dispatch({ type: 'ADD_CHILD', parentId, graphNodeId: topUp.node.id, edgeId: topUp.edge.id, childId, initialInstitutionId: institutionId ?? null });
+    track('node_expanded', topUp.node.id, topUp.node.type);
+    if (institutionId) {
+      track('node_opened', institutionId, 'institution');
+      // Only a Diploma already on the pathway can have a university to move from.
+      if (!diploma) noticeIfCrossUniversity(parentId, topUp.node.id, { kind: 'real', key: institutionId });
     }
     onSelect?.(childId);
   };
@@ -438,6 +459,7 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     addTransfer,
     setTwinning,
     updateTransfer,
+    expandTopUp,
     removeBranch,
     removeStage,
     toggleMinimizeChain,
