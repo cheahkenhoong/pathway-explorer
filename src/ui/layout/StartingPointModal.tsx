@@ -8,6 +8,7 @@ import { fields } from '../../graph/pathwayData';
 import { FOUNDATION_TRACK_ROUTE_IDS, GENERIC_PREU_ROUTE_IDS } from '../../graph/generateFieldGraph';
 import { SECONDARY_QUALIFICATION_IDS } from '../../eligibility/secondaryPrerequisite';
 import { usePtptnSettings } from '../../hooks/usePtptn';
+import { schoolStageTerms } from '../../data/schoolStageTerms';
 import type { PtptnOriginCountry } from '../../engines/ptptn';
 import { ModalDoneFooter } from './ModalDoneFooter';
 
@@ -29,13 +30,13 @@ type Tier = 'secondary' | 'preu' | 'foundation' | 'diploma' | 'degree' | 'master
 
 const TIER_ORDER: Tier[] = ['secondary', 'preu', 'foundation', 'diploma', 'degree', 'master'];
 
-const TIER_LABEL: Record<Tier, string> = {
-  secondary: 'Just finished secondary school',
-  preu: 'Currently in Pre-University',
-  foundation: 'Currently in Foundation',
-  diploma: 'Currently in Diploma',
-  degree: 'Currently in Degree',
-  master: "Currently in Master's",
+/** The stages, read after "I am currently in or just finished". The school word (and the Pre-University examples) follow the student's country. */
+const TIER_LABEL: Record<Exclude<Tier, 'secondary'>, string> = {
+  preu: 'Pre-University',
+  foundation: 'Foundation',
+  diploma: 'Diploma',
+  degree: 'Degree',
+  master: "Master's",
 };
 
 const FIELD_LEVEL_TIERS = new Set<Tier>(['foundation', 'diploma', 'degree', 'master']);
@@ -64,6 +65,7 @@ interface StartingPointModalProps {
 export function StartingPointModal({ currentRootGraphNodeId, institution, onChange, onClear, onClose }: StartingPointModalProps) {
   const index = useGraphIndex();
   const { originCountry, setOriginCountry } = usePtptnSettings();
+  const terms = schoolStageTerms(originCountry);
   const [tier, setTier] = useState<Tier | null>(null);
   const [confirmingClear, setConfirmingClear] = useState(false);
   /** A different starting point the student picked while pathways exist: waits for their yes, because switching clears them. */
@@ -109,6 +111,8 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
                 </button>
               </div>
             )}
+            {/* Stays after a choice too: it heads the country box as "I am currently in or just finished" heads the stages. */}
+            <p className="entry-point-selector__gate-hint">Choose your country first</p>
             <label className="entry-point-selector__country">
               <span>From</span>
               <select value={originCountry ?? ''} onChange={(e) => setOriginCountry(e.target.value as PtptnOriginCountry)}>
@@ -125,11 +129,12 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
 
             {tier === null && (
               <>
-                {originCountry === null && <p className="entry-point-selector__gate-hint">Choose your country first, above.</p>}
+                <p className="starting-point-modal__lead">I am currently in or just finished</p>
                 <div className={`entry-point-selector__tiers${originCountry === null ? ' entry-point-selector__tiers--disabled' : ''}`}>
                   {TIER_ORDER.map((t) => (
                     <button key={t} type="button" className="entry-point-selector__tier" disabled={originCountry === null} onClick={() => setTier(t)}>
-                      {TIER_LABEL[t]}
+                      {t === 'secondary' ? terms.secondary : TIER_LABEL[t]}
+                      {t === 'preu' && <span className="entry-point-selector__tier-note"> (e.g. {terms.preuExamples})</span>}
                     </button>
                   ))}
                 </div>
