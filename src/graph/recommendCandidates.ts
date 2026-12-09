@@ -75,6 +75,10 @@ export interface BuildInput {
   preuNodeId?: string;
   /** A university the student is looking at: routes that leave from it are all kept (the 3-partner cap does not apply to them). */
   focusInstId?: string;
+  /** Where the student already studies their starting programme (a graph institution id: Foundation at APU, A-Level at Taylor's). Routes that
+   * begin a degree in Malaysia and then move on (twinning, transfer) leave from this university only, never from some other one. Ignored for
+   * a secondary-school start, and when the student kept the start generic. */
+  rootInstId?: string | null;
   index: GraphIndex;
   fieldId: string;
   /** The student's highest qualification node (spm, igcse, ibmyp, a_level, stpm, foundation-*, …). */
@@ -541,6 +545,7 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
   };
 
   const stageEdgeOk = (from: string, toDegreeNode: string) => Boolean(edgeBetween(index, from, toDegreeNode));
+  const startInstId = rootKind !== 'secondary' ? (input.rootInstId ?? null) : null;
   const rootAdv = rootKind === 'diploma' ? DIPLOMA_ADVANCED_STANDING_MONTHS : 0;
 
   // ---- Malaysia: every route ends at the same university it starts at --------------------------
@@ -608,7 +613,9 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
   // Any Malaysian provider that offers a pre-degree stage for this field can be the local leg of an
   // overseas route (e.g. a Pre-U college with no degree of its own); only transfers need a local degree.
   const preNodes = [input.trackNodeId ?? `foundation-${fieldId}`, `diploma-${fieldId}`, ...GENERIC_PREU_ROUTE_IDS];
-  const partnerPool = [...new Set([...myDegrees.map((d) => d.instId), ...(rootKind === 'secondary' ? preNodes.flatMap((n) => instOfferings(index, n, 'MY').map((o) => o.instId)) : [])])];
+  const partnerPoolAll = [...new Set([...myDegrees.map((d) => d.instId), ...(rootKind === 'secondary' ? preNodes.flatMap((n) => instOfferings(index, n, 'MY').map((o) => o.instId)) : [])])];
+  // A student already at a university leaves from that one: its own degree, then the transfer.
+  const partnerPool = startInstId ? partnerPoolAll.filter((id) => id === startInstId) : partnerPoolAll;
   // The Template builder also lets a branch campus's degree be reached from a Foundation / Pre-U / Diploma at another college, and still move on to its home university.
   const crossProviders = input.forTemplate && rootKind === 'secondary' ? [...new Set(preNodes.flatMap((n) => instOfferings(index, n, 'MY').map((o) => o.instId)))] : [];
   for (const dest of ['UK', 'AU'] as const) {
@@ -772,6 +779,7 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
       });
 
     for (const [sId, targets] of Object.entries(MY_UPGRADES)) {
+      if (startInstId && sId !== startInstId) continue;
       const source = myOffering(sId);
       const sInfo = source ? ensureUni(sId, 'MY') : null;
       if (!source || !sInfo) continue;

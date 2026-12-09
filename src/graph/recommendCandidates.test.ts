@@ -179,6 +179,38 @@ describe('buildCandidateIndex — other starting points', () => {
     expect(ci.candidates.every((c) => c.entry.label === 'fail')).toBe(true);
   });
 
+  describe('a student already at a university', () => {
+    const al = { a_level: ['Mathematics', 'Physics', 'Chemistry', 'Biology'].map((subject) => ({ subject, grade: 'A' })) };
+    const withInst = (root: string, rootInstId: string | null, includeUpgrades = true) =>
+      buildCandidateIndex({ index, fieldId: 'compsci', rootNodeId: root, resultsByLevel: al as never, aggregateResultsByLevel: {} as never, rootInstId, includeUpgrades });
+    const origin = (c: { split?: unknown; stages: { providerId: string }[] }) => (c.split ? c.stages[c.stages.length - 2].providerId : c.stages[0].providerId);
+    const apu = [...new Set(build('compsci', 'a_level', al).candidates.flatMap((c) => c.stages.map((s) => s.providerId)))].find((id) => /apu/i.test(id));
+
+    it('keeps every Malaysian degree but starts each twinning or transfer route at that university only', () => {
+      expect(apu).toBeDefined();
+      const generic = withInst('a_level', null);
+      const at = withInst('a_level', apu!);
+      const transfers = (ci: typeof at) => ci.candidates.filter((c) => c.intent === 'transfer');
+      expect(new Set(transfers(generic).map(origin)).size).toBeGreaterThan(1);
+      expect(transfers(at).length).toBeGreaterThan(0);
+      expect(new Set(transfers(at).map(origin))).toEqual(new Set([apu]));
+      // All in Malaysia and going straight overseas are unchanged.
+      const local = (ci: typeof at) => ci.candidates.filter((c) => c.intent === 'local').length;
+      const overseas = (ci: typeof at) => ci.candidates.filter((c) => c.intent === 'overseas').length;
+      expect(local(at)).toBe(local(generic));
+      expect(overseas(at)).toBe(overseas(generic));
+    });
+
+    it('applies to Foundation and Diploma starts too, and never to a secondary-school start', () => {
+      for (const root of ['foundation-compsci', 'diploma-compsci']) {
+        const at = withInst(root, apu!);
+        for (const c of at.candidates.filter((x) => x.intent === 'transfer')) expect(origin(c)).toBe(apu);
+        expect(at.candidates.every((c) => !c.stages.slice(0, 1).some((s) => s.kind === 'foundation' && root.startsWith('foundation')))).toBe(true);
+      }
+      expect(withInst('spm', apu!).candidates.length).toBe(withInst('spm', null).candidates.length);
+    });
+  });
+
   it('returns nothing for an unsupported starting point', () => {
     expect(build('compsci', 'degree-compsci').candidates).toEqual([]);
   });

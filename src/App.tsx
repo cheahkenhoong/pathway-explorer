@@ -214,8 +214,9 @@ function PathwayExplorer({
   const rootNode = pathway.nodes[pathway.rootId];
   const rootInstState = rootNode ? rootInstitutionState(rootNode.graphNodeId, actions.institutionsFor(pathway.rootId).length, rootNode) : 'none';
   const rootInstitution =
-    rootInstState === 'chosen' || rootInstState === 'generic'
+    rootInstState === 'chosen' || rootInstState === 'generic' || rootInstState === 'ask'
       ? {
+          asking: rootInstState === 'ask',
           name: rootNode.selectedInstitutionId ? (actions.index.graph.nodes[rootNode.selectedInstitutionId]?.name ?? null) : (rootNode.customInstitutionName ?? null),
           onChoose: () => {
             setStartingPointOpen(false);
@@ -310,6 +311,7 @@ function PathwayExplorer({
         <RecommendedPathwaysModal
           index={actions.index}
           rootGraphNodeId={fromStage?.graphNodeId ?? rootGraphNodeId ?? UNSET_ROOT_GRAPH_NODE_ID}
+          rootInstitutionId={(fromStage ?? rootNode)?.selectedInstitutionId ?? null}
           initialTarget={recommendedTarget}
           onChangeStart={fromStage ? undefined : () => setStartingPointOpen(true)}
           onApply={(chains) => (fromStage ? actions.appendChains(fromStage.id, chains) : actions.applyRecommendedPathways(chains))}

@@ -4,6 +4,7 @@ import type { GraphIndex } from '../../graph/traversal';
 import { allOfferedFieldIds, buildCandidateIndex, mergeCandidateIndexes, rootKindOf } from '../../graph/recommendCandidates';
 import type { CandidateIndex } from '../../graph/recommendCandidates';
 import { useLeveledResults } from '../../hooks/useEligibility';
+import { useStartInstitution } from './startInstitution';
 
 export interface AllFieldCandidates {
   /** Routes for every field, scored against the student's results; null while still loading or if the starting point is unsupported. */
@@ -22,11 +23,12 @@ const CACHE_LIMIT = 4;
  */
 export function useAllFieldCandidates(index: GraphIndex, rootNodeId: string): AllFieldCandidates {
   const { resultsByLevel, aggregateResultsByLevel } = useLeveledResults();
+  const rootInstId = useStartInstitution();
   const supported = rootKindOf(rootNodeId) !== null;
   const fieldIds = useMemo(() => allOfferedFieldIds(index, FOS_GROUPS.flatMap((g) => g.fieldIds)), [index]);
   const key = useMemo(
-    () => `${rootNodeId}|${JSON.stringify(resultsByLevel[rootNodeId] ?? [])}|${JSON.stringify(aggregateResultsByLevel[rootNodeId] ?? null)}|${fieldIds.length}`,
-    [rootNodeId, resultsByLevel, aggregateResultsByLevel, fieldIds],
+    () => `${rootNodeId}|${rootInstId ?? ''}|${JSON.stringify(resultsByLevel[rootNodeId] ?? [])}|${JSON.stringify(aggregateResultsByLevel[rootNodeId] ?? null)}|${fieldIds.length}`,
+    [rootNodeId, rootInstId, resultsByLevel, aggregateResultsByLevel, fieldIds],
   );
   const [built, setBuilt] = useState<{ key: string; data: CandidateIndex } | null>(null);
 
@@ -41,7 +43,7 @@ export function useAllFieldCandidates(index: GraphIndex, rootNodeId: string): Al
     let i = 0;
     let timer: ReturnType<typeof setTimeout>;
     const step = () => {
-      parts.push(buildCandidateIndex({ index, fieldId: fieldIds[i], rootNodeId, resultsByLevel, aggregateResultsByLevel }));
+      parts.push(buildCandidateIndex({ index, fieldId: fieldIds[i], rootNodeId, resultsByLevel, aggregateResultsByLevel, rootInstId }));
       i += 1;
       if (i < fieldIds.length) {
         timer = setTimeout(step, 0);
@@ -54,7 +56,7 @@ export function useAllFieldCandidates(index: GraphIndex, rootNodeId: string): Al
     };
     timer = setTimeout(step, 0);
     return () => clearTimeout(timer);
-  }, [supported, key, index, fieldIds, rootNodeId, resultsByLevel, aggregateResultsByLevel]);
+  }, [supported, key, index, fieldIds, rootNodeId, rootInstId, resultsByLevel, aggregateResultsByLevel]);
 
   const data = built && built.key === key ? built.data : null;
   return { data, supported, loading: supported && data === null };

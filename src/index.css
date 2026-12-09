@@ -16576,3 +16576,5 @@ p.formula-banner mark {
 .route-opt__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; color: var(--text-h); }
 .route-opt__side small { font-size: 11.5px; color: var(--text-muted); }
 .route-opt__details--inline { margin: 0 0 0 4px; }
+
+.route-opt__path-uni { font-weight: 700; color: var(--text-h); }

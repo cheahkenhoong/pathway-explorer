@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { Dest } from '../../engines/recommendTypes';
 import { formatYears } from '../../engines/recommendReportView';
 import { UniLogo } from '../media/UniLogo';
+import { shortUniName } from '../../graph/shortUniName';
 
 export interface PathwayStageView {
   /** The programme's own name, shown in the details ("Foundation in Business"). */
@@ -88,24 +89,32 @@ export function PathwayLogo({ name, size }: { name: string | null; size: 'sm' | 
   );
 }
 
-/** "UM logo Diploma 2 yrs → ICL logo Degree 3 yrs": where each part of a pathway is studied, as crests with the stage beside them (the names sit in Details). */
+/**
+ * Where each part of a pathway is studied, as the crest plus the short university name and the stage ("APU 2 yrs → RMIT 1 yr", "UM Foundation 1 yr →
+ * Imperial 3 yrs"). A plain Degree stage is just its years, since the row's title already says it is a degree. The full names are in the hover text and in Details.
+ */
 export function RoutePath({ stages, trailing }: { stages: { provider: string | null; label: string; years: number }[]; trailing?: ReactNode }) {
-  const parts: { provider: string | null; texts: string[] }[] = [];
+  const parts: { provider: string | null; stages: { label: string; years: number }[] }[] = [];
   for (const st of stages) {
-    const text = `${st.label} ${formatYears(st.years)}`;
     const last = parts[parts.length - 1];
-    if (last && last.provider === st.provider) last.texts.push(text);
-    else parts.push({ provider: st.provider, texts: [text] });
+    if (last && last.provider === st.provider) last.stages.push(st);
+    else parts.push({ provider: st.provider, stages: [st] });
   }
   return (
     <span className="route-opt__path">
-      {parts.map((part, k) => (
-        <span key={k} className="route-opt__path-part" title={part.provider ?? undefined}>
-          {k > 0 && <span className="route-opt__logo-arrow">→</span>}
-          <PathwayLogo name={part.provider} size="sm" />
-          <span>{part.texts.join(' + ')}</span>
-        </span>
-      ))}
+      {parts.map((part, k) => {
+        const onlyDegree = part.stages.every((s) => s.label === 'Degree');
+        const detail = onlyDegree ? formatYears(part.stages.reduce((n, s) => n + s.years, 0)) : part.stages.map((s) => `${s.label} ${formatYears(s.years)}`).join(' + ');
+        return (
+          <span key={k} className="route-opt__path-part" title={part.provider ?? undefined}>
+            {k > 0 && <span className="route-opt__logo-arrow">→</span>}
+            <PathwayLogo name={part.provider} size="sm" />
+            <span>
+              {part.provider && <strong className="route-opt__path-uni">{shortUniName(part.provider)}</strong>} {detail}
+            </span>
+          </span>
+        );
+      })}
       {trailing}
     </span>
   );

@@ -27,6 +27,7 @@ import { Pager } from './Pager';
 import { UniGroupCard } from './UniGroupCard';
 import { TopListShell } from './TopListShell';
 import { useStudentCandidates } from './useStudentCandidates';
+import { useStartInstitution } from './startInstitution';
 
 /** The four ways to get there, in plain words. */
 const STYLE_COPY: Record<RouteStyle, { title: string; blurb: string }> = {
@@ -106,6 +107,9 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
   const courseChains = courses.filter((o) => courseTicks.has(o.key)).map(chainForOffering);
 
   const startName = shortQualificationName(rootGraphNodeId, index.graph.nodes[rootGraphNodeId]);
+  // Where the student already studies it (Foundation at APU): their routes leave from there.
+  const startInstId = useStartInstitution();
+  const startInstName = startInstId ? (index.graph.nodes[startInstId]?.name ?? null) : null;
   const providers = useMemo(() => Object.fromEntries(DESTS.map((d) => [d, degreeProvidersFor(index, d, fieldId).length])) as Record<Dest, number>, [index, fieldId]);
   const byStyle = useMemo(() => routesByStyle((data?.candidates ?? []).filter((c) => !uniId || c.finalUniId === uniId)), [data, uniId]);
   const onward = useMemo(
@@ -129,7 +133,12 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
   const openStyles = FIELD_STYLE_ORDER.filter((s) => byStyle[s].length > 0);
   // From a start that is already past the pre-degree stage (A-Level, UEC, a Foundation or Diploma…), "start in Malaysia first" is not an option at all: leave it out rather than greying it.
   const rootKind = rootKindOf(rootGraphNodeId);
-  const copy = (s: RouteStyle) => (s === 'overseas' && rootKind === 'preu' ? PREU_OVERSEAS_COPY(startName) : STYLE_COPY[s]);
+  const copy = (s: RouteStyle) => {
+    if (s === 'overseas' && rootKind === 'preu') return PREU_OVERSEAS_COPY(startName);
+    if (startInstName && s === 'local') return { ...STYLE_COPY[s], blurb: `Study the whole degree at a Malaysian university: continue at ${startInstName}, or move to another.` };
+    if (startInstName && s === 'local-transfer') return { ...STYLE_COPY[s], blurb: `Begin the degree at ${startInstName}, then transfer to finish it: abroad, or at another Malaysian university.` };
+    return STYLE_COPY[s];
+  };
   // For one university, a way that cannot lead there (a Malaysian route to an Australian university) is not offered at all, rather than greyed.
   const offered = FIELD_STYLE_ORDER.filter((s) => !(s === 'local-predegree' && rootKind !== 'secondary' && byStyle[s].length === 0) && !(uniId && byStyle[s].length === 0));
   // With only one way to get there, there is nothing to choose: go straight to its pathways.
@@ -141,10 +150,11 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
   // One card per graduating university (its different Malaysian colleges are folded inside), in the order of each one's best route.
   const uniInfo = data?.uni ?? {};
   const inCountry = useMemo(() => filterByDest(inStyle, country), [inStyle, country]);
-  const groups = useMemo(
-    () => groupByUniversity(filterByBudget(inCountry, budget), sort, { uni: uniInfo }),
-    [inCountry, budget, sort, data], // eslint-disable-line react-hooks/exhaustive-deps
-  );
+  const groups = useMemo(() => {
+    const found = groupByUniversity(filterByBudget(inCountry, budget), sort, { uni: uniInfo });
+    // All in Malaysia: the university the student already studies at comes first.
+    return startInstId && style === 'local' ? [...found.filter((g) => g.uniId === startInstId), ...found.filter((g) => g.uniId !== startInstId)] : found;
+  }, [inCountry, budget, sort, data, startInstId, style]); // eslint-disable-line react-hooks/exhaustive-deps
   // How many universities each choice would leave, given the other filters, so a chip never leads to an empty list.
   const budgetCounts = useMemo(
     () => BUDGET_BANDS.map((b) => universityCounts(filterByBudget(inCountry, b)).total),
@@ -198,6 +208,7 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
     <TopListShell title={uniName ? `${name} at ${uniName}` : `Pathways in ${name}`} onBack={style !== null && openStyles.length > 1 && tab === 'to' ? () => pick(null) : focus ? () => (setFocus(null), setTab('to'), setChosen(null)) : onBack} onClose={onClose}>
       <p className="field-search__start">
         Routes from <strong>{startName}</strong>
+        {startInstName && ` at ${startInstName}`}
         {onChangeStart && (
           <>
             {' · '}
@@ -354,6 +365,7 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
                     selected={selected}
                     onToggle={toggle}
                     showEntry={!noResults}
+                    tag={startInstId && style === 'local' && group.uniId === startInstId ? 'Continue here' : undefined}
                     waiversFor={waiversFor}
                     onTransfers={hasOnwardRoutes(group.uniId) ? () => openTransfers(group.uniId) : undefined}
                   />

@@ -18,6 +18,7 @@ import { ReadyMadeScreen } from '../recommend/ReadyMadeScreen';
 import { TopFieldScreen } from '../recommend/TopFieldScreen';
 import { UniShowcaseScreen } from '../recommend/UniShowcaseScreen';
 import { PathwayLogo } from '../recommend/PathwayCard';
+import { StartInstitutionContext } from '../recommend/startInstitution';
 import { RECOMMEND_CATEGORIES } from '../recommend/recommendMenu';
 import type { CategoryKey, MenuCategory, ScreenKey } from '../recommend/recommendMenu';
 import { topFieldListById } from '../../data/topLists';
@@ -57,6 +58,8 @@ interface RecommendedPathwaysModalProps {
   /** The pathway's current root graph node id — the student's starting qualification, which decides
    * which routes the recommendation screens can build. */
   rootGraphNodeId: string;
+  /** Where the student already studies their starting programme (a graph institution id), or null when they kept it generic. */
+  rootInstitutionId?: string | null;
   /** Adds the chosen routes beside what is already on the canvas. Returns false when nothing was placed, so the modal
    * stays open rather than closing on a no-op. */
   onApply: (chains: ChainStep[][]) => boolean;
@@ -78,7 +81,15 @@ type Place = { kind: 'home' } | { kind: 'category'; category: CategoryKey } | { 
  * After a successful add, swaps to a one-time "what to do next" message (see `justAdded` below)
  * instead of just closing, unless the student has previously dismissed it for good.
  */
-export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onClose, initialTarget = null, onChangeStart }: RecommendedPathwaysModalProps) {
+export function RecommendedPathwaysModal(props: RecommendedPathwaysModalProps) {
+  return (
+    <StartInstitutionContext.Provider value={props.rootInstitutionId ?? null}>
+      <RecommendedPathwaysBox {...props} />
+    </StartInstitutionContext.Provider>
+  );
+}
+
+function RecommendedPathwaysBox({ index, rootGraphNodeId, onApply, onClose, initialTarget = null, onChangeStart }: RecommendedPathwaysModalProps) {
   const [place, setPlace] = useState<Place>(() => {
     const screen = initialTarget ? screenForTarget(initialTarget) : null;
     return screen ? { kind: 'screen', screen, category: 'fos' } : { kind: 'home' };

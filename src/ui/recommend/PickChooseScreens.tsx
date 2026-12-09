@@ -12,6 +12,7 @@ import type { Dest } from '../../engines/recommendTypes';
 import { TopListShell } from './TopListShell';
 import { useUniOffers } from './useUniOffers';
 import { PathwayLogo } from './PathwayCard';
+import { useStartInstitution } from './startInstitution';
 
 const DESTS: Dest[] = ['MY', 'UK', 'AU'];
 const COUNTRY: Record<Dest, string> = { MY: 'Malaysia', UK: 'United Kingdom', AU: 'Australia' };
@@ -162,7 +163,12 @@ export function BrowseUniScreen({ index, rootGraphNodeId, state, onState, onBack
   const fieldsHere = useMemo(() => new Set(all.filter((u) => u.dest === dest).flatMap((u) => u.fieldIds)), [all, dest]);
   // A field not taught in the country now on show no longer narrows the list.
   const fieldId = state.uniFieldId && fieldsHere.has(state.uniFieldId) ? state.uniFieldId : null;
-  const list = useMemo(() => browseUniversities(all, dest, fieldId, state.uniQuery, state.uniSort), [all, dest, fieldId, state.uniQuery, state.uniSort]);
+  const startInstId = useStartInstitution();
+  const list = useMemo(() => {
+    const found = browseUniversities(all, dest, fieldId, state.uniQuery, state.uniSort);
+    // The university the student already studies at comes first.
+    return startInstId ? [...found.filter((u) => u.id === startInstId), ...found.filter((u) => u.id !== startInstId)] : found;
+  }, [all, dest, fieldId, state.uniQuery, state.uniSort, startInstId]);
   return (
     <TopListShell title="Choose by university" onBack={onBack} onClose={onClose}>
       <div className="start-chips" role="group" aria-label="Country">
@@ -211,7 +217,10 @@ export function BrowseUniScreen({ index, rootGraphNodeId, state, onState, onBack
           <button key={u.id} type="button" className="browse-uni" onClick={() => onPickUni(u.id, fieldId)}>
             <PathwayLogo name={u.name} size="md" />
             <span className="browse-uni__main">
-              <strong>{u.name}</strong>
+              <strong>
+                {u.name}
+                {u.id === startInstId && <span className="route-opt__tag">Your university</span>}
+              </strong>
               <small>
                 {u.qsWorld ? `QS #${u.qsWorld}` : 'Not ranked'}
                 {u.fieldIds.length > 0 && ` · ${u.fieldIds.length} ${u.fieldIds.length === 1 ? 'field' : 'fields'}`}

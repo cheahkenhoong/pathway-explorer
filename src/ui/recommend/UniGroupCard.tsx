@@ -23,13 +23,15 @@ interface Props {
   waiversFor?: (stage: RouteStage) => StageWaiver[];
   /** Offered when students can also move on from this university: opens that list. */
   onTransfers?: () => void;
+  /** A small tag beside the university's name ("Continue at APU"). */
+  tag?: string;
 }
 
 /**
  * One graduating university with every way of getting there inside it. Closed, it is a single bar (logo, university, kinds of route, cheapest
  * fee, how many ways); opened, every way is its own row with its own tick, so nothing is tucked inside another and any can be added.
  */
-export function UniGroupCard({ group, selected, onToggle, showEntry = false, waiversFor, onTransfers }: Props) {
+export function UniGroupCard({ group, selected, onToggle, showEntry = false, waiversFor, onTransfers, tag }: Props) {
   const [expanded, setExpanded] = useState(false);
   /** The options whose fee breakdown is open. */
   const [detailed, setDetailed] = useState<ReadonlySet<string>>(new Set());
@@ -57,7 +59,10 @@ export function UniGroupCard({ group, selected, onToggle, showEntry = false, wai
       <button type="button" className="uni-bar" aria-expanded={expanded} aria-controls={bodyId} onClick={() => setExpanded(!expanded)}>
         <PathwayLogo name={group.uniName} size="md" />
         <span className="uni-bar__main">
-          <span className="uni-bar__name">{group.uniName}</span>
+          <span className="uni-bar__name">
+            {group.uniName}
+            {tag && <span className="route-opt__tag">{tag}</span>}
+          </span>
           <span className="uni-bar__sub">
             <span className="uni-bar__flags" aria-hidden="true">
               {countries.map((c, i) => (

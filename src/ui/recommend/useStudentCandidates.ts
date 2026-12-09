@@ -3,6 +3,7 @@ import type { GraphIndex } from '../../graph/traversal';
 import { buildCandidateIndex, rootKindOf } from '../../graph/recommendCandidates';
 import type { CandidateIndex } from '../../graph/recommendCandidates';
 import { useLeveledResults } from '../../hooks/useEligibility';
+import { useStartInstitution } from './startInstitution';
 
 export interface StudentCandidates {
   /** Routes for the field, scored against the student's results; null until a field is chosen or if the starting point is unsupported. */
@@ -14,10 +15,11 @@ export interface StudentCandidates {
 
 export function useStudentCandidates(index: GraphIndex, rootNodeId: string, fieldId: string | null, focusInstId?: string, includeUpgrades = false): StudentCandidates {
   const { resultsByLevel, aggregateResultsByLevel } = useLeveledResults();
+  const rootInstId = useStartInstitution();
   const supported = rootKindOf(rootNodeId) !== null;
   const data = useMemo(
-    () => (supported && fieldId ? buildCandidateIndex({ index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades }) : null),
-    [supported, index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades],
+    () => (supported && fieldId ? buildCandidateIndex({ index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades, rootInstId }) : null),
+    [supported, index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades, rootInstId],
   );
   const noResults = (resultsByLevel[rootNodeId]?.length ?? 0) === 0 && !aggregateResultsByLevel[rootNodeId];
   return { data, supported, noResults };

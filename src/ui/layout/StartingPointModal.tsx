@@ -50,7 +50,7 @@ const FIELD_NAMES: Record<string, string> = Object.fromEntries(fields.map((f) =>
 interface StartingPointModalProps {
   currentRootGraphNodeId: string;
   /** For a start at an institution (A-Level, a Diploma…): which one the student named, or null for "generic", and how to change it. */
-  institution?: { name: string | null; onChoose: () => void };
+  institution?: { name: string | null; /** Not answered yet: the canvas is still asking which institution. */ asking?: boolean; onChoose: () => void };
   /** Sets the pathway root (same effect as EntryPointSelector's old onChange — see App.tsx) and
    * closes the modal. Used directly by every tier/origin combination except the new fork below. */
   onChange: (graphNodeId: string) => void;
@@ -78,6 +78,8 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
   const pathwayCount = pathway.nodes[pathway.rootId]?.childrenIds.length ?? 0;
 
   const currentLabel = index.graph.nodes[currentRootGraphNodeId]?.name ?? null;
+  // A start that is a programme or degree in a field (Degree in Computer Science): its field can be changed here without going back through the stages.
+  const currentFieldTier = (['foundation', 'diploma', 'degree', 'master'] as const).find((t) => currentRootGraphNodeId.startsWith(`${t}-`)) ?? null;
 
   const pick = (graphNodeId: string) => {
     // Switching to a different starting point throws away every pathway built from the old one, so ask first.
@@ -109,11 +111,22 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
           </button>
         </div>
         <div className="modal-surface__body">
+            {currentFieldTier && tier === null && (
+              <div className="starting-point-modal__institution">
+                <span className="starting-point-modal__institution-text">
+                  <span className="starting-point-modal__institution-label">{currentFieldTier === 'foundation' ? 'Programme' : 'Field of study'}</span>
+                  <strong>{currentLabel}</strong>
+                </span>
+                <button type="button" className="starting-point-modal__institution-change" onClick={() => setTier(currentFieldTier)}>
+                  Change
+                </button>
+              </div>
+            )}
             {institution && (
               <div className="starting-point-modal__institution">
                 <span className="starting-point-modal__institution-text">
                   <span className="starting-point-modal__institution-label">Institution</span>
-                  <strong>{institution.name ?? 'Generic (none named)'}</strong>
+                  <strong>{institution.name ?? (institution.asking ? 'Not chosen yet' : 'Generic (none named)')}</strong>
                 </span>
                 <button type="button" className="starting-point-modal__institution-change" onClick={institution.onChoose}>
                   {institution.name ? 'Change' : 'Choose'}
