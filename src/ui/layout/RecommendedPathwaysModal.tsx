@@ -131,6 +131,7 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
               </svg>
             </span>
             <h2 className="pathway-added__title">Pathway added</h2>
+            <small className="pathway-added__note">Your Pathway Is Not Complete</small>
           </div>
           <ol className="pathway-added__steps">
             <li>

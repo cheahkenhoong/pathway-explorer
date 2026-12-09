@@ -101,7 +101,8 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
       return;
     }
     const frame = requestAnimationFrame(() => {
-      const target = finished ? footerRef.current : panelRef.current?.lastElementChild;
+      const last = panelRef.current?.lastElementChild;
+      const target = finished ? footerRef.current : last?.classList.contains('formula__slide') ? last.lastElementChild : last;
       target?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     });
     return () => cancelAnimationFrame(frame);
@@ -179,6 +180,16 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
     setCourseKey(null);
     setActive('start');
     if (l) choose({ pre: null, topUp: false, track: null, preu: null, field: null, start: null });
+  };
+
+  const chosen = START_CHOICES.find((c) => (c.level ? level === c.level : level === null && pick.pre === c.pre && pick.topUp === Boolean(c.topUp)));
+  const startPicked = level !== null || pick.pre !== null;
+  // Back to the list of starts (Pre-U, Foundation, Diploma…): clears the start and what hangs off it.
+  const startBack = () => {
+    setLevel(null);
+    setCourseNode(null);
+    setCourseKey(null);
+    choose({ pre: null, topUp: false, track: null, preu: null, field: null, start: null });
   };
 
   const countriesOf = (list: UniOption[]) => (['MY', 'UK', 'AU'] as const).filter((d) => list.some((u) => u.dest === d));
@@ -371,73 +382,91 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
       <section className="formula__panel" data-term={active} key={active} ref={panelRef} aria-label="Options">
         {active === 'start' && needsPre && (
           <>
-            <PanelTitle term="start" hint="Course, field and where you take it" />
-            <div className="formula__choices">
-              {START_CHOICES.filter((c) => (c.level ? hasLevel(c.level) : c.topUp ? topUpFields.size > 0 : true)).map((c) => {
-                const on = c.level ? level === c.level : level === null && pick.pre === c.pre && pick.topUp === Boolean(c.topUp);
-                return (
-                  <button key={c.key} type="button" className="formula__choice" aria-pressed={on} onClick={() => (c.level ? !on && pickLevel(c.level) : c.pre && !on && (setLevel(null), setCourseNode(null), setCourseKey(null), choose({ pre: c.pre, topUp: Boolean(c.topUp), track: null, preu: null, field: null, start: null })))}>
-                    <span className="formula__choice-icon" aria-hidden="true">
-                      {c.icon}
-                    </span>
-                    <strong>{c.label}</strong>
-                    <small>{c.blurb}</small>
+            {!startPicked && <PanelTitle term="start" hint="Course, field and where you take it" />}
+            {!startPicked && (
+              <div className="formula__choices">
+                {START_CHOICES.filter((c) => (c.level ? hasLevel(c.level) : c.topUp ? topUpFields.size > 0 : true)).map((c) => {
+                  const on = c.level ? level === c.level : level === null && pick.pre === c.pre && pick.topUp === Boolean(c.topUp);
+                  return (
+                    <button key={c.key} type="button" className="formula__choice" aria-pressed={on} onClick={() => (c.level ? !on && pickLevel(c.level) : c.pre && !on && (setLevel(null), setCourseNode(null), setCourseKey(null), choose({ pre: c.pre, topUp: Boolean(c.topUp), track: null, preu: null, field: null, start: null })))}>
+                      <span className="formula__choice-icon" aria-hidden="true">
+                        {c.icon}
+                      </span>
+                      <strong>{c.label}</strong>
+                      <small>{c.blurb}</small>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {startPicked && (
+              <div className="formula__slide">
+                <div className="formula__drill-head">
+                  <button type="button" className="formula__back" onClick={startBack} aria-label="Back to the start choices">
+                    ‹
                   </button>
-                );
-              })}
-            </div>
-            {level && (
-              <>
-                <label className="formula__field">
-                  Programme
-                  <select
-                    className="formula__select"
-                    value={courseNode ?? ''}
-                    onChange={(e) => {
-                      const node = e.target.value || null;
-                      setCourseNode(node);
-                      const list = offeringsOf(node);
-                      setCourseKey(list.length === 1 ? list[0].key : null);
-                    }}
-                  >
-                    <option value="">Choose a programme…</option>
-                    {levelOptions.map((o) => (
-                      <option key={o.node.id} value={o.node.id}>
-                        {o.node.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                {courseOfferingList.some((o) => o.instId) && (
+                  <span className="formula__choice-icon" aria-hidden="true">
+                    {chosen?.icon}
+                  </span>
+                  <span>
+                    <strong>{chosen?.label}</strong>
+                    <small>{chosen?.blurb}</small>
+                  </span>
+                </div>
+              {level && (
+                <>
                   <label className="formula__field">
-                    {level === 'certificate' ? 'Certificate' : 'Professional'} at
-                    <select className="formula__select" value={courseKey ?? ''} onChange={(e) => setCourseKey(e.target.value || null)}>
-                      <option value="">Choose a college…</option>
-                      {courseOfferingList.map((o) => (
-                        <option key={o.key} value={o.key}>
-                          {`${FLAG[o.country]} ${o.instName ?? 'No particular college yet'}${o.costMYR != null ? ` · ${formatMYR(o.costMYR)}` : ''}`}
+                    Programme
+                    <select
+                      className="formula__select"
+                      value={courseNode ?? ''}
+                      onChange={(e) => {
+                        const node = e.target.value || null;
+                        setCourseNode(node);
+                        const list = offeringsOf(node);
+                        setCourseKey(list.length === 1 ? list[0].key : null);
+                      }}
+                    >
+                      <option value="">Choose a programme…</option>
+                      {levelOptions.map((o) => (
+                        <option key={o.node.id} value={o.node.id}>
+                          {o.node.name}
                         </option>
                       ))}
                     </select>
                   </label>
-                )}
-              </>
-            )}
-            {!level && (pick.pre === 'preu' ? preuSelect : pick.pre && startFieldSelect)}
-            {!level && pick.pre && (pick.field || general) && (
-              <>
-                {view.starts.length === 0 && <p className="formula__note">Nothing offers that combination. Try another choice.</p>}
-                {countryChips('Country', startCountries, startDest, (d) => (setStartCountry(d), pick.start && view.starts.find((u) => u.id === pick.start)?.dest !== d && choose({ start: null })))}
-                {view.starts.length > 0 && (
-                  <label className="formula__field">
-                    {PRE_LABEL[pick.pre]} at
-                    <select className="formula__select" value={pick.start ?? ''} onChange={(e) => choose({ start: e.target.value || null }, e.target.value ? 'degree' : undefined)}>
-                      <option value="">Choose a university…</option>
-                      {uniOptions(view.starts.filter((u) => u.dest === startDest))}
-                    </select>
-                  </label>
-                )}
-              </>
+                  {courseOfferingList.some((o) => o.instId) && (
+                    <label className="formula__field">
+                      {level === 'certificate' ? 'Certificate' : 'Professional'} at
+                      <select className="formula__select" value={courseKey ?? ''} onChange={(e) => setCourseKey(e.target.value || null)}>
+                        <option value="">Choose a college…</option>
+                        {courseOfferingList.map((o) => (
+                          <option key={o.key} value={o.key}>
+                            {`${FLAG[o.country]} ${o.instName ?? 'No particular college yet'}${o.costMYR != null ? ` · ${formatMYR(o.costMYR)}` : ''}`}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                </>
+              )}
+              {!level && (pick.pre === 'preu' ? preuSelect : pick.pre && startFieldSelect)}
+              {!level && pick.pre && (pick.field || general) && (
+                <>
+                  {view.starts.length === 0 && <p className="formula__note">Nothing offers that combination. Try another choice.</p>}
+                  {countryChips('Country', startCountries, startDest, (d) => (setStartCountry(d), pick.start && view.starts.find((u) => u.id === pick.start)?.dest !== d && choose({ start: null })))}
+                  {view.starts.length > 0 && (
+                    <label className="formula__field">
+                      {PRE_LABEL[pick.pre]} at
+                      <select className="formula__select" value={pick.start ?? ''} onChange={(e) => choose({ start: e.target.value || null }, e.target.value ? 'degree' : undefined)}>
+                        <option value="">Choose a university…</option>
+                        {uniOptions(view.starts.filter((u) => u.dest === startDest))}
+                      </select>
+                    </label>
+                  )}
+                </>
+              )}
+              </div>
             )}
           </>
         )}
@@ -528,7 +557,7 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
         )}
       </section>
 
-      <div ref={footerRef}>
+      <div className="formula__footer" ref={footerRef}>
         {level ? (
           <AddChainsFooter chains={offering ? [chainForOffering(offering)] : []} idleText="Finish the formula to add it" onApply={onApply} onPlaced={onPlaced} single />
         ) : (

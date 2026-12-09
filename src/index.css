@@ -15922,6 +15922,12 @@ div.pw-card__main {
   font-weight: 800;
   color: var(--text-h);
 }
+.pathway-added__note {
+  margin: -4px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #d9304a;
+}
 .pathway-added__steps {
   list-style: none;
   margin: 0;
@@ -16505,9 +16511,6 @@ div.pw-card__main {
   }
 }
 
-/* Leaves room for the Add to canvas bar when something is scrolled into view. */
-.formula__panel > :last-child,
-
 /* ---- Template builder: the Uni Enrol website palette: red, coral and orange, a teal accent and the yellow highlighter ---- */
 :root {
   --tpl-start: #d9304a;
@@ -16618,14 +16621,105 @@ p.formula-banner mark {
 .formula__choice[aria-pressed='true']::after {
   color: var(--tc);
 }
-.formula__panel .start-chip[aria-pressed='true'] {
+/* The small country, split and transfer chips: the chosen one is filled solid with a tick, the rest stay plain, so the difference is obvious. */
+.formula__panel .start-chip {
   background: var(--surface);
+  border-color: var(--border);
+  color: var(--text-h);
+  font-weight: 600;
+}
+.formula__panel .start-chip[aria-pressed='true'] {
+  background: var(--tc);
   border-color: var(--tc);
-  color: color-mix(in srgb, var(--tc) 85%, var(--text-h));
-  box-shadow: inset 0 0 0 1px var(--tc);
+  color: #fff;
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--tc) 35%, transparent);
+}
+.formula__panel .start-chip[aria-pressed='true']::before {
+  content: '✓ ';
+  font-weight: 800;
 }
 
 /* The template's footer: one pathway, so just a centred button. */
 .recommend-toplist__footer--single {
   justify-content: center;
+}
+
+/* ---- Template builder: the Add button stays pinned to the bottom of the box, and a chosen start slides in with its own fields ---- */
+.formula__footer {
+  position: sticky;
+  bottom: -16px;
+  z-index: 3;
+  margin-bottom: -16px;
+  background: var(--surface);
+}
+.formula__footer .recommend-toplist__footer {
+  position: static;
+  margin-bottom: 0;
+}
+/* Fields scrolled into view stop above the pinned button. */
+.formula__panel {
+  scroll-margin-bottom: 90px;
+}
+.formula__panel .formula__field,
+.formula__panel .formula__note,
+.formula__panel .start-chips {
+  scroll-margin-bottom: 90px;
+}
+
+@keyframes formula-slide-in {
+  from { transform: translateX(32px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.formula__slide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: formula-slide-in 0.25s ease-out;
+}
+.formula__drill-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 2px solid var(--tc);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text-h);
+}
+.formula__drill-head > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.formula__drill-head strong {
+  font-size: 15px;
+}
+.formula__drill-head small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.formula__drill-head .formula__choice-icon {
+  margin: 0;
+  font-size: 24px;
+}
+.formula__back {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tc) 14%, var(--surface));
+  color: var(--tc);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+.formula__back:hover {
+  background: color-mix(in srgb, var(--tc) 26%, var(--surface));
+}
+@media (prefers-reduced-motion: reduce) {
+  .formula__slide { animation: none; }
 }
