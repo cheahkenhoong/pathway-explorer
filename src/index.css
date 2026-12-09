@@ -16635,3 +16635,15 @@ p.formula-banner mark {
   padding: 3px 10px;
   font-size: 11.5px;
 }
+
+/* The Pre-U programme chips: a bold red outline with a clear (white) inside; the chosen one fills red. */
+.level-chips--sub .start-chip {
+  border: 2px solid #c4283a;
+  background: transparent;
+  color: #a51f30;
+  font-weight: 800;
+}
+.level-chips--sub .start-chip[aria-pressed='true'] {
+  background: #c4283a;
+  color: #fff;
+}
