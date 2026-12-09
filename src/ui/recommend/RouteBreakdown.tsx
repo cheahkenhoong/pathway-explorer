@@ -1,6 +1,9 @@
 import type { RecommendCandidate, RouteStage } from '../../engines/recommendTypes';
 import { formatYears, stageLabel } from '../../engines/recommendReportView';
 import { formatMYR, formatSmallMYR } from '../../utils/format';
+import { fieldNameFor } from '../../graph/fieldCatalog';
+import { programmeName } from '../../graph/browse';
+import { useGraphIndex } from '../../hooks/useGraphState';
 import { PathwayLogo } from './PathwayCard';
 
 /** A waiver that applies automatically once a stage is on the canvas (see graph/instantWaivers.ts). */
@@ -18,6 +21,16 @@ interface Props {
 
 /** Fees part by part (Foundation, local degree, overseas degree), with the scholarships and waivers on each, then the totals. */
 export function RouteBreakdown({ route, waiversFor, needsResults }: Props) {
+  const index = useGraphIndex();
+  const fieldName = fieldNameFor(route.fieldId);
+  /** What each stage is, in full: "Degree in Mechanical Engineering", "Foundation in Science", "A-Level". */
+  const stageName = (st: RouteStage): string => {
+    if (st.kind === 'preu') return stageLabel(st);
+    const node = index.graph.nodes[st.graphNodeId];
+    // A stage in this route's own field names the field; a broad one (a Foundation track) keeps its own name.
+    if (st.kind === 'foundation' && node && !st.graphNodeId.endsWith(`-${route.fieldId}`)) return programmeName(node.name);
+    return `${stageLabel(st)} in ${fieldName}`;
+  };
   const rows = route.stages.map((st) => ({ st, waivers: waiversFor?.(st) ?? [] }));
   const waiverTotal = rows.reduce((sum, r) => sum + r.waivers.reduce((n, w) => n + w.amountMYR, 0), 0);
   const net = route.netMYR ?? route.grossMYR;
@@ -32,7 +45,7 @@ export function RouteBreakdown({ route, waiversFor, needsResults }: Props) {
             <span className="route-breakdown__what">
               <b>{st.providerName}</b>
               <small>
-                {stageLabel(st)} · {formatYears(st.years)}
+                {stageName(st)} · {formatYears(st.years)}
               </small>
             </span>
             <span>{formatMYR(st.costMYR)}</span>

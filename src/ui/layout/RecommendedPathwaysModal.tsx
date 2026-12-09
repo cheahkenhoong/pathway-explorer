@@ -274,7 +274,7 @@ function RecommendedPathwaysBox({ index, rootGraphNodeId, onApply, onClose, init
     // Picked from "by field" at a shorter level, the field opens on that level's courses.
     const from = place.trail?.at(-1);
     const fromBrowse = from !== undefined && (from === 'browse:field' || from.startsWith('uni:'));
-    return <FieldSearchScreen key={screen} {...common} fieldId={fieldId} uniId={uniId} initialLevel={fromBrowse ? browse.level : undefined} onChangeStart={onChangeStart} />;
+    return <FieldSearchScreen key={screen} {...common} fieldId={fieldId} uniId={uniId} initialLevel={fromBrowse ? (fieldId === 'acca' ? 'professional' : browse.level) : undefined} preuNodeId={fromBrowse && browse.level === 'preu-degree' ? (browse.preu ?? undefined) : undefined} onChangeStart={onChangeStart} />;
   }
   if (screen.startsWith('programme:')) {
     const [programmeId, atUni] = screen.slice(10).split('@');
@@ -289,6 +289,8 @@ function RecommendedPathwaysBox({ index, rootGraphNodeId, onApply, onClose, init
         uniId={uniId}
         level={browse.level}
         onLevel={(level) => updateBrowse({ level })}
+        preu={browse.preu}
+        onPreu={(preu) => updateBrowse({ preu })}
         onPickField={(fieldId, level) => (updateBrowse({ level }), goTo(`field:${fieldId}@${uniId}`))}
         onPickProgramme={(ids) => goTo(`programme:${ids}@${uniId}`)}
         onChangeStart={onChangeStart}

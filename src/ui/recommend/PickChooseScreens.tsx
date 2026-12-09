@@ -2,12 +2,11 @@ import { useMemo } from 'react';
 import type { GraphIndex } from '../../graph/traversal';
 import { validNextSteps } from '../../graph/traversal';
 import { shortQualificationName } from '../../graph/qualificationLabel';
-import { browseByField, browseLevels, browseUniversities } from '../../graph/browse';
+import { browseByField, browseLevels, browseUniversities, isViaLevel } from '../../graph/browse';
+import { rootKindOf } from '../../graph/recommendCandidates';
 import { stageReach } from '../../graph/stageReach';
 import type { BrowseLevel, BrowseProgramme, FieldArea, UniSort } from '../../graph/browse';
 import { COURSE_LEVEL_LABEL } from '../../graph/programmeSearch';
-import { FOS_GROUPS } from '../../data/recommendPlaceholders';
-import { FIELD_CATALOG } from '../../graph/fieldCatalog';
 import type { Dest } from '../../engines/recommendTypes';
 import { TopListShell } from './TopListShell';
 import { useUniOffers } from './useUniOffers';
@@ -17,18 +16,19 @@ import { useStartInstitution } from './startInstitution';
 const DESTS: Dest[] = ['MY', 'UK', 'AU'];
 const COUNTRY: Record<Dest, string> = { MY: 'Malaysia', UK: 'United Kingdom', AU: 'Australia' };
 const FLAG: Record<Dest, string> = { MY: '🇲🇾', UK: '🇬🇧', AU: '🇦🇺' };
-const LEVEL_LABEL: Record<BrowseLevel, string> = { degree: 'Degree', ...COURSE_LEVEL_LABEL };
+const LEVEL_LABEL: Record<BrowseLevel, string> = { ...COURSE_LEVEL_LABEL, preu: 'Pre-U', degree: 'Degree', 'preu-degree': 'Pre-U → Degree', 'foundation-degree': 'Foundation → Degree', 'diploma-degree': 'Diploma → Degree' };
 
 /** What the student has narrowed Pick and Choose to; held by the pathways box so Back returns to the same view. */
 export interface BrowseState {
   level: BrowseLevel;
+  /** Under Pre-U → Degree: the one Pre-U programme chosen (a graph node id such as 'a_level'), or null for any. */
+  preu: string | null;
   dest: Dest;
-  uniFieldId: string | null;
   uniQuery: string;
   uniSort: UniSort;
 }
 
-export const INITIAL_BROWSE_STATE: BrowseState = { level: 'degree', dest: 'MY', uniFieldId: null, uniQuery: '', uniSort: 'qs' };
+export const INITIAL_BROWSE_STATE: BrowseState = { level: 'degree', preu: null, dest: 'MY', uniQuery: '', uniSort: 'qs' };
 
 interface ShellProps {
   onBack: () => void;
@@ -86,14 +86,17 @@ interface BrowseProps extends ShellProps {
 export function BrowseFieldScreen({ index, rootGraphNodeId, state, onState, onBack, onClose, onChangeStart, onPickField, onPickProgramme }: BrowseProps & { onPickField: (fieldId: string, level: BrowseLevel) => void; onPickProgramme: (nodeIds: string) => void }) {
   const options = useMemo(() => validNextSteps(index, rootGraphNodeId).filter((s) => s.node.type !== 'institution'), [index, rootGraphNodeId]);
   const reach = useMemo(() => stageReach(index, rootGraphNodeId), [index, rootGraphNodeId]);
-  const levels = useMemo(() => browseLevels(options, reach.canDegree), [options, reach]);
+  const levels = useMemo(() => browseLevels(options, reach.canDegree, rootKindOf(rootGraphNodeId) === 'secondary'), [options, reach, rootGraphNodeId]);
   const level = levels.includes(state.level) ? state.level : (levels[0] ?? 'degree');
-  const { programmes, countries, areas } = useMemo(() => browseByField(index, options, level, reach.fields), [index, options, level, reach]);
+  const preuProgrammes = useMemo(() => browseByField(index, options, 'preu').programmes, [index, options]);
+  const preu = level === 'preu-degree' && preuProgrammes.some((p) => p.ids[0] === state.preu) ? state.preu : null;
+  const { programmes, countries, areas } = useMemo(() => browseByField(index, options, level, reach.fields, preu), [index, options, level, reach, preu]);
   return (
     <TopListShell title="Choose by field of study" onBack={onBack} onClose={onClose}>
       <StartLine index={index} rootGraphNodeId={rootGraphNodeId} onChangeStart={onChangeStart} />
       <LevelChips levels={levels} level={level} onLevel={(l) => onState({ level: l })} />
-      {level !== 'degree' && (
+      {level === 'preu-degree' && <PreuChips programmes={preuProgrammes} value={preu} onChange={(id) => onState({ preu: id })} />}
+      {level !== 'degree' && !isViaLevel(level) && (
         <p className="browse-countries">
           Offered in{' '}
           {countries.map((c) => (
@@ -116,6 +119,23 @@ export function LevelChips({ levels, level, onLevel }: { levels: BrowseLevel[]; 
       {levels.map((l) => (
         <button key={l} type="button" className="start-chip" aria-pressed={level === l} onClick={() => onLevel(l)}>
           {LEVEL_LABEL[l]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** Under Pre-U → Degree: which Pre-U programme (A-Level → Degree, AUSMAT → Degree…), or any of them. */
+export function PreuChips({ programmes, value, onChange }: { programmes: BrowseProgramme[]; value: string | null; onChange: (nodeId: string | null) => void }) {
+  if (programmes.length === 0) return null;
+  return (
+    <div className="start-chips level-chips level-chips--sub" role="group" aria-label="Pre-U programme">
+      <button type="button" className="start-chip" aria-pressed={value === null} onClick={() => onChange(null)}>
+        Any Pre-U
+      </button>
+      {programmes.map((p) => (
+        <button key={p.name} type="button" className="start-chip" aria-pressed={value === p.ids[0]} onClick={() => onChange(p.ids[0])}>
+          {p.name} → Degree
         </button>
       ))}
     </div>
@@ -160,15 +180,12 @@ export function BrowseUniScreen({ index, rootGraphNodeId, state, onState, onBack
   const { all } = useUniOffers(index, rootGraphNodeId);
   const countries = DESTS.filter((d) => all.some((u) => u.dest === d));
   const dest = countries.includes(state.dest) ? state.dest : (countries[0] ?? 'MY');
-  const fieldsHere = useMemo(() => new Set(all.filter((u) => u.dest === dest).flatMap((u) => u.fieldIds)), [all, dest]);
-  // A field not taught in the country now on show no longer narrows the list.
-  const fieldId = state.uniFieldId && fieldsHere.has(state.uniFieldId) ? state.uniFieldId : null;
   const startInstId = useStartInstitution();
   const list = useMemo(() => {
-    const found = browseUniversities(all, dest, fieldId, state.uniQuery, state.uniSort);
+    const found = browseUniversities(all, dest, null, state.uniQuery, state.uniSort);
     // The university the student already studies at comes first.
     return startInstId ? [...found.filter((u) => u.id === startInstId), ...found.filter((u) => u.id !== startInstId)] : found;
-  }, [all, dest, fieldId, state.uniQuery, state.uniSort, startInstId]);
+  }, [all, dest, state.uniQuery, state.uniSort, startInstId]);
   return (
     <TopListShell title="Choose by university" onBack={onBack} onClose={onClose}>
       <div className="start-chips" role="group" aria-label="Country">
@@ -178,43 +195,30 @@ export function BrowseUniScreen({ index, rootGraphNodeId, state, onState, onBack
           </button>
         ))}
       </div>
-      <div className="browse-filters">
-        {fieldsHere.size > 0 && (
-          <select className="browse-filters__field" aria-label="Field of study" value={fieldId ?? ''} onChange={(e) => onState({ uniFieldId: e.target.value || null })}>
-            <option value="">All fields of study</option>
-            {FOS_GROUPS.map((g) => {
-              const ids = g.fieldIds.filter((id) => fieldsHere.has(id));
-              return (
-                ids.length > 0 && (
-                  <optgroup key={g.id} label={g.name}>
-                    {ids.map((id) => (
-                      <option key={id} value={id}>
-                        {FIELD_CATALOG.find((f) => f.id === id)?.name ?? id}
-                      </option>
-                    ))}
-                  </optgroup>
-                )
-              );
-            })}
-          </select>
-        )}
-        <input type="text" className="add-next-step__filter browse-filters__name" placeholder="Search by name…" aria-label="Search universities by name" value={state.uniQuery} onChange={(e) => onState({ uniQuery: e.target.value })} />
+      <div className="sort-seg" role="group" aria-label="Sort">
+        <span className="sort-seg__label">↕ Sort</span>
+        <span className="sort-seg__options">
+          <button type="button" className="sort-seg__btn" aria-pressed={state.uniSort === 'qs'} onClick={() => onState({ uniSort: 'qs' })}>
+            QS ranking
+          </button>
+          <button type="button" className="sort-seg__btn" aria-pressed={state.uniSort === 'name'} onClick={() => onState({ uniSort: 'name' })}>
+            A to Z
+          </button>
+        </span>
       </div>
-      <div className="start-chips browse-sort" role="group" aria-label="Sort">
-        <button type="button" className="start-chip" aria-pressed={state.uniSort === 'qs'} onClick={() => onState({ uniSort: 'qs' })}>
-          QS ranking
-        </button>
-        <button type="button" className="start-chip" aria-pressed={state.uniSort === 'name'} onClick={() => onState({ uniSort: 'name' })}>
-          A to Z
-        </button>
-      </div>
+      <label className="browse-search">
+        <span className="browse-search__icon" aria-hidden="true">
+          🔍
+        </span>
+        <input type="search" className="browse-search__input" placeholder="Search a university by name" aria-label="Search universities by name" value={state.uniQuery} onChange={(e) => onState({ uniQuery: e.target.value })} />
+      </label>
       <p className="browse-count">
         {list.length} {list.length === 1 ? 'university' : 'universities'}
       </p>
       <div className="browse-unis">
         {list.length === 0 && <p className="add-next-step__empty">No university matches. Try another name or field.</p>}
         {list.map((u) => (
-          <button key={u.id} type="button" className="browse-uni" onClick={() => onPickUni(u.id, fieldId)}>
+          <button key={u.id} type="button" className="browse-uni" onClick={() => onPickUni(u.id, null)}>
             <PathwayLogo name={u.name} size="md" />
             <span className="browse-uni__main">
               <strong>

@@ -1,5 +1,5 @@
 import type { Dest, RankedRoute, RecommendCandidate, UniInfo } from './recommendTypes';
-import { routeStyleOf } from './recommendReportView';
+import { routeStyleOf, stageLabel } from './recommendReportView';
 import type { RouteStyle } from './recommendReportView';
 import { isPopularUni } from '../data/readyMadeMock';
 import { QS_WORLD_LIMITS } from '../data/qsRanking';
@@ -178,7 +178,13 @@ export function partnerOf(c: RecommendCandidate): { id: string; name: string; ab
 }
 
 /** A route's kind, as the cards name it. */
-export const shapeOf = (c: RecommendCandidate): string => c.label ?? (c.pathway === 'Degree only' ? 'Degree' : c.pathway);
+export const shapeOf = (c: RecommendCandidate): string => {
+  if (c.label) return c.label;
+  if (c.pathway === 'Degree only') return 'Degree';
+  // "International Pre-U + Degree" names the actual Pre-U when it is known: "A-Level + Degree".
+  const pre = c.pathway === 'International Pre-U + Degree' ? c.stages.find((st) => st.kind === 'preu') : undefined;
+  return pre && stageLabel(pre) !== 'Pre-U' ? `${stageLabel(pre)} + Degree` : c.pathway;
+};
 
 /**
  * Collapses a list of routes into one group per graduating university (Foundation, Pre-University, "Taylor's to Sunderland" and "Sunway to

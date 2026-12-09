@@ -31,9 +31,13 @@ export const STAGE_LABEL: Record<StageKind, string> = {
   degree: 'Degree',
 };
 
-/** The stage type, naming the qualification where it is the provider's own (Monash's Pre-U is MUFY). */
+/** The Pre-U programmes by their own short names (local literal table: nothing else reads it). */
+const PREU_NAME: Record<string, string> = { a_level: 'A-Level', ibdp: 'IBDP', ausmat: 'AUSMAT', sace: 'SACE/SAM', cimp: 'CIMP', stpm: 'STPM', matrikulasi: 'Matriculation', uec: 'UEC' };
+
+/** The stage type, naming the qualification where it is known: a Pre-U reads as "A-Level" (Monash's is "Pre-U (MUFY)"). */
 export function stageLabel(st: Pick<RouteStage, 'kind' | 'graphNodeId'>): string {
-  return st.kind === 'preu' && st.graphNodeId === 'mufy' ? 'Pre-U (MUFY)' : STAGE_LABEL[st.kind];
+  if (st.kind !== 'preu') return STAGE_LABEL[st.kind];
+  return st.graphNodeId === 'mufy' ? 'Pre-U (MUFY)' : (PREU_NAME[st.graphNodeId] ?? STAGE_LABEL.preu);
 }
 
 export function formatYears(years: number): string {

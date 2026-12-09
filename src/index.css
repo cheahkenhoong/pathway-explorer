@@ -15302,29 +15302,71 @@ div.pw-card__main {
 }
 
 /* ---- Pick and Choose, by university ---- */
-.browse-filters {
+.browse-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 320px;
+  margin: 6px 0 2px;
+  padding: 0 10px;
+  border: 1.5px solid var(--text-h);
+  border-radius: 999px;
+  background: var(--surface);
+}
+.browse-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.browse-search__icon {
+  font-size: 13px;
+}
+.browse-search__input {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-size: 13.5px;
+}
+.browse-search__input::placeholder {
+  color: var(--text-muted);
+}
+/* A sort is not a filter: the same round chips, but black and white (not the purple of the filters), under a "Sort" label. */
+.sort-seg {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  margin: 6px 0;
+  margin: 4px 0;
 }
-.browse-filters__field,
-.browse-filters__name {
-  flex: 1 1 200px;
-  min-width: 0;
+.sort-seg__label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
-.browse-filters__field {
-  padding: 8px 10px;
-  border: 1.5px solid var(--border);
-  border-radius: 8px;
+.sort-seg__options {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sort-seg__btn {
+  padding: 6px 14px;
+  border: 1.5px solid var(--text-h);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--text-h);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
+  cursor: pointer;
 }
-.browse-sort {
-  justify-content: flex-start;
+.sort-seg__btn[aria-pressed='true'] {
+  background: var(--text-h);
+  color: var(--surface);
 }
 .browse-count {
   margin: 0;
@@ -16578,3 +16620,18 @@ p.formula-banner mark {
 .route-opt__details--inline { margin: 0 0 0 4px; }
 
 .route-opt__path-uni { font-weight: 700; color: var(--text-h); }
+
+/* The second row of level chips (which Pre-U programme): set in a little, so it reads as a part of the chip above. */
+.level-chips--sub {
+  margin-top: -2px;
+  padding-left: 12px;
+  border-left: 3px solid var(--border);
+}
+
+.level-chips--sub {
+  gap: 6px;
+}
+.level-chips--sub .start-chip {
+  padding: 3px 10px;
+  font-size: 11.5px;
+}

@@ -13,13 +13,13 @@ export interface StudentCandidates {
   noResults: boolean;
 }
 
-export function useStudentCandidates(index: GraphIndex, rootNodeId: string, fieldId: string | null, focusInstId?: string, includeUpgrades = false): StudentCandidates {
+export function useStudentCandidates(index: GraphIndex, rootNodeId: string, fieldId: string | null, focusInstId?: string, includeUpgrades = false, preuNodeId?: string): StudentCandidates {
   const { resultsByLevel, aggregateResultsByLevel } = useLeveledResults();
   const rootInstId = useStartInstitution();
   const supported = rootKindOf(rootNodeId) !== null;
   const data = useMemo(
-    () => (supported && fieldId ? buildCandidateIndex({ index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades, rootInstId }) : null),
-    [supported, index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades, rootInstId],
+    () => (supported && fieldId ? buildCandidateIndex({ index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades, rootInstId, preuNodeId }) : null),
+    [supported, index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades, rootInstId, preuNodeId],
   );
   const noResults = (resultsByLevel[rootNodeId]?.length ?? 0) === 0 && !aggregateResultsByLevel[rootNodeId];
   return { data, supported, noResults };

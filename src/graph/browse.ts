@@ -6,6 +6,7 @@ import { validNextSteps } from './traversal';
 import type { GraphIndex, StepOption } from './traversal';
 import { FIELD_CATALOG } from './fieldCatalog';
 import { courseLevelOf, courseOfferings, courseOptions, COURSE_LEVEL_ORDER, NO_COLLEGE_PREU } from './programmeSearch';
+import { typeBucketFor } from './stepBuckets';
 import type { CourseLevel, CourseOffering } from './programmeSearch';
 import { searchableFieldsFor } from './searchableFields';
 import { searchUniversities, searchableUniversitiesFor } from './universitySearch';
@@ -15,12 +16,58 @@ import { isFieldSearch } from './fieldSearch';
 import { FOS_GROUPS } from '../data/recommendPlaceholders';
 import type { Dest } from '../engines/recommendTypes';
 
-export type BrowseLevel = 'degree' | CourseLevel;
+/** A degree reached through one stage first: "Foundation → Degree". Only offered from a school start, where the stage before the degree is a choice. */
+export type ViaLevel = 'preu-degree' | 'foundation-degree' | 'diploma-degree';
+export type BrowseLevel = 'degree' | CourseLevel | ViaLevel;
 
-/** The levels a student can browse from here: a degree, and whichever shorter courses follow their starting point. */
-export function browseLevels(options: StepOption[], canDegree = true): BrowseLevel[] {
+const VIA_STAGE: Record<ViaLevel, CourseLevel> = { 'preu-degree': 'preu', 'foundation-degree': 'foundation', 'diploma-degree': 'diploma' };
+export const VIA_LEVELS = Object.keys(VIA_STAGE) as ViaLevel[];
+export const isViaLevel = (l: BrowseLevel): l is ViaLevel => l in VIA_STAGE;
+/** The stage a "X → Degree" level goes through (null for any other level). */
+export const viaStageOf = (l: BrowseLevel): CourseLevel | null => (isViaLevel(l) ? VIA_STAGE[l] : null);
+
+/** Certificate and Professional are left to Build: Pick and Choose offers neither as a level. (ACCA is still listed under Business: see withProfessionalFields.) */
+const BUILD_ONLY_LEVELS: ReadonlySet<CourseLevel> = new Set(['certificate', 'professional']);
+
+/** The order from a school start: through Pre-U, Foundation or Diploma to a degree, then a Diploma or Pre-U on its own. */
+const SCHOOL_LADDER: BrowseLevel[] = ['preu-degree', 'foundation-degree', 'diploma-degree', 'diploma', 'preu'];
+
+/**
+ * The levels a student can browse from here. From a school start they read as pathways (Pre-U → Degree, Foundation → Degree, Diploma → Degree,
+ * Diploma, Pre-U); from anywhere else, a degree and whichever shorter courses follow their starting point.
+ */
+export function browseLevels(options: StepOption[], canDegree = true, fromSchool = false): BrowseLevel[] {
   const present = new Set(courseOptions(options).map((o) => courseLevelOf(o)));
-  return [...(canDegree ? (['degree'] as const) : []), ...COURSE_LEVEL_ORDER.filter((l) => present.has(l))];
+  if (fromSchool) {
+    const ladder = SCHOOL_LADDER.filter((l) => {
+      const stage = viaStageOf(l) ?? (l as CourseLevel);
+      return present.has(stage) && (!isViaLevel(l) || canDegree);
+    });
+    if (ladder.length > 0) return ladder;
+  }
+  const all = [...(canDegree ? (['degree'] as const) : []), ...COURSE_LEVEL_ORDER.filter((l) => present.has(l))];
+  const kept = all.filter((l) => !(l !== 'degree' && BUILD_ONLY_LEVELS.has(l as CourseLevel)));
+  return kept.length > 0 ? kept : all;
+}
+
+/** The degree fields reachable by going through `stage` first (the fields of the degrees that follow it). */
+function viaFields(index: GraphIndex, options: StepOption[], stage: CourseLevel): Set<string> {
+  const out = new Set<string>();
+  for (const o of courseOptions(options).filter((x) => courseLevelOf(x) === stage)) {
+    for (const next of validNextSteps(index, o.node.id)) if (next.node.type !== 'institution' && next.node.field && typeBucketFor(next) === 'degree') out.add(next.node.field);
+  }
+  return out;
+}
+
+/** The degree fields reachable through one particular Pre-U programme (A-Level, AUSMAT…). */
+export function preuDegreeFields(index: GraphIndex, options: StepOption[], preuNodeId: string): Set<string> {
+  return viaFields(index, options.filter((o) => o.node.id === preuNodeId), 'preu');
+}
+
+/** ACCA and the like sit under their field (Business, next to Accounting) instead of under a Professional level of their own. */
+function professionalFieldIds(options: StepOption[]): string[] {
+  const known = new Set(FIELD_CATALOG.map((f) => f.id));
+  return courseOptions(options).flatMap((o) => (courseLevelOf(o) === 'professional' && o.node.field && known.has(o.node.field) ? [o.node.field] : []));
 }
 
 export interface FieldArea {
@@ -69,14 +116,21 @@ const inAreas = (ids: ReadonlySet<string>): FieldArea[] =>
     fields: g.fieldIds.filter((id) => ids.has(id)).map((id) => ({ id, name: FIELD_CATALOG.find((f) => f.id === id)?.name ?? id })),
   })).filter((area) => area.fields.length > 0);
 
-export function browseByField(index: GraphIndex, options: StepOption[], level: BrowseLevel, degreeFields: ReadonlySet<string> | null = null): FieldBrowse {
-  if (level === 'degree') return { programmes: [], countries: COUNTRY_ORDER, areas: inAreas(new Set(searchableFieldsFor(index).map((f) => f.id).filter((id) => !degreeFields || degreeFields.has(id)))) };
+export function browseByField(index: GraphIndex, options: StepOption[], level: BrowseLevel, degreeFields: ReadonlySet<string> | null = null, preuNodeId: string | null = null): FieldBrowse {
+  const pro = professionalFieldIds(options);
+  const degrees = new Set(searchableFieldsFor(index).map((f) => f.id).filter((id) => !degreeFields || degreeFields.has(id)));
+  if (level === 'degree') return { programmes: [], countries: COUNTRY_ORDER, areas: inAreas(new Set([...degrees, ...pro])) };
+  const via = viaStageOf(level);
+  if (via) {
+    const reached = via === 'preu' && preuNodeId ? preuDegreeFields(index, options, preuNodeId) : viaFields(index, options, via);
+    return { programmes: [], countries: COUNTRY_ORDER, areas: inAreas(new Set([...[...degrees].filter((id) => reached.has(id)), ...pro])) };
+  }
   const here = courseOptions(options).filter((o) => courseLevelOf(o) === level && !NO_COLLEGE_PREU.has(o.node.id));
   const known = new Set(FIELD_CATALOG.map((f) => f.id));
   return {
     programmes: byProgramme(here.filter((o) => !o.node.field || !known.has(o.node.field))),
     countries: COUNTRY_ORDER.filter((c) => here.some((o) => o.node.countryDestination === c)),
-    areas: inAreas(new Set(here.flatMap((o) => (o.node.field && known.has(o.node.field) ? [o.node.field] : [])))),
+    areas: inAreas(new Set([...here.flatMap((o) => (o.node.field && known.has(o.node.field) ? [o.node.field] : [])), ])),
   };
 }
 
@@ -109,33 +163,42 @@ export interface UniOffer {
   /** Its courses short of a degree (or beyond one). */
   courses: CourseOffering[];
   levels: BrowseLevel[];
+  /** From a school start: the degree fields it teaches that can be reached through each of Pre-U, Foundation and Diploma. */
+  viaFields: Partial<Record<ViaLevel, string[]>>;
 }
 
 /** One offer per university and college in `all` (already limited to what can follow the stage). */
-export function uniOffers(index: GraphIndex, options: StepOption[], all: readonly BrowseUniversity[], canDegree: boolean): Map<string, UniOffer> {
+export function uniOffers(index: GraphIndex, options: StepOption[], all: readonly BrowseUniversity[], canDegree: boolean, fromSchool = false): Map<string, UniOffer> {
   const byUni = new Map<string, CourseOffering[]>();
   for (const o of courseOfferings(index, options)) if (o.instId) byUni.set(o.instId, [...(byUni.get(o.instId) ?? []), o]);
   const tops = new Set(FIELD_CATALOG.filter((f) => validNextSteps(index, `diploma-${f.id}`).some((s) => s.node.id === `uk-degree-topup-${f.id}`)).map((f) => f.id));
+  const reached = fromSchool && canDegree ? Object.fromEntries(VIA_LEVELS.map((l) => [l, viaFields(index, options, VIA_STAGE[l])])) as Record<ViaLevel, Set<string>> : null;
   return new Map(
     all.map((uni) => {
       const courses = byUni.get(uni.id) ?? [];
       const degreeFields = canDegree ? uni.fieldIds : [];
       const topUpFields = canDegree ? [...tops].filter((f) => !degreeFields.includes(f) && courses.some((c) => c.option.node.id === `diploma-${f}`)) : [];
       const present = new Set(courses.map((c) => c.level));
-      const levels: BrowseLevel[] = [...(degreeFields.length + topUpFields.length > 0 ? (['degree'] as const) : []), ...COURSE_LEVEL_ORDER.filter((l) => present.has(l))];
-      return [uni.id, { degreeFields, topUpFields, courses, levels }];
+      const viaHere: Partial<Record<ViaLevel, string[]>> = reached ? Object.fromEntries(VIA_LEVELS.map((l) => [l, degreeFields.filter((f) => reached[l].has(f))])) : {};
+      const all: BrowseLevel[] = [...(degreeFields.length + topUpFields.length > 0 ? (['degree'] as const) : []), ...COURSE_LEVEL_ORDER.filter((l) => present.has(l))];
+      const ladder = reached ? SCHOOL_LADDER.filter((l) => (isViaLevel(l) ? (viaHere[l]?.length ?? 0) + (l === 'diploma-degree' ? topUpFields.length : 0) > 0 : present.has(l as CourseLevel))) : [];
+      const kept = all.filter((l) => !(l !== 'degree' && BUILD_ONLY_LEVELS.has(l as CourseLevel)));
+      const levels = ladder.length > 0 ? ladder : kept.length > 0 ? kept : all;
+      return [uni.id, { degreeFields, topUpFields, courses, levels, viaFields: viaHere }];
     }),
   );
 }
 
 /** The fields a university offers at a level, and its programmes there that belong to no single field. */
 export function uniAtLevel(offer: UniOffer, level: BrowseLevel): { areas: FieldArea[]; programmes: BrowseProgramme[] } {
-  if (level === 'degree') return { areas: inAreas(new Set([...offer.degreeFields, ...offer.topUpFields])), programmes: [] };
-  const here = offer.courses.filter((c) => c.level === level);
   const known = new Set(FIELD_CATALOG.map((f) => f.id));
   const field = (c: CourseOffering) => c.option.node.field;
+  const pro = offer.courses.filter((c) => c.level === 'professional').flatMap((c) => (field(c) && known.has(field(c)!) ? [field(c)!] : []));
+  if (level === 'degree') return { areas: inAreas(new Set([...offer.degreeFields, ...offer.topUpFields, ...pro])), programmes: [] };
+  if (isViaLevel(level)) return { areas: inAreas(new Set([...(offer.viaFields[level] ?? []), ...(level === 'diploma-degree' ? offer.topUpFields : []), ...pro])), programmes: [] };
+  const here = offer.courses.filter((c) => c.level === level);
   return {
-    areas: inAreas(new Set(here.flatMap((c) => (field(c) && known.has(field(c)!) ? [field(c)!] : [])))),
+    areas: inAreas(new Set([...here.flatMap((c) => (field(c) && known.has(field(c)!) ? [field(c)!] : [])), ])),
     programmes: byProgramme(here.filter((c) => !field(c) || !known.has(field(c)!)).map((c) => c.option)),
   };
 }
