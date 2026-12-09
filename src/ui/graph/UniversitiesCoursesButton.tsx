@@ -702,9 +702,6 @@ export function UniversitiesCoursesButton({
                       <>
                         {' — '}
                         {selectedOption.edge.offeringCourseName}
-                        {selectedOption.edge.offeringCourseName.endsWith('(approx.)') && (
-                          <span title="Conventional title — not a confirmed catalogue name"> †</span>
-                        )}
                       </>
                     )}
                   </p>

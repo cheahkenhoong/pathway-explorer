@@ -135,12 +135,12 @@ export function generateResearchEligibilityRules(fieldIds: string[]): Eligibilit
         description: (ctx) => {
           const programmeName = secondaryProgrammeName(ctx);
           if (!programmeName) {
-            return 'Indicative: SPM, IGCSE and IB MYP candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects) and meet the credit floor to progress here.';
+            return 'SPM, IGCSE and IB MYP candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects) and meet the credit floor to progress here.';
           }
           const base =
             level === 'diploma'
               ? (() => {
-                  const floorText = `Indicative MQA baseline (not field-specific): ${DIPLOMA_GENERIC_FLOOR.credits}, any subjects.`;
+                  const floorText = `MQA baseline: ${DIPLOMA_GENERIC_FLOOR.credits}, any subjects.`;
                   const subjects = secondaryRow(ctx)?.prerequisiteSubjects;
                   return diplomaSubjectCondition(ctx) && subjects
                     ? `${floorText} This field also typically expects: ${subjects.trim()}.`
@@ -228,7 +228,7 @@ export function generateResearchEligibilityRules(fieldIds: string[]): Eligibilit
       description: (ctx) => {
         const programmeName = programmeNameForParent(ctx.parentNodeId);
         if (!programmeName) {
-          return 'Indicative: entry requirements vary by qualifying programme — enter results on the previous step to see a sourced check.';
+          return 'Entry requirements vary by qualifying programme — enter results on the previous step to see a sourced check.';
         }
         return describeRow(degreeRow(ctx), programmeName, fieldLabel);
       },
@@ -268,8 +268,8 @@ export function generateResearchEligibilityRules(fieldIds: string[]): Eligibilit
         const qualification = isSecondaryId(ctx.parentNodeId) ? SECONDARY_LABEL[ctx.parentNodeId] : 'SPM';
         const subjects = isSecondaryId(ctx.parentNodeId) ? certificateSubjectsText(ctx.parentNodeId, requireBmCredit) : 'Bahasa Melayu and Sejarah';
         return requireBmCredit
-          ? `Indicative: ${qualification} candidates need ${subjects}, plus a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to enter here. Other qualifications are treated as open entry in this prototype.`
-          : `Indicative: ${qualification} candidates need ${subjects}, plus a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to progress here. Other qualifications are treated as open entry in this prototype.`;
+          ? `${qualification} candidates need ${subjects}, plus a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to enter here. Other qualifications are treated as open entry.`
+          : `${qualification} candidates need ${subjects}, plus a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to progress here. Other qualifications are treated as open entry.`;
       },
       evaluate: (ctx) => {
         const hasAnyResult = ctx.parentLevelResults.length > 0 || ctx.parentAggregateResult !== undefined;
@@ -315,8 +315,8 @@ export function generateResearchEligibilityRules(fieldIds: string[]): Eligibilit
         const qualification = isSecondaryId(ctx.parentNodeId) ? SECONDARY_LABEL[ctx.parentNodeId] : 'SPM';
         const subjects = isSecondaryId(ctx.parentNodeId) ? certificateSubjectsText(ctx.parentNodeId) : 'Bahasa Melayu and Sejarah';
         return nodeId === 'foundation-science-track'
-          ? `Indicative: ${qualification} candidates need ${subjects}, plus a 5-credit ${qualification} floor including Mathematics and at least 2 of Biology/Physics/Chemistry, to enter here. Other qualifications are treated as open entry in this prototype.`
-          : `Indicative: ${qualification} candidates need ${subjects}, plus a general 5-credit ${qualification} floor, to enter here. Other qualifications are treated as open entry in this prototype.`;
+          ? `${qualification} candidates need ${subjects}, plus a 5-credit ${qualification} floor including Mathematics and at least 2 of Biology/Physics/Chemistry, to enter here. Other qualifications are treated as open entry.`
+          : `${qualification} candidates need ${subjects}, plus a general 5-credit ${qualification} floor, to enter here. Other qualifications are treated as open entry.`;
       },
       evaluate: (ctx) => {
         const hasAnyResult = ctx.parentLevelResults.length > 0 || ctx.parentAggregateResult !== undefined;

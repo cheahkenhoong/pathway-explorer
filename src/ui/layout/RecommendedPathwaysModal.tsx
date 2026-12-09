@@ -8,6 +8,10 @@ import { QsRankedScreen } from '../recommend/QsRankedScreen';
 import { QsSubjectScreen } from '../recommend/QsSubjectScreen';
 import { FieldSearchScreen } from '../recommend/FieldSearchScreen';
 import { UniFieldsScreen } from '../recommend/UniFieldsScreen';
+import { ProgrammeScreen } from '../recommend/ProgrammeScreen';
+import { BrowseFieldScreen, BrowseUniScreen, INITIAL_BROWSE_STATE, PickTrackScreen } from '../recommend/PickChooseScreens';
+import type { BrowseState } from '../recommend/PickChooseScreens';
+import { TemplateScreen } from '../recommend/TemplateScreen';
 import { screenForTarget } from '../recommend/recommendMenu';
 import type { RecommendTarget } from '../recommend/recommendMenu';
 import { ReadyMadeScreen } from '../recommend/ReadyMadeScreen';
@@ -64,7 +68,7 @@ interface RecommendedPathwaysModalProps {
 }
 
 /** Where the modal is: the home menu, one category's options, or a screen (remembering its category for Back). */
-type Place = { kind: 'home' } | { kind: 'category'; category: CategoryKey } | { kind: 'screen'; screen: ScreenKey; category: CategoryKey };
+type Place = { kind: 'home' } | { kind: 'category'; category: CategoryKey } | { kind: 'screen'; screen: ScreenKey; category: CategoryKey; trail?: ScreenKey[] };
 
 /**
  * "Uni Enrol's University Pathway Recommendations" — opens on a home menu of six
@@ -80,6 +84,10 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
     return screen ? { kind: 'screen', screen, category: 'fos' } : { kind: 'home' };
   });
   const [justAdded, setJustAdded] = useState(false);
+  const [browse, setBrowse] = useState<BrowseState>(INITIAL_BROWSE_STATE);
+  const updateBrowse = (next: Partial<BrowseState>) => setBrowse((prev) => ({ ...prev, ...next }));
+  /** Opens a screen on top of the one showing, so Back returns to it. */
+  const goTo = (screen: ScreenKey) => setPlace((p) => ({ kind: 'screen', screen, category: 'fos', trail: p.kind === 'screen' ? [...(p.trail ?? []), p.screen] : [] }));
 
   /** Shared by every category's confirm button — checks getHideAddedInfo() so a student who's
    * dismissed the message for good just closes straight back to the canvas regardless of which
@@ -98,10 +106,13 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
   /** Back from a screen: to its category's options, or home when the category only has that one screen. */
   const backFromScreen = () => {
     if (place.kind !== 'screen') return goHome();
+    const trail = place.trail ?? [];
+    if (trail.length > 0) return setPlace({ ...place, screen: trail[trail.length - 1], trail: trail.slice(0, -1) });
+    if (place.screen === 'browse' || place.screen === 'template') return onClose();
     // A field's routes at a university opened from the search box go back to that university's fields; a field or a university's fields on its
     // own have no menu behind them: Back returns to the canvas.
     if (place.screen.startsWith('field:') && place.screen.includes('@')) return setPlace({ kind: 'screen', screen: `uni:${place.screen.split('@')[1]}`, category: 'fos' });
-    if (place.screen.startsWith('field:') || place.screen.startsWith('uni:')) return onClose();
+    if (place.screen.startsWith('field:') || place.screen.startsWith('uni:') || place.screen.startsWith('programme:')) return onClose();
     const cat = categoryOf(place.category);
     setPlace(cat.options.length > 1 ? { kind: 'category', category: cat.key } : { kind: 'home' });
   };
@@ -109,36 +120,47 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
   if (justAdded) {
     return (
       <div className="modal-overlay" onClick={onClose} {...WALL_GARDEN_EXEMPT_PROPS}>
-        <div className="modal-surface recommended-pathways-modal" onClick={(e) => e.stopPropagation()}>
-          <div className="modal-surface__header">
-            <span className="modal-surface__title">Pathway Added</span>
-            <button type="button" className="modal-surface__close" onClick={onClose} aria-label="Close">
-              ✕
-            </button>
+        <div className="modal-surface pathway-added" role="dialog" aria-label="Pathway added" onClick={(e) => e.stopPropagation()}>
+          <button type="button" className="modal-surface__close pathway-added__close" onClick={onClose} aria-label="Close">
+            ✕
+          </button>
+          <div className="pathway-added__hero">
+            <span className="pathway-added__tick" aria-hidden="true">
+              <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+            <h2 className="pathway-added__title">Pathway added</h2>
           </div>
-          <div className="modal-surface__body">
-            <ul className="recommended-pathways-modal__added-info">
-              <li>
-                Enter your results in <em>1. Enter … Results</em> to see scholarships and net fees
-              </li>
-              <li>
-                Then choose a specific course or change university in <em>2. Choose Uni &amp; Course</em>
-              </li>
-              <li>Feel free to modify your pathway and have fun!</li>
-            </ul>
-          </div>
-          <ModalDoneFooter onClose={onClose}>
-            <button
-              type="button"
-              className="recommended-pathways-modal__added-info-dismiss"
-              onClick={() => {
-                setHideAddedInfo();
-                onClose();
-              }}
-            >
-              Don't show this again
-            </button>
-          </ModalDoneFooter>
+          <ol className="pathway-added__steps">
+            <li>
+              <span className="pathway-added__number">1</span>
+              <span>
+                <strong>Enter your results</strong>
+                <small>See scholarships and net fees</small>
+              </span>
+            </li>
+            <li>
+              <span className="pathway-added__number">2</span>
+              <span>
+                <strong>Choose your course</strong>
+                <small>Or change university</small>
+              </span>
+            </li>
+          </ol>
+          <button type="button" className="pathway-added__done" autoFocus onClick={onClose}>
+            Got it
+          </button>
+          <button
+            type="button"
+            className="pathway-added__dismiss"
+            onClick={() => {
+              setHideAddedInfo();
+              onClose();
+            }}
+          >
+            Don't show this again
+          </button>
         </div>
       </div>
     );
@@ -223,17 +245,43 @@ export function RecommendedPathwaysModal({ index, rootGraphNodeId, onApply, onCl
     );
   }
 
-  const common = { index, rootGraphNodeId, onBack: backFromScreen, onClose: backFromScreen, onApply, onPlaced: handlePlaced };
-
   const screen = place.screen;
+  // In Pick and Choose, ✕ and Done close the whole box (Back is the way to step back); elsewhere they step back, as before.
+  const browsing = screen.startsWith('browse') || screen === 'template' || (place.trail?.length ?? 0) > 0;
+  const common = { index, rootGraphNodeId, onBack: backFromScreen, onClose: browsing ? onClose : backFromScreen, onApply, onPlaced: handlePlaced };
+  if (screen === 'template') return <TemplateScreen {...common} onChangeStart={onChangeStart} />;
+  if (screen === 'browse') return <PickTrackScreen {...common} onTrack={(track) => goTo(track === 'field' ? 'browse:field' : 'browse:uni')} />;
+  const browseProps = { ...common, state: browse, onState: updateBrowse, onChangeStart };
+  if (screen === 'browse:field') return <BrowseFieldScreen {...browseProps} onPickField={(fieldId, level) => (updateBrowse({ level }), goTo(`field:${fieldId}`))} onPickProgramme={(nodeId) => goTo(`programme:${nodeId}`)} />;
+  if (screen === 'browse:uni') {
+    return <BrowseUniScreen {...browseProps} onPickUni={(uniId, fieldId) => (updateBrowse({ level: 'degree' }), goTo(fieldId ? `field:${fieldId}@${uniId}` : `uni:${uniId}`))} />;
+  }
   if (screen === 'fos-browse') return <ReadyMadeScreen {...common} />;
   if (screen.startsWith('field:')) {
     const [fieldId, uniId] = screen.slice(6).split('@');
-    return <FieldSearchScreen key={screen} {...common} fieldId={fieldId} uniId={uniId} onChangeStart={onChangeStart} />;
+    // Picked from "by field" at a shorter level, the field opens on that level's courses.
+    const from = place.trail?.at(-1);
+    const fromBrowse = from !== undefined && (from === 'browse:field' || from.startsWith('uni:'));
+    return <FieldSearchScreen key={screen} {...common} fieldId={fieldId} uniId={uniId} initialLevel={fromBrowse ? browse.level : undefined} onChangeStart={onChangeStart} />;
+  }
+  if (screen.startsWith('programme:')) {
+    const [programmeId, atUni] = screen.slice(10).split('@');
+    return <ProgrammeScreen key={screen} {...common} programmeId={programmeId} uniId={atUni} onChangeStart={onChangeStart} />;
   }
   if (screen.startsWith('uni:')) {
     const uniId = screen.slice(4);
-    return <UniFieldsScreen key={screen} {...common} uniId={uniId} onPickField={(fieldId) => setPlace({ kind: 'screen', screen: `field:${fieldId}@${uniId}`, category: 'fos' })} onChangeStart={onChangeStart} />;
+    return (
+      <UniFieldsScreen
+        key={screen}
+        {...common}
+        uniId={uniId}
+        level={browse.level}
+        onLevel={(level) => updateBrowse({ level })}
+        onPickField={(fieldId, level) => (updateBrowse({ level }), goTo(`field:${fieldId}@${uniId}`))}
+        onPickProgramme={(ids) => goTo(`programme:${ids}@${uniId}`)}
+        onChangeStart={onChangeStart}
+      />
+    );
   }
   if (screen === 'qs-subject') return <QsSubjectScreen {...common} />;
   if (screen === 'qs:MY' || screen === 'qs:UK' || screen === 'qs:AU') return <QsRankedScreen key={screen} {...common} dest={screen.slice(3) as 'MY' | 'UK' | 'AU'} topN={10} />;

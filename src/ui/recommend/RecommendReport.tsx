@@ -196,7 +196,7 @@ function UniversityCard({ entry, info, form, profile, fieldName, selected, onTog
                     {r.priority && <span className="recommend-star" title="One of your top 3 priorities"> ★</span>}
                     {': '}
                     {r.detail}
-                    {r.quality !== 'sourced' && <span className="recommend-proto-badge">prototype data</span>}
+                    
                   </span>
                 </li>
               ))}

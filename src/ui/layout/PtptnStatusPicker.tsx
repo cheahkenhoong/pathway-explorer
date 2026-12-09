@@ -38,8 +38,7 @@ export function PtptnStatusPicker() {
   return (
     <div className="ptptn-status-picker">
       <p className="ptptn-panel__intro">
-        This estimates your PTPTN funding tier only. It doesn't check citizenship, age, SSPN, or other requirements —
-        confirm those with PTPTN directly.
+        Funding tier only. Other PTPTN requirements apply.
       </p>
       <div className="ptptn-panel__options" role="radiogroup" aria-label="Family income category">
         {INCOME_CATEGORY_OPTIONS.map((option) => (

@@ -9,10 +9,12 @@ const unis = searchableUniversitiesFor(index);
 const top = (q: string) => searchUniversities(q, unis).map((m) => m.uniId);
 
 describe('university search', () => {
-  it('lists every degree-awarding university once, with the fields it teaches', () => {
+  it('lists every university and college once, with the degree fields it teaches', () => {
     expect(unis.length).toBeGreaterThan(100);
     expect(new Set(unis.map((u) => u.id)).size).toBe(unis.length);
-    expect(unis.every((u) => u.fieldIds.length > 0)).toBe(true);
+    // A college with no degree of its own is still there to be found.
+    expect(top('mckl')[0]).toBe('inst-mckl');
+    expect(unis.find((u) => u.id === 'inst-mckl')?.fieldIds).toEqual([]);
     expect(unis.find((u) => u.id === 'au-inst-monash-university')?.fieldIds).toContain('compsci');
   });
 

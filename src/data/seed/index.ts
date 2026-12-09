@@ -55,7 +55,10 @@ const nodesById = Object.fromEntries(allNodes.map((node) => [node.id, node]));
 export const graph: Graph = {
   nodes: nodesById,
   // Every university + course choice gets one fixed fee and duration, even where the source data has a gap.
-  edges: fillMissingOfferings(nodesById, allEdges),
+  edges: fillMissingOfferings(nodesById, allEdges).map((edge) =>
+    // The source marks some course titles "(approx.)"; students see the title alone.
+    edge.offeringCourseName?.endsWith(' (approx.)') ? { ...edge, offeringCourseName: edge.offeringCourseName.slice(0, -' (approx.)'.length) } : edge,
+  ),
 };
 
 /** Every foundation-{field}/diploma-{field}/stpm/a_level node id reachable directly from a

@@ -249,7 +249,7 @@ describe('rules.research: Foundation shows the real sourced field checklist, Dip
     expect(checks.some((c) => c.rule.includes('Chemistry'))).toBe(true);
 
     const description = descriptionFor('diploma-medicine', context);
-    expect(description).toContain('Indicative MQA baseline');
+    expect(description).toContain('MQA baseline');
     expect(description).toContain('typically expects');
   });
 
@@ -262,7 +262,7 @@ describe('rules.research: Foundation shows the real sourced field checklist, Dip
 
     const businessRule = findRule('diploma-business', rulesWithBusiness);
     const description = typeof businessRule?.description === 'function' ? businessRule.description(context) : businessRule?.description;
-    expect(description).toContain('Indicative MQA baseline');
+    expect(description).toContain('MQA baseline');
     expect(description).not.toContain('typically expects');
   });
 

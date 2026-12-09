@@ -70,7 +70,7 @@ function ProposalCard({ proposal, onApply }: { proposal: Proposal; onApply: (p: 
           </button>
         </div>
       )}
-      <p className="assistant-card__fine">Estimates from this app&apos;s data. Confirm with a Uni Enrol counsellor before you decide.</p>
+      <p className="assistant-card__fine">Confirm with a Uni Enrol counsellor before you decide.</p>
     </div>
   );
 }
@@ -209,7 +209,7 @@ export function AssistantPanel({ getEnv, onApply }: { getEnv: () => AssistantEnv
           <button type="button" className="assistant__send" disabled={state.busy || !text.trim()} onClick={() => send(text)}>
             Send
           </button>
-          <p className="assistant__fine">I can see your starting point, results and pathways. Figures are estimates.</p>
+          <p className="assistant__fine">I can see your starting point, results and pathways.</p>
         </footer>
       )}
     </section>

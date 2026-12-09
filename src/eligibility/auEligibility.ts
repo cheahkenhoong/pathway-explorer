@@ -168,9 +168,9 @@ export function generateAuEligibilityRules(): EligibilityRule[] {
   const rules: EligibilityRule[] = [];
   const { foundation_route: foundationRoute, direct_degree: directDegree, postgraduate } = auEntryRules;
 
-  const foundationBaseDescription = `Indicative: AU Foundation Year typically needs ${foundationRoute.SPM} (SPM), ${foundationRoute.IGCSE} (IGCSE), or ${foundationRoute.IB_MYP} (IB MYP). Specialist universities (Divinity, Avondale, Batchelor) do not run a Foundation Year.`;
+  const foundationBaseDescription = `AU Foundation Year typically needs ${foundationRoute.SPM} (SPM), ${foundationRoute.IGCSE} (IGCSE), or ${foundationRoute.IB_MYP} (IB MYP). Specialist universities (Divinity, Avondale, Batchelor) do not run a Foundation Year.`;
 
-  const genericDirectDegreeDescription = `Indicative: typical AU direct entry is STPM ${directDegree.STPM.typical}, or IBDP ${directDegree.IBDP.typical}. A-Level, SACE/AUSMAT, UEC, Foundation-progression, and Diploma-transfer are treated as open entry once results are entered in this prototype.`;
+  const genericDirectDegreeDescription = `Typical AU direct entry is STPM ${directDegree.STPM.typical}, or IBDP ${directDegree.IBDP.typical}. A-Level, SACE/AUSMAT, UEC, Foundation-progression, and Diploma-transfer are treated as open entry once results are entered.`;
 
   for (const field of auFields) {
     const fieldFees = auFees[field.id];
@@ -270,14 +270,14 @@ export function generateAuEligibilityRules(): EligibilityRule[] {
     rules.push({
       id: `rule-au-master-${field.id}`,
       nodeId: `au-master-${field.id}`,
-      description: `Indicative: AU Master's typically needs ${postgraduate.masters_go8.req} (Go8) or ${postgraduate.masters_other.req} (other universities); treated as open entry once a prior result is entered in this prototype.`,
+      description: `AU Master's typically needs ${postgraduate.masters_go8.req} (Go8) or ${postgraduate.masters_other.req} (other universities); treated as open entry once a prior result is entered.`,
       evaluate: postgraduateVerdict,
     });
 
     rules.push({
       id: `rule-au-phd-${field.id}`,
       nodeId: `au-phd-${field.id}`,
-      description: `Indicative: AU PhD entry needs ${postgraduate.phd.needs}; treated as open entry once a prior result is entered in this prototype.`,
+      description: `AU PhD entry needs ${postgraduate.phd.needs}; treated as open entry once a prior result is entered.`,
       evaluate: postgraduateVerdict,
     });
   }
@@ -289,7 +289,7 @@ export function generateAuEligibilityRules(): EligibilityRule[] {
     id: 'rule-au-foundation-navitas',
     nodeId: 'au-foundation-navitas',
     description:
-      "Indicative: the Navitas Pathway Programme is a lower-bar alternative to the standard AU Foundation Year — 3 credits (C+) incl. English from SPM/IGCSE, or completion for IB MYP, versus the standard 5-credit bar. Progresses to a Bachelor's only at Navitas partner universities.",
+      "The Navitas Pathway Programme is a lower-bar alternative to the standard AU Foundation Year — 3 credits (C+) incl. English from SPM/IGCSE, or completion for IB MYP, versus the standard 5-credit bar. Progresses to a Bachelor's only at Navitas partner universities.",
     evaluate: navitasVerdictFor,
     explain: navitasChecklistFor,
   });

@@ -1,3 +1,4 @@
+import { getAncestorChain } from '../graph/summary';
 import { useMemo } from 'react';
 import { graph } from '../data/seed';
 import { buildIndex, validNextSteps } from '../graph/traversal';
@@ -95,6 +96,9 @@ export interface PathwayActions {
   /** Adds each chosen recommended route as its own new pathway under the starting card, beside whatever is already on the
    * canvas (earlier recommended routes and hand-built ones are never removed). A route already on the canvas is not
    * added a second time. Returns true; see graph/recommendedPathways.ts's resolveRecommendedChain for the chains. */
+  /** Adds the chosen stages after a stage already on the canvas (Find and Pick from a later "Add next stage"). The first extends this
+   * pathway; any others become pathways of their own with the same earlier stages. */
+  appendChains: (treeNodeId: string, chains: ChainStep[][]) => boolean;
   applyRecommendedPathways: (chains: ChainStep[][]) => boolean;
   /** Adds one chain of steps as a new, hand-built pathway (named "Pathway N (by counsellor)" when `byCounsellor`), and shows it. Returns false for an empty chain. */
   addPathwayFromChain: (chain: ChainStep[], options?: { byCounsellor?: boolean }) => boolean;
@@ -349,12 +353,13 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
 
   /** Places one chain of steps as a new pathway under the starting card (every step a child of the one before) and returns
    * the id of its top node, or null for an empty chain. */
-  const placeChain = (chain: ChainStep[], source: 'manual' | 'recommended'): string | null => {
-    let parentId = pathway.rootId;
-    let parentGraphNodeId = pathway.nodes[pathway.rootId]?.graphNodeId;
+  const placeChain = (chain: ChainStep[], source: 'manual' | 'recommended', startId: string = pathway.rootId): string | null => {
+    let parentId = startId;
+    let parentGraphNodeId = pathway.nodes[startId]?.graphNodeId;
     let topId: string | null = null;
     // The university of the stage before, walked along the chain as it is placed, to spot a move to a different one.
-    let priorUni: UniKey | null = null;
+    const startUni = pathway.nodes[startId]?.selectedInstitutionId;
+    let priorUni: UniKey | null = startUni ? { kind: 'real', key: startUni } : null;
     let crossesUniversity: { from: UniKey; to: UniKey } | null = null;
     for (const step of chain) {
       const childId = newId('ptn');
@@ -429,6 +434,33 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
 
   /** Adds each recommended route as its own pathway beside whatever is already on the canvas; nothing is removed.
    * A route that is already there is not added twice (it is shown instead). */
+  const appendChains = (treeNodeId: string, chains: ChainStep[][]): boolean => {
+    if (chains.length === 0 || !pathway.nodes[treeNodeId]) return false;
+    // The stages already there, so a second or third choice can become its own pathway beside this one.
+    const prior: ChainStep[] = [];
+    let topId: string | null = null;
+    for (const node of getAncestorChain(pathway, treeNodeId)) {
+      if (node.parentId === null) continue;
+      if (node.parentId === pathway.rootId) topId = node.id;
+      const last = prior[prior.length - 1];
+      if (node.transfer) {
+        if (last) last.transfer = node.transfer;
+        continue;
+      }
+      prior.push({
+        graphNodeId: node.graphNodeId,
+        institution: node.selectedInstitutionId ? { kind: 'real', instId: node.selectedInstitutionId } : node.customInstitutionName ? { kind: 'custom', name: node.customInstitutionName } : { kind: 'none' },
+        courseId: node.selectedCourseId ?? undefined,
+      });
+    }
+    chains.forEach((chain, i) => {
+      if (i === 0) placeChain(chain, 'recommended', treeNodeId);
+      else placeChain([...prior, ...chain], 'recommended');
+    });
+    if (topId) dispatch({ type: 'SELECT_PATHWAY', topId });
+    return true;
+  };
+
   const applyRecommendedPathways = (chains: ChainStep[][]): boolean => {
     const present = existingChainSignatures();
     let firstTopId: string | null = null;
@@ -483,6 +515,7 @@ export function usePathwayActions(onSelect?: (pathwayTreeNodeId: string) => void
     setInstitutionSkipped,
     setVerified,
     setAppliedForApplication,
+    appendChains,
     applyRecommendedPathways,
     addPathwayFromChain,
   };

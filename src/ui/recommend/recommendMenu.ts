@@ -9,6 +9,11 @@ export type ScreenKey =
   | `top:${string}`
   | `field:${string}`
   | `uni:${string}`
+  | `programme:${string}`
+  | 'browse'
+  | 'browse:field'
+  | 'browse:uni'
+  | 'template'
   | TransferCategoryKey
   | `showcase:${string}`
   | 'qs:MY'
@@ -20,10 +25,21 @@ export type ScreenKey =
 export interface RecommendTarget {
   fieldId?: string;
   uniId?: string;
+  /** A course short of a degree (A-Level, ACCA, a Diploma): its colleges. */
+  programmeId?: string;
+  /** Pick and Choose: browse by field or by university. */
+  browse?: boolean;
+  /** Build, Start with Template: a pathway put together as a formula. */
+  template?: boolean;
+  /** The stage on the canvas this adds after (Find and Pick from a later "Add next stage"); left out at the starting point. */
+  fromTreeNodeId?: string;
 }
 
 /** The screen a search target opens: `field:<id>`, `uni:<institution id>`, or `field:<id>@<institution id>`. */
 export function screenForTarget(t: RecommendTarget): ScreenKey | null {
+  if (t.browse) return 'browse';
+  if (t.template) return 'template';
+  if (t.programmeId) return `programme:${t.programmeId}`;
   if (t.fieldId && t.uniId) return `field:${t.fieldId}@${t.uniId}`;
   if (t.fieldId) return `field:${t.fieldId}`;
   if (t.uniId) return `uni:${t.uniId}`;

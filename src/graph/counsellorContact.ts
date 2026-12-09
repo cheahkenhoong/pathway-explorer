@@ -86,7 +86,7 @@ function mockEmailHtml({ subject, body, to }: { subject: string; body: string; t
     </div>
     <p class="body">${escapeHtml(body)}</p>
     <div class="footer">
-      <span class="note">Prototype mock — no email is actually sent.</span>
+      <span class="note">Demo: no email is sent.</span>
       <button class="send" type="button" disabled>Send</button>
     </div>
   </div>

@@ -7,9 +7,9 @@ import type { Dest } from '../engines/recommendTypes';
 import { UNIVERSITY_SEARCH_ALIASES } from '../data/universitySearchAliases';
 
 /**
- * University search: finds a university as the place a student will GRADUATE from (a degree-awarding institution), by its name, the
- * initials of its name or a short name (data/universitySearchAliases.ts). A stepping-stone college is not searched here: it follows
- * from the field chosen next. Pure, so it is easy to test.
+ * University search: finds any university or college by its name, the initials of its name or a short name
+ * (data/universitySearchAliases.ts), including a college with no degree of its own (only Pre-University, Foundation or Diploma courses).
+ * Pure, so it is easy to test.
  */
 
 export interface SearchableUniversity {
@@ -18,7 +18,7 @@ export interface SearchableUniversity {
   name: string;
   dest: Dest;
   aliases: readonly string[];
-  /** The fields this university teaches as a degree, in the field catalog's order. */
+  /** The fields it teaches as a degree, in the field catalog's order; empty for a college with no degree of its own. */
   fieldIds: string[];
 }
 
@@ -34,7 +34,7 @@ export interface UniversityMatch {
 
 export const MAX_UNIVERSITY_RESULTS = 5;
 
-/** Every degree-awarding university in the graph with the fields it teaches. */
+/** Every university and college in the graph with the degree fields it teaches. */
 export function searchableUniversitiesFor(index: GraphIndex): SearchableUniversity[] {
   const byId = new Map<string, SearchableUniversity>();
   for (const dest of DESTS) {
@@ -47,6 +47,12 @@ export function searchableUniversitiesFor(index: GraphIndex): SearchableUniversi
         byId.set(id, uni);
       }
     }
+  }
+  // Colleges with no degree: anything else in the graph that offers a course.
+  const offering = new Set(index.graph.edges.map((e) => e.to));
+  for (const node of Object.values(index.graph.nodes)) {
+    if (node.type !== 'institution' || byId.has(node.id) || !offering.has(node.id)) continue;
+    byId.set(node.id, { id: node.id, name: node.name, dest: node.countryDestination, aliases: UNIVERSITY_SEARCH_ALIASES[node.id] ?? [], fieldIds: [] });
   }
   return [...byId.values()];
 }

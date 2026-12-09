@@ -99,8 +99,8 @@ export function generateDataDrivenEligibilityRules(fieldIds: string[]): Eligibil
       description: (ctx) => {
         const qualification = isSecondaryId(ctx.parentNodeId) ? SECONDARY_LABEL[ctx.parentNodeId] : 'SPM';
         return requireBmCredit
-          ? `Indicative: ${qualification} candidates need a credit in Bahasa Melayu and a pass in Sejarah (or the equivalent subjects), plus a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to enter here. Other qualifications are treated as open entry in this prototype.`
-          : `Indicative: ${qualification} candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects), plus meet a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to progress here. Other qualifications are treated as open entry in this prototype.`;
+          ? `${qualification} candidates need a credit in Bahasa Melayu and a pass in Sejarah (or the equivalent subjects), plus a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to enter here. Other qualifications are treated as open entry.`
+          : `${qualification} candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects), plus meet a general ${qualification} floor of ${PREU_GENERIC_CREDIT_FLOOR}, to progress here. Other qualifications are treated as open entry.`;
       },
       evaluate: (ctx) => {
         const hasAnyResult = ctx.parentLevelResults.length > 0 || ctx.parentAggregateResult !== undefined;
@@ -141,8 +141,8 @@ export function generateDataDrivenEligibilityRules(fieldIds: string[]): Eligibil
       description: (ctx) => {
         const qualification = isSecondaryId(ctx.parentNodeId) ? SECONDARY_LABEL[ctx.parentNodeId] : 'SPM';
         return nodeId === 'foundation-science-track'
-          ? `Indicative: ${qualification} candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects), plus meet a 5-credit ${qualification} floor including Mathematics and at least 2 of Biology/Physics/Chemistry, to enter here. Other qualifications are treated as open entry in this prototype.`
-          : `Indicative: ${qualification} candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects), plus meet a general 5-credit ${qualification} floor, to enter here. Other qualifications are treated as open entry in this prototype.`;
+          ? `${qualification} candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects), plus meet a 5-credit ${qualification} floor including Mathematics and at least 2 of Biology/Physics/Chemistry, to enter here. Other qualifications are treated as open entry.`
+          : `${qualification} candidates must pass Bahasa Melayu and Sejarah (or the equivalent subjects), plus meet a general 5-credit ${qualification} floor, to enter here. Other qualifications are treated as open entry.`;
       },
       evaluate: (ctx) => {
         const hasAnyResult = ctx.parentLevelResults.length > 0 || ctx.parentAggregateResult !== undefined;
@@ -207,8 +207,8 @@ export function generateDataDrivenEligibilityRules(fieldIds: string[]): Eligibil
         nodeId,
         description:
           level === 'diploma'
-            ? `Indicative MQA baseline (not field-specific credit count): ${floor.credits}${floor.subjects ? ` incl. ${floor.subjects.join(', ')}` : ', any subjects'}${floor.english ? ' + English credit' : ''}. SPM candidates additionally need Bahasa Melayu + Sejarah to progress here. IB MYP candidates are checked at MYP grade 4+ (this dataset's documented per-subject floor), since the letter-grade bar above has no MYP-scale equivalent.`
-            : `Indicative: SPM/IGCSE floor ${floor.credits}${floor.subjects ? ` incl. ${floor.subjects.join(', ')}` : ''}${floor.english ? ' + English credit' : ''}. SPM candidates additionally need Bahasa Melayu + Sejarah to progress here. IB MYP candidates are checked against the same subjects at MYP grade 4+ (this dataset's documented per-subject floor), since the letter-grade bar above has no MYP-scale equivalent.`,
+            ? `MQA baseline: ${floor.credits}${floor.subjects ? ` incl. ${floor.subjects.join(', ')}` : ', any subjects'}${floor.english ? ' + English credit' : ''}. SPM candidates additionally need Bahasa Melayu + Sejarah to progress here. IB MYP candidates are checked at MYP grade 4+ (this dataset's documented per-subject floor), since the letter-grade bar above has no MYP-scale equivalent.`
+            : `SPM/IGCSE floor ${floor.credits}${floor.subjects ? ` incl. ${floor.subjects.join(', ')}` : ''}${floor.english ? ' + English credit' : ''}. SPM candidates additionally need Bahasa Melayu + Sejarah to progress here. IB MYP candidates are checked against the same subjects at MYP grade 4+ (this dataset's documented per-subject floor), since the letter-grade bar above has no MYP-scale equivalent.`,
         evaluate: (ctx) => {
           if (ctx.parentLevelResults.length === 0) return 'UNKNOWN';
           if (isSecondaryId(ctx.parentNodeId)) {
@@ -270,7 +270,7 @@ export function generateDataDrivenEligibilityRules(fieldIds: string[]): Eligibil
     rules.push({
       id: `rule-${degreeNodeId}`,
       nodeId: degreeNodeId,
-      description: `Indicative: pre-university entry requirements for ${entryRule.regulator} vary by qualification (A-Level grade band, STPM/Foundation CGPA, or required subjects).`,
+      description: `Pre-university entry requirements for ${entryRule.regulator} vary by qualification (A-Level grade band, STPM/Foundation CGPA, or required subjects).`,
       evaluate: (ctx) => {
         const qualification = preuQualificationForParent(ctx.parentNodeId);
         const hasAnyResult = ctx.parentLevelResults.length > 0 || ctx.parentAggregateResult !== undefined;

@@ -224,6 +224,9 @@ function PathwayExplorer({
         }
       : undefined;
 
+  // Find and Pick from a later "Add next stage" work from that stage and add after it; otherwise from the starting point.
+  const fromStage = recommendedTarget?.fromTreeNodeId ? pathway.nodes[recommendedTarget.fromTreeNodeId] : undefined;
+
   return (
     <>
       <main className={`app-main${!isMobile && !rootUnset ? ' app-main--dock' : ''}`}>
@@ -306,10 +309,10 @@ function PathwayExplorer({
       {recommendedPickerOpen && (
         <RecommendedPathwaysModal
           index={actions.index}
-          rootGraphNodeId={rootGraphNodeId ?? UNSET_ROOT_GRAPH_NODE_ID}
+          rootGraphNodeId={fromStage?.graphNodeId ?? rootGraphNodeId ?? UNSET_ROOT_GRAPH_NODE_ID}
           initialTarget={recommendedTarget}
-          onChangeStart={() => setStartingPointOpen(true)}
-          onApply={(chains) => actions.applyRecommendedPathways(chains)}
+          onChangeStart={fromStage ? undefined : () => setStartingPointOpen(true)}
+          onApply={(chains) => (fromStage ? actions.appendChains(fromStage.id, chains) : actions.applyRecommendedPathways(chains))}
           onClose={onCloseRecommendedPicker}
         />
       )}

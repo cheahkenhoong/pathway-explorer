@@ -108,7 +108,7 @@ export function describeRow(
     .filter(Boolean)
     .join(' ');
   const citation = options?.genericSource
-    ? "Indicative general admission bar (same benchmark used for Malaysia's Degree track) — confirm exact requirements with the university."
+    ? 'General admission bar.'
     : `(Source: ${row.sourceLayer}.)`;
   return `${requirementText} ${citation}`;
 }

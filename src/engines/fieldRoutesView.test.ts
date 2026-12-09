@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { graph } from '../data/seed';
 import { buildIndex } from '../graph/traversal';
 import { buildCandidateIndex, degreeProvidersFor } from '../graph/recommendCandidates';
-import { BUDGET_BANDS, RANK_LIMITS, filterByBudget, filterByRank, routeCostMYR, FIELD_PAGE_SIZE, FIELD_STYLE_ORDER, countByDest, filterByDest, groupByUniversity, groupRange, pageWindow, universityCounts, paginate, partnerOf, routesByStyle, sortRoutes, styleEmptyReason } from './fieldRoutesView';
+import { BUDGET_BANDS, RANK_LIMITS, filterByBudget, filterByRank, routeCostMYR, FIELD_PAGE_SIZE, FIELD_STYLE_ORDER, countByDest, filterByDest, groupByUniversity, groupRange, pageWindow, universityCounts, paginate, partnerOf, routesByStyle, sortRoutes, styleEmptyReason, shapeOf } from './fieldRoutesView';
 import { routeStyleOf } from './recommendReportView';
 import { isPopularUni } from '../data/readyMadeMock';
 
@@ -132,6 +132,8 @@ describe('one card per university', () => {
   it('collapses many routes into one group per graduating university', () => {
     expect(groups.length).toBeLessThan(preDegree.length / 3);
     expect(new Set(groups.map((g) => g.uniId)).size).toBe(groups.length);
+    // Different kinds of route to the same university share its card.
+    expect(groups.some((g) => new Set(g.routes.map((r) => shapeOf(r.candidate))).size > 1)).toBe(true);
     expect(groups.reduce((n, g) => n + g.routes.length, 0)).toBe(preDegree.length);
     for (const g of groups) for (const r of g.routes) expect(r.candidate.finalUniId).toBe(g.uniId);
   });
@@ -165,9 +167,21 @@ describe('one card per university', () => {
     }
   });
 
+  it('lists a move from a university abroad after the ways that start in Malaysia', () => {
+    const withMoves = buildCandidateIndex({ index, fieldId: 'business', rootNodeId: 'spm', resultsByLevel: {} as never, aggregateResultsByLevel: {} as never, includeUpgrades: true });
+    const env = { uni: withMoves.uni };
+    const mixed = groupByUniversity([...Object.values(routesByStyle(withMoves.candidates)).flat()], 'popular', env).filter((g) => g.partners.some((p) => p.abroad));
+    expect(mixed.length).toBeGreaterThan(0);
+    for (const g of mixed) {
+      const firstAbroad = g.partners.findIndex((p) => p.abroad);
+      expect(g.partners.slice(firstAbroad).every((p) => p.abroad), g.uniName).toBe(true);
+    }
+  });
+
   it('knows a straight-overseas route has no Malaysian college, and reports a university\'s cheapest fee and shortest time', () => {
     const overseas = routesByStyle(cands.candidates).overseas;
-    expect(overseas.every((r) => partnerOf(r.candidate) === null)).toBe(true);
+    // (A transfer between two universities abroad names the one it comes from.)
+    expect(overseas.filter((r) => !r.candidate.split).every((r) => partnerOf(r.candidate) === null)).toBe(true);
     const g = groups[0];
     const range = groupRange(g);
     expect(range.fromCostMYR).toBe(Math.min(...g.routes.map((r) => r.candidate.netMYR ?? r.candidate.grossMYR)));
@@ -176,7 +190,7 @@ describe('one card per university', () => {
 
   it('counts universities, not routes, in all and per country', () => {
     const counts = universityCounts(preDegree);
-    expect(counts.total).toBe(groups.length);
+    expect(counts.total).toBe(new Set(groups.map((g) => g.uniId)).size);
     expect(counts.byDest.MY).toBe(0);
     expect(counts.byDest.UK + counts.byDest.AU).toBe(counts.total);
     expect(counts.total).toBeLessThan(preDegree.length);

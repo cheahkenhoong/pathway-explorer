@@ -24,7 +24,7 @@ const COUNTRY_LABEL: Record<Country, string> = {
  * nearestRealAncestor), not an academic verdict. */
 const TRANSFER_ORIGIN_LABEL: Record<'official' | 'custom', string> = {
   official: '🎓 Official twinning arrangement',
-  custom: '~ Not confirmed — subject to counsellor review',
+  custom: '~ Not confirmed',
 };
 
 /** Independent duplicate of EntryRequirementButton.tsx's own triState logic (see this codebase's

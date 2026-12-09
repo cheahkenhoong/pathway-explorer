@@ -140,7 +140,7 @@ export function CoursePickerModal({
                   🎓 Twinning options <span className="twinning__count">{twinning.options.length}</span>
                 </h3>
                 <p className="twinning__hint">
-                  Study the first years at {institutionName}, then finish your degree at a partner in the UK or Australia. Illustrative partnerships: confirm with the university.
+                  Study the first years at {institutionName}, then finish at a UK or Australian partner.
                 </p>
                 {twinning.blockedReason && <p className="twinning__blocked">{twinning.blockedReason}</p>}
                 {labels.length > 1 && (

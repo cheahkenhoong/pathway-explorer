@@ -295,7 +295,7 @@ export function TransferPathwayPicker({ categoryMeta, index, onApply, onPlaced, 
                               )}
                               {route.note && route.note.length > SHORT_NOTE && <span className="pathway-card__note">{route.note}</span>}
                               {route.routeType === 'Top-Up' && <span className="pathway-card__warning">⚠️ {MQA_WARNING}</span>}
-                              <span className="pathway-card__note">Fees are estimated from each institution's other real programme fees, not this route's own confirmed price.</span>
+                              <span className="pathway-card__note">Estimated fees.</span>
                             </>
                           }
                           checked={selectedIds.has(route.id)}

@@ -14,9 +14,7 @@ export function ChipGroup({ label, hint, badge, children }: { label: string; hin
       <span className="recommend-field__label">
         {label}
         {badge && (
-          <span className="recommend-proto-badge" title={badge}>
-            prototype data
-          </span>
+          <span className="recommend-proto-badge">{badge}</span>
         )}
       </span>
       {hint && <span className="recommend-field__hint">{hint}</span>}

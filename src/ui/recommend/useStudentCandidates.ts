@@ -12,12 +12,12 @@ export interface StudentCandidates {
   noResults: boolean;
 }
 
-export function useStudentCandidates(index: GraphIndex, rootNodeId: string, fieldId: string | null): StudentCandidates {
+export function useStudentCandidates(index: GraphIndex, rootNodeId: string, fieldId: string | null, focusInstId?: string, includeUpgrades = false): StudentCandidates {
   const { resultsByLevel, aggregateResultsByLevel } = useLeveledResults();
   const supported = rootKindOf(rootNodeId) !== null;
   const data = useMemo(
-    () => (supported && fieldId ? buildCandidateIndex({ index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel }) : null),
-    [supported, index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel],
+    () => (supported && fieldId ? buildCandidateIndex({ index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades }) : null),
+    [supported, index, fieldId, rootNodeId, resultsByLevel, aggregateResultsByLevel, focusInstId, includeUpgrades],
   );
   const noResults = (resultsByLevel[rootNodeId]?.length ?? 0) === 0 && !aggregateResultsByLevel[rootNodeId];
   return { data, supported, noResults };

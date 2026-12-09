@@ -146,7 +146,6 @@ export function summariseByRules({ report, profile, fieldName, uni }: SummaryCon
   const sections: SummarySection[] = [];
   let justMeets = 0;
   let picked = 0;
-  let prototypeUsed = false;
   for (const d of dests) {
     const tier = profile.tierByDest[d];
     const base = { dest: d, heading: DEST_TITLE[d], budget: tier ? `${TIER_NAME[tier]} budget` : null };
@@ -161,7 +160,6 @@ export function summariseByRules({ report, profile, fieldName, uni }: SummaryCon
       const c = entry.best.candidate;
       picked++;
       if (c.entry.label === 'just') justMeets++;
-      if (entry.best.conditions.some((r) => r.status !== 'na' && r.dataQuality !== 'sourced') || c.dataFlags.length > 0) prototypeUsed = true;
       const startMissed = entry.best.conditions.find((r) => r.key === 'startPlace')?.status === 'unmet';
       return {
         rank: i + 1,
@@ -184,9 +182,8 @@ export function summariseByRules({ report, profile, fieldName, uni }: SummaryCon
     sections.push({ ...base, counts, picks, empty: null });
   }
 
-  const notes = ['Fees are indicative tuition, excluding living costs.'];
+  const notes = ['Fees are tuition only.'];
   if (justMeets > 0) notes.push(`${justMeets} of ${picked} top picks only just meet entry.`);
-  if (prototypeUsed) notes.push('Some details use prototype data.');
   return {
     title: 'Your best-fit pathways',
     field: fieldName,

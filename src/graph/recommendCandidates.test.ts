@@ -102,7 +102,7 @@ describe('buildCandidateIndex — SPM student, Computer Science', () => {
   });
 
   it('simulates a flagged Diploma fee for private universities that have none on file', () => {
-    const sim = ci.candidates.filter((c) => c.dataFlags.some((f) => /Diploma fee simulated/.test(f)));
+    const sim = ci.candidates.filter((c) => c.dataFlags.some((f) => /Diploma fee estimated/.test(f)));
     expect(sim.length).toBeGreaterThan(0);
     for (const c of sim) {
       expect(c.stages[0].costMYR).toBeGreaterThanOrEqual(20000 - 100);

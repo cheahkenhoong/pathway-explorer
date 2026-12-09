@@ -22,8 +22,8 @@ interface PartnerSet {
   /** Overseas universities by name (as in pathway-data/{uk,au}/universities.json). */
   uk: string[];
   au: string[];
-  /** A branch campus of its overseas partner: every split that fits is offered, not just one or two. */
-  branch?: boolean;
+  /** For a branch campus, its own university abroad: every split that fits is offered to that one, not just one or two. */
+  home?: string;
 }
 
 /** Malaysian private colleges and overseas branch campuses (not the public universities) with their illustrative partners. */
@@ -72,13 +72,16 @@ export const TWINNING_PARTNERS: Record<string, PartnerSet> = {
     uk: ['University of Liverpool', 'University of Manchester', 'Newcastle University', 'University of Nottingham', 'University of Leeds', 'Cardiff University', "Queen's University Belfast", 'University of Glasgow'],
     au: ['University of Queensland (UQ)', 'UNSW Sydney', 'Monash University', 'University of Western Australia (UWA)', 'Flinders University', 'Griffith University', 'James Cook University (JCU)', 'Curtin University'],
   },
-  // Overseas branch campuses send students on to their own home campus.
-  'inst-uow': { uk: [], au: ['University of Wollongong'], branch: true },
-  'inst-monash': { uk: [], au: ['Monash University'], branch: true },
-  'inst-curtin': { uk: [], au: ['Curtin University'], branch: true },
-  'inst-swinburne': { uk: [], au: ['Swinburne University of Technology'], branch: true },
-  'inst-nottingham': { uk: ['University of Nottingham'], au: [], branch: true },
-  'inst-southampton': { uk: ['University of Southampton'], au: [], branch: true },
+  // Overseas branch campuses send students on to their own home campus, and to other universities in that country.
+  'inst-uow': { uk: [], au: ['University of Wollongong', 'UNSW Sydney', 'Macquarie University', 'University of Newcastle', 'Deakin University'], home: 'University of Wollongong' },
+  'inst-monash': { uk: [], au: ['Monash University', 'University of Melbourne', 'Australian National University (ANU)', 'University of Queensland (UQ)', 'Deakin University'], home: 'Monash University' },
+  'inst-curtin': { uk: [], au: ['Curtin University', 'University of Western Australia (UWA)', 'Murdoch University', 'Edith Cowan University (ECU)', 'University of Queensland (UQ)'], home: 'Curtin University' },
+  'inst-swinburne': { uk: [], au: ['Swinburne University of Technology', 'Monash University', 'Deakin University', 'La Trobe University', 'RMIT University'], home: 'Swinburne University of Technology' },
+  'inst-nottingham': { uk: ['University of Nottingham', 'University of Sheffield', 'University of Leeds', 'University of Birmingham', 'University of Warwick'], au: [], home: 'University of Nottingham' },
+  'inst-southampton': { uk: ['University of Southampton', 'University of Bristol', 'University of Exeter', 'University of York', 'Cardiff University'], au: [], home: 'University of Southampton' },
+  // Their own universities abroad are not in the data, so these two list other UK universities only.
+  'inst-reading': { uk: ['University of Leeds', 'University of Exeter', 'University of Hertfordshire', 'Oxford Brookes University'], au: [] },
+  'inst-heriot': { uk: ['University of Edinburgh', 'University of Glasgow', 'Robert Gordon University', 'Abertay University'], au: [] },
 };
 
 /**
@@ -127,8 +130,7 @@ function offeringEdge(index: GraphIndex, degreeNodeId: string, institutionId: st
  */
 export function homeCampusFor(overseasInstitutionId: string): string | null {
   for (const [myId, set] of Object.entries(TWINNING_PARTNERS)) {
-    if (!set.branch) continue;
-    if (set.uk.some((n) => ukId(n) === overseasInstitutionId) || set.au.some((n) => auId(n) === overseasInstitutionId)) return myId;
+    if (set.home && (ukId(set.home) === overseasInstitutionId || auId(set.home) === overseasInstitutionId)) return myId;
   }
   return null;
 }
@@ -142,14 +144,15 @@ export function isTwinningPair(myInstitutionId: string, targetInstitutionId: str
 
 /**
  * The splits one pair offers for one field: one or two of those that fit the Malaysian programme's length and the partner's (every one
- * that fits, for a branch campus). Deterministic, and shared by the course box and the recommender so they always agree.
+ * that fits, from a branch campus to its own university). Deterministic, and shared by the course box and the recommender so they always agree.
  */
 export function splitsForPair(myInstitutionId: string, targetInstitutionId: string, fieldId: string, myMonths: number, targetMonths: number): [number, number][] {
   const splits = SPLITS_BY_MY_YEARS[Math.round(myMonths / 12)];
   if (!splits) return [];
   const fitting = splits.filter(([, abroad]) => abroad <= targetMonths / 12);
   if (fitting.length === 0) return [];
-  if (TWINNING_PARTNERS[myInstitutionId]?.branch) return fitting;
+  const home = TWINNING_PARTNERS[myInstitutionId]?.home;
+  if (home && (ukId(home) === targetInstitutionId || auId(home) === targetInstitutionId)) return fitting;
   const h = hashString(`${myInstitutionId}|${fieldId}|${targetInstitutionId}`);
   // One split, and in a third of cases a second, so lists stay varied but short.
   return [fitting[h % fitting.length], ...(h % 3 === 0 && fitting.length > 1 ? [fitting[(h + 1) % fitting.length]] : [])];

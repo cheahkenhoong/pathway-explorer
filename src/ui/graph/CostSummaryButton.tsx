@@ -135,7 +135,7 @@ function YearByYear({ stage }: { stage: CostSummaryStage }) {
           ))}
         </tbody>
       </table>
-      <p className="cost-summary__years-note">Estimate: net fees split evenly across the years.</p>
+      <p className="cost-summary__years-note">Net fees split evenly across the years.</p>
     </details>
   );
 }
@@ -170,7 +170,7 @@ function StageBlock({ stage, actions, onNavigate }: { stage: CostSummaryStage; a
           </colgroup>
           <tbody>
             <Row label="Gross Tuition Fees" item={money(stage.grossTuitionMYR)} />
-            <Row label="Ancillary Fees (estimate)" item={money(stage.ancillaryMYR)} />
+            <Row label="Ancillary Fees" item={money(stage.ancillaryMYR)} />
             <Row label="Total Fees" total={money(stage.totalFeesMYR)} tone="subtotal" />
             {stage.hasMerit && <Row label={<DeductionLabel name="Merit Scholarship" title="Open the Merit Scholarship for this programme" onOpen={() => onNavigate(() => openFeesScholarshipsPopup(id, 'merit'))} checked={stage.meritIncluded} disabled={stage.notes.includes('merit-needs-results')} onToggle={(v) => actions.setMeritScholarshipIncluded(id, v)} />} item={deduction(stage.meritMYR)} tone="deduction" />}
             {stage.hasInstantWaivers && <Row label={<InstantLabel onOpen={() => onNavigate(() => openFeesScholarshipsPopup(id, 'instantWaivers'))} />} item={deduction(stage.instantWaiversMYR)} tone="deduction" />}
@@ -274,7 +274,7 @@ export function CostSummaryButton({ treeNodeId, pathway, index, actions }: CostS
                         </colgroup>
                         <tbody>
                           <Row label="Gross Tuition Fees" item={money(summary.totals.grossTuitionMYR)} />
-                          <Row label="Ancillary Fees (estimate)" item={money(summary.totals.ancillaryMYR)} />
+                          <Row label="Ancillary Fees" item={money(summary.totals.ancillaryMYR)} />
                           <Row label="Total Fees" total={money(summary.totals.totalFeesMYR)} tone="subtotal" />
                           <Row label="less Total Scholarships" item={deduction(summary.totals.scholarshipsMYR)} tone="deduction" />
                           <Row label="Net Fees" total={money(summary.totals.netFeesMYR)} tone="strong" />
@@ -290,7 +290,7 @@ export function CostSummaryButton({ treeNodeId, pathway, index, actions }: CostS
                       )}
                     </section>
                     <p className="cost-summary__footnote">
-                      Ancillary fees (registration, materials, student services) are placeholder estimates for this prototype.
+                      Ancillary fees: registration, materials, student services.
                     </p>
                   </>
                 )}

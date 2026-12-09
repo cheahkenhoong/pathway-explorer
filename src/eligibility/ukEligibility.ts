@@ -161,9 +161,9 @@ export function generateUkEligibilityRules(): EligibilityRule[] {
   const rules: EligibilityRule[] = [];
   const { foundation_route: foundationRoute, direct_degree: directDegree, postgraduate } = ukEntryRules;
 
-  const foundationBaseDescription = `Indicative: UK Foundation Year typically needs ${foundationRoute.SPM} (SPM), ${foundationRoute.IGCSE} (IGCSE), or ${foundationRoute.IB_MYP} (IB MYP). Oxbridge do not run a Foundation Year.`;
+  const foundationBaseDescription = `UK Foundation Year typically needs ${foundationRoute.SPM} (SPM), ${foundationRoute.IGCSE} (IGCSE), or ${foundationRoute.IB_MYP} (IB MYP). Oxbridge do not run a Foundation Year.`;
 
-  const genericDirectDegreeDescription = `Indicative: typical UK direct entry is A-Level ${directDegree['A-Level'].typical}, IBDP ${directDegree['IBDP'].typical}, or ATAR ${directDegree['SACE/AUSMAT'].typical}. STPM, UEC, Foundation-progression, and Diploma-transfer are treated as open entry once results are entered in this prototype.`;
+  const genericDirectDegreeDescription = `Typical UK direct entry is A-Level ${directDegree['A-Level'].typical}, IBDP ${directDegree['IBDP'].typical}, or ATAR ${directDegree['SACE/AUSMAT'].typical}. STPM, UEC, Foundation-progression, and Diploma-transfer are treated as open entry once results are entered.`;
 
   for (const field of ukFields) {
     const fieldFees = ukFees[field.id];
@@ -263,14 +263,14 @@ export function generateUkEligibilityRules(): EligibilityRule[] {
     rules.push({
       id: `rule-uk-master-${field.id}`,
       nodeId: `uk-master-${field.id}`,
-      description: `Indicative: UK Master's typically needs a ${postgraduate.masters_standard.uk} degree (CGPA ${postgraduate.masters_standard.cgpa}); treated as open entry once a prior result is entered in this prototype.`,
+      description: `UK Master's typically needs a ${postgraduate.masters_standard.uk} degree (CGPA ${postgraduate.masters_standard.cgpa}); treated as open entry once a prior result is entered.`,
       evaluate: postgraduateVerdict,
     });
 
     rules.push({
       id: `rule-uk-phd-${field.id}`,
       nodeId: `uk-phd-${field.id}`,
-      description: `Indicative: UK PhD entry needs ${postgraduate.phd.needs}; treated as open entry once a prior result is entered in this prototype.`,
+      description: `UK PhD entry needs ${postgraduate.phd.needs}; treated as open entry once a prior result is entered.`,
       evaluate: postgraduateVerdict,
     });
   }
@@ -282,7 +282,7 @@ export function generateUkEligibilityRules(): EligibilityRule[] {
     id: 'rule-uk-foundation-navitas',
     nodeId: 'uk-foundation-navitas',
     description:
-      "Indicative: the Navitas Pathway Programme is a lower-bar alternative to the standard UK Foundation Year — 3 credits (C+) incl. English from SPM/IGCSE, or completion for IB MYP, versus the standard 5-credit bar. Progresses to a Bachelor's only at Navitas partner universities.",
+      "The Navitas Pathway Programme is a lower-bar alternative to the standard UK Foundation Year — 3 credits (C+) incl. English from SPM/IGCSE, or completion for IB MYP, versus the standard 5-credit bar. Progresses to a Bachelor's only at Navitas partner universities.",
     evaluate: navitasVerdictFor,
     explain: navitasChecklistFor,
   });

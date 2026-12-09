@@ -80,7 +80,7 @@ function synthesizeOne(treeNode: PathwayTreeNode, pathway: Pathway, index: Graph
     id: treeNode.graphNodeId,
     type: 'programme',
     name: `${parentGraphNode.name} — remainder at ${targetInstitutionNode.name}`,
-    description: `${split.myPhaseDurationMonths / 12} year(s) at ${parentGraphNode.name.replace(/^Bachelor's — /, '')}'s Malaysian institution, then ${split.remainingUkMonths / 12} year(s) at ${targetInstitutionNode.name} for the rest of the programme.`,
+    description: `${split.myPhaseDurationMonths / 12} year(s) of ${parentGraphNode.name.replace(/^Bachelor's — /, '')} at your first university, then ${split.remainingUkMonths / 12} year(s) at ${targetInstitutionNode.name} for the rest of the programme.`,
     duration: { minMonths: split.remainingUkMonths, maxMonths: split.remainingUkMonths },
     cost: { minMYR: split.ukPhaseCostMYR, maxMYR: split.ukPhaseCostMYR },
     countryOrigin: 'MY',

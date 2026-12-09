@@ -77,7 +77,7 @@ function mockPageHtml({ eyebrow, title, subtitle, sections }: { eyebrow: string;
 <body>
   <div class="page">
     <div class="hero">
-      <span class="badge">Mock preview — prototype only</span>
+      <span class="badge">Preview</span>
       <p class="eyebrow">${escapeHtml(eyebrow)}</p>
       <h1>${escapeHtml(title)}</h1>
       <p class="subtitle">${escapeHtml(subtitle)}</p>

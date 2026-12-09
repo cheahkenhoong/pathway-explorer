@@ -229,7 +229,7 @@ export function generateAuFieldGraph(): GeneratedAuGraph {
       id: foundationId,
       type: 'qualification',
       name: `Foundation (${field.name} track)`,
-      description: `${field.name} at AU Foundation Year level. Fees don't vary by field in this dataset — same indicative range across every AU Foundation Year track.`,
+      description: `${field.name} at AU Foundation Year level.`,
       duration: foundationDuration,
       cost: foundationCost,
       institutionCount: foundationOfferingUnis.length,

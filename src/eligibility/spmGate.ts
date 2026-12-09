@@ -7,7 +7,7 @@ export interface SpmGateResult {
 }
 
 /**
- * The one compulsory-progression rule modelled in this prototype: SPM candidates must pass
+ * The one compulsory-progression rule modelled: SPM candidates must pass
  * Bahasa Melayu and Sejarah to receive the SPM certificate at all, and STPM entry additionally
  * requires a credit (not just a pass) in Bahasa Melayu. Failing either blocks the mainstream
  * Foundation/STPM/Diploma routes — only open-entry certificate/vocational routes remain.

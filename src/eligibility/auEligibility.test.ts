@@ -88,7 +88,7 @@ describe('auEligibility Degree gate: research-covered fields reuse the shared Pr
   it("the source citation is reworded for AU — never claims Malaysia-specific sourcing (e.g. 'Malaysian Medical Council') on an AU card", () => {
     const description = describeFor('au-degree-medicine', ctx({ parentNodeId: 'a_level' }));
     expect(description).not.toContain('Malaysian Medical Council');
-    expect(description).toContain("same benchmark used for Malaysia's Degree track");
+    expect(description).toContain('General admission bar');
   });
 });
 

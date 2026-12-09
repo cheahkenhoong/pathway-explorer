@@ -1,3 +1,4 @@
+import { localPhaseOfferingFor } from './syntheticTransfers';
 import type { GraphIndex } from './traversal';
 import type { Pathway, PathwayTreeNode } from '../types/pathway';
 import { computeEffectiveOffering, computeEffectiveProperties } from './effectiveProperties';
@@ -118,10 +119,14 @@ export function deepestDescendantId(pathway: Pathway, treeNodeId: string): strin
 export function stageFigures(
   index: GraphIndex,
   treeNode: PathwayTreeNode,
+  /** Pass the tree so a degree that is left part-way (a transfer below it) counts only the years spent there. */
+  pathway?: Pathway,
 ): { minMonths: number; maxMonths: number; minCost: number; maxCost: number } {
   const node = index.graph.nodes[treeNode.graphNodeId];
   const figures = { minMonths: 0, maxMonths: 0, minCost: 0, maxCost: 0 };
   if (!node) return figures;
+  const localPhase = pathway ? localPhaseOfferingFor(treeNode.id, pathway, index) : null;
+  if (localPhase) return { minMonths: localPhase.durationMonths, maxMonths: localPhase.durationMonths, minCost: localPhase.costMYR, maxCost: localPhase.costMYR };
   const incomingEdge = treeNode.edgeId ? index.graph.edges.find((e) => e.id === treeNode.edgeId) : undefined;
   const exemptMonths = incomingEdge?.advancedStandingMonths ?? 0;
   const offeringEdge = treeNode.selectedInstitutionId
@@ -176,7 +181,7 @@ export function computeChainSummary(
     upToNodeName = node.name;
 
     // Once a specific institution is picked, its fixed offering is used instead of the node's range.
-    const figures = stageFigures(index, treeNode);
+    const figures = stageFigures(index, treeNode, pathway);
     minMonths += figures.minMonths;
     maxMonths += figures.maxMonths;
     minCost += figures.minCost;

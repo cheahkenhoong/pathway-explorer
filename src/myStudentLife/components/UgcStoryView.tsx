@@ -29,7 +29,7 @@ export function UgcStoryView({ storyId }: UgcStoryViewProps) {
         <h2 className="student-life-ugc-view__title">{story.storyTitle}</h2>
         <p className="student-life-ugc-view__author">— {story.authorName}</p>
         <p className="student-life-ugc-view__text">{story.storyBody}</p>
-        <p className="student-life-ugc-view__disclaimer">Example student story for this prototype — not a real submission yet.</p>
+        <p className="student-life-ugc-view__disclaimer">Example story.</p>
       </div>
     </div>
   );

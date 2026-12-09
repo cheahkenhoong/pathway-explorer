@@ -37,15 +37,24 @@ export function TransferBuilder({ sourceOfferingDurationMonths, foreignGroups, o
 
   return (
     <div className="transfer-builder" ref={containerRef}>
-      <button type="button" className="transfer-builder__trigger" onClick={() => (open ? closePanel() : setOpen(true))}>
-        + Build a transfer
+      <button type="button" className="transfer-builder__trigger" aria-expanded={open} onClick={() => (open ? closePanel() : setOpen(true))}>
+        <span className="transfer-builder__icon" aria-hidden="true">
+          ✈️
+        </span>
+        <span className="transfer-builder__label">
+          <strong>Build a transfer</strong>
+          <small>Switch university partway</small>
+        </span>
+        <span className="transfer-builder__plus" aria-hidden="true">
+          +
+        </span>
       </button>
       {open && (
         <div className="transfer-builder__panel">
-          <p className="transfer-builder__hint">
-            Explore transferring partway through this degree to another university — in Malaysia, the UK or Australia. This is just a "what if" — check with a
-            counsellor before relying on it.
-          </p>
+          <div className="transfer-builder__head">
+            <strong>Build a transfer</strong>
+            <small>Malaysia, UK or Australia</small>
+          </div>
           <TransferForm
             sourceOfferingDurationMonths={sourceOfferingDurationMonths}
             foreignGroups={foreignGroups}

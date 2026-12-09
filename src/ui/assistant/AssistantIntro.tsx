@@ -23,7 +23,7 @@ export function AssistantIntro({ onStart }: { onStart: (firstMessage?: string) =
         </li>
       </ol>
       <p className="assistant-intro__note">
-        Good to know: I only help with higher-education pathways, and only use this app&apos;s university and fee data, so figures are estimates. I can see your
+        Good to know: I only help with higher-education pathways, and only use this app&apos;s university and fee data. I can see your
         starting point, results and pathways. There&apos;s a monthly usage limit shared by everyone; if it&apos;s reached I pause until next month.
       </p>
       <div className="assistant-intro__examples" aria-label="Examples to try">

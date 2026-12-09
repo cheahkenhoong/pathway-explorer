@@ -39,6 +39,10 @@ const TIER_LABEL: Record<Exclude<Tier, 'secondary'>, string> = {
   master: "Master's",
 };
 
+/** A picture for each stage, and the flag beside the country box (decoration only). */
+const TIER_ICON: Record<Tier, string> = { secondary: '🏫', preu: '📘', foundation: '🌱', diploma: '📜', degree: '🎓', master: '🏅' };
+const COUNTRY_FLAG: Record<PtptnOriginCountry, string> = { MY: '🇲🇾', SG: '🇸🇬', ID: '🇮🇩', CN: '🇨🇳', IN: '🇮🇳', OTHER: '🌏' };
+
 const FIELD_LEVEL_TIERS = new Set<Tier>(['foundation', 'diploma', 'degree', 'master']);
 
 const FIELD_NAMES: Record<string, string> = Object.fromEntries(fields.map((f) => [f.id, f.name]));
@@ -93,8 +97,13 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-surface starting-point-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="modal-surface__header">
-          <span className="modal-surface__title">{currentLabel ? `Starting point: ${currentLabel}` : 'Choose your starting point'}</span>
+        <div className="modal-surface__header starting-point-modal__header">
+          <span className="modal-surface__title starting-point-modal__title">
+            <span className="starting-point-modal__title-icon" aria-hidden="true">
+              📍
+            </span>
+            {currentLabel ? `Starting point: ${currentLabel}` : 'Choose your starting point'}
+          </span>
           <button type="button" className="modal-surface__close" onClick={onClose} aria-label="Close">
             ✕
           </button>
@@ -112,8 +121,13 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
               </div>
             )}
             {/* Stays after a choice too: it heads the country box as "I am currently in or just finished" heads the stages. */}
-            <p className="entry-point-selector__gate-hint">Choose your country first</p>
-            <label className="entry-point-selector__country">
+            <p className="starting-point-modal__step">
+              1. Choose your country first
+            </p>
+            <label className="entry-point-selector__country starting-point-modal__country">
+              <span className="starting-point-modal__flag" aria-hidden="true">
+                {originCountry ? COUNTRY_FLAG[originCountry] : '🌍'}
+              </span>
               <span>From</span>
               <select value={originCountry ?? ''} onChange={(e) => setOriginCountry(e.target.value as PtptnOriginCountry)}>
                 <option value="" disabled>
@@ -129,12 +143,22 @@ export function StartingPointModal({ currentRootGraphNodeId, institution, onChan
 
             {tier === null && (
               <>
-                <p className="starting-point-modal__lead">I am currently in or just finished</p>
+                <p className="starting-point-modal__step">
+                  2. I am currently in or just finished
+                </p>
                 <div className={`entry-point-selector__tiers${originCountry === null ? ' entry-point-selector__tiers--disabled' : ''}`}>
                   {TIER_ORDER.map((t) => (
                     <button key={t} type="button" className="entry-point-selector__tier" disabled={originCountry === null} onClick={() => setTier(t)}>
-                      {t === 'secondary' ? terms.secondary : TIER_LABEL[t]}
-                      {t === 'preu' && <span className="entry-point-selector__tier-note"> (e.g. {terms.preuExamples})</span>}
+                      <span className="starting-point-modal__tier-icon" aria-hidden="true">
+                        {TIER_ICON[t]}
+                      </span>
+                      <span className="starting-point-modal__tier-text">
+                        {t === 'secondary' ? terms.secondary : TIER_LABEL[t]}
+                        {t === 'preu' && <span className="entry-point-selector__tier-note"> (e.g. {terms.preuExamples})</span>}
+                      </span>
+                      <span className="starting-point-modal__chevron" aria-hidden="true">
+                        ›
+                      </span>
                     </button>
                   ))}
                 </div>

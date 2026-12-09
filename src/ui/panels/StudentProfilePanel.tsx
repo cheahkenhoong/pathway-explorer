@@ -731,7 +731,7 @@ export function StudentProfilePanel({ onClose }: StudentProfilePanelProps) {
                         <td>{rm(cost.grossTuitionMYR)}</td>
                       </tr>
                       <tr>
-                        <th>Ancillary fees (estimate)</th>
+                        <th>Ancillary fees</th>
                         <td>{rm(cost.ancillaryMYR)}</td>
                       </tr>
                       <tr className="sp-fees__total">

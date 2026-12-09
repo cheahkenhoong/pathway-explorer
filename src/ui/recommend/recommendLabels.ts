@@ -16,12 +16,9 @@ export const PREF_LABEL: Record<ConditionKey, string> = {
   intake: 'Intake',
 };
 
-/** Preferences whose supporting data is placeholder / simulated rather than sourced. */
+/** Preferences that carry a short badge: made-up numbers attributed to a real ranking body stay marked. */
 export const PREF_IS_PROTOTYPE: Partial<Record<ConditionKey, string>> = {
-  campusType: 'Campus types are indicative',
-  campusDistance: 'Distances are estimated from city coordinates',
-  subjectQs: 'Subject rankings are simulated',
-  intake: 'Intake months are typical patterns, not confirmed dates',
+  subjectQs: 'Simulated',
 };
 
 const qsLabel = (pref: QsPref): string => (pref === 'any' ? '' : pref === 'ranked' ? 'Ranked' : qsTopLabel(Number(pref.slice(3))));

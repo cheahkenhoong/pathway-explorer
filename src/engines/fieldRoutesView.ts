@@ -12,7 +12,7 @@ import type { QsWorldLimit } from '../data/qsRanking';
  * paged list so a student is never shown hundreds of cards at once.
  */
 
-export type FieldRouteSort = 'cost' | 'years' | 'popular';
+export type FieldRouteSort = 'cost' | 'years' | 'popular' | 'qs';
 
 /** The four ways to get there, in the order they are offered: staying put first, going straight abroad last. */
 export const FIELD_STYLE_ORDER: readonly RouteStyle[] = ['local', 'local-predegree', 'local-transfer', 'overseas'];
@@ -99,7 +99,10 @@ export function sortRoutes(routes: readonly RankedRoute[], sort: FieldRouteSort,
     const [be, bq] = popularityKey(b, env);
     return ae - be || aq - bq || byCost(a, b);
   };
-  const cmp = sort === 'cost' ? byCost : sort === 'years' ? byYears : byPopular;
+  // The QS world ranking of the university the degree is finished at; unranked ones last.
+  const qs = (r: RankedRoute) => env.uni[r.candidate.finalUniId]?.qsWorld ?? Number.MAX_SAFE_INTEGER;
+  const byQs = (a: RankedRoute, b: RankedRoute) => qs(a) - qs(b) || a.candidate.finalUniName.localeCompare(b.candidate.finalUniName) || byCost(a, b);
+  const cmp = sort === 'cost' ? byCost : sort === 'years' ? byYears : sort === 'qs' ? byQs : byPopular;
   return [...routes].sort((a, b) => cmp(a, b) || (a.candidate.id < b.candidate.id ? -1 : 1));
 }
 
@@ -150,6 +153,8 @@ export interface PartnerGroup {
   /** The college's institution id, or 'direct' when the route has no Malaysian college before the final university. */
   key: string;
   name: string | null;
+  /** The route moves on from a university abroad (not from Malaysia): listed after the ones that start in Malaysia. */
+  abroad: boolean;
   /** This college's routes to the university, best first in the chosen order. */
   routes: RankedRoute[];
 }
@@ -165,38 +170,44 @@ export interface UniGroup {
   homeCampusKey: string | null;
 }
 
-/** The Malaysian college a route starts at before the overseas degree (Taylor's, Sunway…), or null when it has none. */
-export function partnerOf(c: RecommendCandidate): { id: string; name: string } | null {
-  if (c.dest === 'MY') return null;
-  const first = c.stages.find((s) => s.location === 'MY' && s.providerId !== c.finalUniId);
-  return first ? { id: first.providerId, name: first.providerName } : null;
+/** The college or university a route comes through before the final one (Taylor's, Sunway…), or null when it has none. */
+export function partnerOf(c: RecommendCandidate): { id: string; name: string; abroad: boolean } | null {
+  // A transfer comes from its first degree's university; otherwise from the Malaysian college the route starts at.
+  const from = c.split ? c.stages[c.stages.length - 2] : c.stages.find((s) => s.location === 'MY' && s.providerId !== c.finalUniId);
+  return from && from.providerId !== c.finalUniId ? { id: from.providerId, name: from.providerName, abroad: from.location !== 'MY' } : null;
 }
 
+/** A route's kind, as the cards name it. */
+export const shapeOf = (c: RecommendCandidate): string => c.label ?? (c.pathway === 'Degree only' ? 'Degree' : c.pathway);
+
 /**
- * Collapses a list of routes into one group per graduating university (so "Taylor's to Sunderland" and "Sunway to Sunderland" are two
- * ways of getting to ONE Sunderland card), each holding its routes grouped by Malaysian college. The groups come out in the order of
+ * Collapses a list of routes into one group per graduating university (Foundation, Pre-University, "Taylor's to Sunderland" and "Sunway to
+ * Sunderland" are all ways inside ONE Sunderland card, each listed as its own option), each holding its routes grouped by Malaysian college. The groups come out in the order of
  * their best route under `sort`, so sorting by fees puts the cheapest university first and no university takes up the whole page.
  */
 export function groupByUniversity(routes: readonly RankedRoute[], sort: FieldRouteSort, env: PopularityEnv): UniGroup[] {
   const sorted = sortRoutes(routes, sort, env);
   const byUni = new Map<string, RankedRoute[]>();
   for (const r of sorted) {
-    const list = byUni.get(r.candidate.finalUniId);
+    const key = r.candidate.finalUniId;
+    const list = byUni.get(key);
     if (list) list.push(r);
-    else byUni.set(r.candidate.finalUniId, [r]);
+    else byUni.set(key, [r]);
   }
-  return [...byUni].map(([uniId, rs]) => {
+  return [...byUni.values()].map((rs) => {
+    const uniId = rs[0].candidate.finalUniId;
     const partners = new Map<string, PartnerGroup>();
     for (const r of rs) {
       const p = partnerOf(r.candidate);
       const key = p?.id ?? 'direct';
       const group = partners.get(key);
       if (group) group.routes.push(r);
-      else partners.set(key, { key, name: p?.name ?? null, routes: [r] });
+      else partners.set(key, { key, name: p?.name ?? null, abroad: p?.abroad ?? false, routes: [r] });
     }
-    // An overseas university's own Malaysian branch campus (Monash Malaysia for Monash) comes first, ahead of other colleges.
+    // An overseas university's own Malaysian branch campus (Monash Malaysia for Monash) comes first, ahead of other colleges; a move from
+    // another university abroad comes last, after everything that starts in Malaysia.
     const home = homeCampusFor(uniId);
-    const ordered = [...partners.values()].sort((a, b) => Number(b.key === home) - Number(a.key === home));
+    const ordered = [...partners.values()].sort((a, b) => Number(b.key === home) - Number(a.key === home) || Number(a.abroad) - Number(b.abroad));
     return { uniId, uniName: rs[0].candidate.finalUniName, dest: rs[0].candidate.dest, routes: rs, partners: ordered, homeCampusKey: home && partners.has(home) ? home : null };
   });
 }
@@ -212,19 +223,4 @@ export function universityCounts(routes: readonly RankedRoute[]): { total: numbe
   const seen: Record<Dest, Set<string>> = { MY: new Set(), UK: new Set(), AU: new Set() };
   for (const r of routes) seen[r.candidate.dest].add(r.candidate.finalUniId);
   return { total: seen.MY.size + seen.UK.size + seen.AU.size, byDest: { MY: seen.MY.size, UK: seen.UK.size, AU: seen.AU.size } };
-}
-
-/**
- * Ticking a route on the field-search screen. A university card shows one route at a time, so at most one of its routes can be ticked: a tick
- * left on a route that is no longer on show would be added without the student seeing it. Ticks on other universities (or on the same
- * university under another way of studying) are left alone.
- */
-export function toggleOnePerCard(selected: ReadonlyMap<string, RankedRoute>, route: RankedRoute): Map<string, RankedRoute> {
-  const next = new Map(selected);
-  if (next.delete(route.candidate.id)) return next;
-  for (const [id, other] of next) {
-    if (other.candidate.finalUniId === route.candidate.finalUniId && other.candidate.intent === route.candidate.intent) next.delete(id);
-  }
-  next.set(route.candidate.id, route);
-  return next;
 }

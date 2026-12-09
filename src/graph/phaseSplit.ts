@@ -98,7 +98,7 @@ export function synthesizePhaseSplit(input: PhaseSplitInput): PhaseSplitResult {
 
   let warning: string | undefined;
   if (myPhaseDurationMonths <= 6) {
-    warning = 'Very little time remains at the local institution before transferring — please verify with a counsellor.';
+    warning = 'Very little time at the first university before transferring.';
   } else if (yearsAbroad >= sourceDurationYears) {
     warning = "Years abroad meet or exceed the source institution's own full programme length — this split may not be realistic.";
   }

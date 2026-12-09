@@ -26,6 +26,7 @@ export const UNIVERSITY_SEARCH_ALIASES: Record<string, string[]> = {
   'inst-nottingham': ['nottingham malaysia', 'unmc'],
   'inst-southampton': ['southampton malaysia', 'usmc'],
   'inst-reading': ['reading malaysia'],
+  'inst-mckl': ['mckl', 'methodist college'],
   'inst-curtin': ['curtin malaysia', 'cmy'],
   'inst-swinburne': ['swinburne sarawak'],
   // United Kingdom

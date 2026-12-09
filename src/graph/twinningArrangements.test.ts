@@ -81,8 +81,12 @@ describe('twinningOptionsFor', () => {
 
   it('gives a branch campus every split to its home campus, including the existing Southampton 2+2 in engineering', () => {
     const southampton = twinningOptionsFor(index, 'inst-southampton', 'engineering');
-    expect(southampton.every((o) => o.targetInstitutionId === 'uk-inst-university-of-southampton')).toBe(true);
-    expect(southampton.map((o) => o.label).sort()).toEqual(['1+3', '2+2', '3+1']);
+    const home = southampton.filter((o) => o.targetInstitutionId === 'uk-inst-university-of-southampton');
+    expect(home.map((o) => o.label).sort()).toEqual(['1+3', '2+2', '3+1']);
+    // Other UK universities are offered too, with one or two splits each.
+    const others = southampton.filter((o) => o.targetInstitutionId !== 'uk-inst-university-of-southampton');
+    expect(others.length).toBeGreaterThan(0);
+    for (const o of others) expect(others.filter((x) => x.targetInstitutionId === o.targetInstitutionId).length).toBeLessThanOrEqual(2);
     expect(twinningOptionsFor(index, 'inst-monash', 'compsci').every((o) => o.targetCountry === 'AU')).toBe(true);
   });
 
@@ -166,7 +170,7 @@ describe('Find your field of study uses the same arrangements', () => {
     for (const c of listed) {
       expect(c.partnerScore).toBeGreaterThanOrEqual(3);
     }
-    expect(listed.some((c) => c.partnerNote === 'Twinning partner (illustrative)')).toBe(true);
+    expect(listed.some((c) => c.partnerNote === 'Twinning partner')).toBe(true);
   });
 
   it('only uses splits the course box offers for a listed pair', () => {

@@ -158,7 +158,7 @@ function InstantWaiversModal({
   return (
     <FeeBoxModal title="Instant waivers" onClose={onClose}>
       <div className="scholarship-reminder scholarship-reminder--instant" role="note">
-        <strong>These apply automatically</strong> when your situation matches. Indicative amounts.
+        <strong>These apply automatically</strong> when your situation matches.
       </div>
       {entries.length === 0 && <p className="detail-panel__hint">This university has no instant waivers.</p>}
       <ul className="scholarship-list scholarship-list--special">

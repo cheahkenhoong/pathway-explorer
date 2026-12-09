@@ -37,7 +37,7 @@ export function EligibilitySection({ index, rootNodeId, form, entry }: Props) {
         <p className="recommend-note recommend-note--warn">No route matches your results yet. Update them or pick another specialisation.</p>
       )}
       {supported && form.fieldId && (
-        <p className="recommend-note">Routes you fail are hidden. Subject grade bars are indicative.</p>
+        <p className="recommend-note">Routes you fail are hidden.</p>
       )}
     </SectionCard>
   );

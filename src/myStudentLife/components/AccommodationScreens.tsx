@@ -24,7 +24,7 @@ function inRinggit(info: UniAccommodation, range: RentRange): string {
 }
 
 function SimulatedNote() {
-  return <p className="student-life-accom__simulated">Simulated information: illustrative figures for planning, not real listings or quotes.</p>;
+  return <p className="student-life-accom__simulated">Sample figures, not real listings.</p>;
 }
 
 function Block({ section, children }: { section: AccommodationSection; children: (info: UniAccommodation) => ReactNode }) {

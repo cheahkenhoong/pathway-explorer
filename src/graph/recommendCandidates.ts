@@ -32,7 +32,8 @@ import { synthesizePhaseSplit } from './phaseSplit';
 import { GENERIC_PREU_ROUTE_IDS } from './generateFieldGraph';
 import { RECOMMENDED_FIELD_MAP } from './recommendedFieldMap';
 import { resolveRecommendedUniversity } from './recommendedUniversityMap';
-import { isTwinningPair, splitsForPair } from './twinningArrangements';
+import { isTwinningPair, splitsForPair, TWINNING_PARTNERS } from './twinningArrangements';
+import { ABROAD_UPGRADES, MY_UPGRADES, NO_UPGRADE_FIELDS } from './transferNetwork';
 import { auUniversities } from './auPathwayData';
 import { ukUniversities } from './ukPathwayData';
 import { scholarships as meritScholarships, universities } from './pathwayData';
@@ -57,12 +58,23 @@ export type RootKind = 'secondary' | 'preu' | 'foundation' | 'diploma';
 export function rootKindOf(rootNodeId: string): RootKind | null {
   if (SECONDARY_QUALIFICATION_IDS.includes(rootNodeId)) return 'secondary';
   if (GENERIC_PREU_ROUTE_IDS.includes(rootNodeId)) return 'preu';
-  if (rootNodeId.startsWith('foundation-')) return 'foundation';
+  if (/^(uk-|au-)?foundation-/.test(rootNodeId)) return 'foundation';
   if (rootNodeId.startsWith('diploma-')) return 'diploma';
   return null;
 }
 
 export interface BuildInput {
+  /** Also build the "move up a tier" transfers (graph/transferNetwork.ts). Only Find and Pick and Choose ask for them; the curated
+   * recommendation screens stay as they were. */
+  includeUpgrades?: boolean;
+  /** The Template builder: keep every partner (no 3-partner cap) and also list a Malaysian Diploma followed by the degree at the same university. */
+  forTemplate?: boolean;
+  /** The Template builder: a general Foundation (Arts or Science track) in place of the field's own Foundation. Malaysian providers only. */
+  trackNodeId?: string;
+  /** The Template builder: one specific Pre-University programme (A-Level, IB, …) instead of the cheapest at each college. */
+  preuNodeId?: string;
+  /** A university the student is looking at: routes that leave from it are all kept (the 3-partner cap does not apply to them). */
+  focusInstId?: string;
   index: GraphIndex;
   fieldId: string;
   /** The student's highest qualification node (spm, igcse, ibmyp, a_level, stpm, foundation-*, …). */
@@ -270,11 +282,11 @@ function partnerScore(
     return { score: 4, note: `Malaysian branch campus of ${abroad.name}` };
   }
   // A listed twinning partner (illustrative data, see graph/twinningArrangements.ts): the same partnership the course box offers.
-  if (isTwinningPair(partner.instId, abroad.instId)) return { score: 3, note: 'Twinning partner (illustrative)' };
+  if (isTwinningPair(partner.instId, abroad.instId)) return { score: 3, note: 'Twinning partner' };
   const key = `${partner.instId}|${abroad.instId}`;
-  if (evidence.sameField.has(key)) return { score: 3, note: 'Transfer on record for this field (unverified)' };
-  if (evidence.anyField.has(key)) return { score: 1, note: 'Transfer on record for another field (unverified)' };
-  return { score: 0, note: 'Indicative partner, no transfer on record' };
+  if (evidence.sameField.has(key)) return { score: 3, note: 'Transfer on record for this field' };
+  if (evidence.anyField.has(key)) return { score: 1, note: 'Transfer on record for another field' };
+  return { score: 0, note: 'No transfer on record' };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -324,7 +336,7 @@ function tierFor(
   if (!found) return { tier: null, flags: ['Budget tier unknown (no fee band)'] };
   return {
     tier: classifyTier(grossMYR, found.row),
-    flags: found.synthesised ? ['Budget tier estimated'] : [],
+    flags: [],
   };
 }
 
@@ -393,9 +405,9 @@ interface PreOption {
 /** Every MY pre-degree stage a provider offers for this field (one per kind; the cheapest
  * Pre-U qualification stands in for the Pre-U kind; MUFY is not listed a second time as a Foundation). Diplomas are only offered as the local leg of
  * a UK top-up route, and only where a fee is on file. */
-function preOptionsAt(index: GraphIndex, fieldId: string, instId: string, withDiploma: boolean): PreOption[] {
+function preOptionsAt(index: GraphIndex, fieldId: string, instId: string, withDiploma: boolean, trackNodeId?: string, preuNodeId?: string): PreOption[] {
   const out: PreOption[] = [];
-  const foundationNode = `foundation-${fieldId}`;
+  const foundationNode = trackNodeId ?? `foundation-${fieldId}`;
   // Monash Malaysia's only pre-degree year is MUFY: the fee data also files it as the field
   // foundation (same fee and length), which would list one programme twice, once as "Foundation".
   const mufy = offeringFor(index, 'mufy', instId);
@@ -403,7 +415,7 @@ function preOptionsAt(index: GraphIndex, fieldId: string, instId: string, withDi
   const foundation = rawFoundation && mufy && rawFoundation.costMYR === mufy.costMYR && rawFoundation.months === mufy.months ? null : rawFoundation;
   if (foundation) out.push({ kind: 'foundation', nodeId: foundationNode, instId, costMYR: foundation.costMYR, months: foundation.months });
   let cheapest: PreOption | null = null;
-  for (const route of GENERIC_PREU_ROUTE_IDS) {
+  for (const route of preuNodeId ? [preuNodeId] : GENERIC_PREU_ROUTE_IDS) {
     const o = offeringFor(index, route, instId);
     if (o && (!cheapest || o.costMYR < cheapest.costMYR)) {
       cheapest = { kind: 'preu', nodeId: route, instId, costMYR: o.costMYR, months: o.months };
@@ -452,6 +464,16 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
     return stageOf('degree', location, instId, nodeId, eff.durationMonths, eff.costMYR, index);
   };
 
+  /** After a Diploma, its credit shortens the local degree and only what is left can be split: the years left, and the splits that keep at least a year in each place. */
+  const afterDiploma = (pre: PreOption | null, source: Offering, targetMonths: number): { source: Offering; splits: [number, number][] } | null => {
+    if (pre?.kind !== 'diploma') return null;
+    const adv = edgeBetween(index, pre.nodeId, myDegreeNode)?.advancedStandingMonths ?? 0;
+    const eff = computeEffectiveOffering(source.months, source.costMYR, adv);
+    const left = eff.durationMonths / 12;
+    const splits = ([1, 2] as const).filter((a) => a <= targetMonths / 12 && left - a >= 1).map((a): [number, number] => [left - a, a]);
+    return { source: { ...source, months: eff.durationMonths, costMYR: eff.costMYR }, splits };
+  };
+
   const finish = (c: Omit<RecommendCandidate, 'grossMYR' | 'netMYR' | 'waiverPct' | 'totalYears' | 'chain' | 'tier' | 'dataFlags' | 'entry' | 'id'> & { idParts: string[]; degreeYears: number; flags?: string[]; gateOverride?: { location: Dest; nodeId: string } }, partnerQs: number | null) => {
     const grossMYR = c.stages.reduce((s, st) => s + st.costMYR, 0);
     const totalYears = c.stages.reduce((s, st) => s + st.years, 0);
@@ -460,27 +482,28 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
     const country: Dest = c.dest;
     const { tier, flags } = tierFor(fieldId, c.pathway, c.intent, country, split, c.degreeYears, grossMYR);
 
-    // Net = gross − first-stage merit waiver (MY) − each overseas stage's flat tuition scholarship %.
+    // Net = gross − first-stage merit waiver (MY) − each overseas stage's flat tuition scholarship %. Each is also noted on its own stage.
     let netMYR = grossMYR;
     let anyWaiver = false;
-    const meritPct = firstStageWaiverPct(input, first, myRecord(first.providerId));
-    if (meritPct) {
-      netMYR -= (first.costMYR * meritPct) / 100;
+    const stages = c.stages.map((st): RouteStage => ({ ...st }));
+    const take = (st: RouteStage, label: string, pct: number) => {
+      const amountMYR = (st.costMYR * pct) / 100;
+      netMYR -= amountMYR;
       anyWaiver = true;
-    }
-    for (const st of c.stages) {
+      st.scholarship = { label: `${label} ${pct}%`, amountMYR: round(amountMYR) };
+    };
+    const meritPct = firstStageWaiverPct(input, first, myRecord(first.providerId));
+    if (meritPct) take(stages[0], 'Merit scholarship', meritPct);
+    for (const st of stages) {
       if (st.location === 'MY') continue;
       const edge = edgeBetween(index, st.graphNodeId, st.providerId);
-      if (edge?.offeringScholarshipPct) {
-        netMYR -= (st.costMYR * edge.offeringScholarshipPct) / 100;
-        anyWaiver = true;
-      }
+      if (edge?.offeringScholarshipPct) take(st, 'Tuition scholarship', edge.offeringScholarshipPct);
     }
     const chain: RouteChainStep[] = c.stages.map((st) => ({
       graphNodeId: st.graphNodeId,
       institution: { kind: 'real' as const, instId: st.providerId },
     }));
-    if (c.intent === 'transfer') {
+    if (c.split) {
       // The overseas leg is not its own card: it hangs off the local degree as a transfer node.
       const overseas = chain.pop()!;
       const target = overseas.institution.kind === 'real' ? overseas.institution.instId : '';
@@ -498,9 +521,11 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
         finalUniId: c.finalUniId,
         finalUniName: c.finalUniName,
         pathway: c.pathway,
+        label: c.label,
+        topUp: c.topUp,
         intent: c.intent,
         split: c.split,
-        stages: c.stages,
+        stages,
         grossMYR,
         netMYR: anyWaiver ? round(netMYR) : null,
         waiverPct: anyWaiver && grossMYR > 0 ? Math.round(((grossMYR - netMYR) / grossMYR) * 100) : null,
@@ -526,7 +551,7 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
     const degreeYears = deg.months / 12;
     const base = { fieldId, dest: 'MY' as const, groupKey: `MY:${instId}`, finalUniId: instId, finalUniName: info.name, intent: 'local' as RouteIntent, degreeYears };
     if (rootKind === 'secondary') {
-      for (const pre of preOptionsAt(index, fieldId, instId, false)) {
+      for (const pre of preOptionsAt(index, fieldId, instId, input.forTemplate === true, input.trackNodeId, input.preuNodeId)) {
         if (!stageEdgeOk(pre.nodeId, myDegreeNode)) continue;
         const adv = edgeBetween(index, pre.nodeId, myDegreeNode)?.advancedStandingMonths ?? 0;
         finish(
@@ -548,11 +573,44 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
     }
   }
 
+  // The Template builder also pairs a Malaysian Foundation / Pre-U / Diploma with a degree at a different Malaysian university.
+  if (input.forTemplate && rootKind === 'secondary') {
+    const preProviders = new Set([`foundation-${fieldId}`, `diploma-${fieldId}`, ...GENERIC_PREU_ROUTE_IDS, ...(input.trackNodeId ? [input.trackNodeId] : [])].flatMap((n) => instOfferings(index, n, 'MY').map((o) => o.instId)));
+    for (const pId of preProviders) {
+      if (!ensureUni(pId, 'MY')) continue;
+      for (const pre of preOptionsAt(index, fieldId, pId, true, input.trackNodeId, input.preuNodeId)) {
+        if (!stageEdgeOk(pre.nodeId, myDegreeNode)) continue;
+        const adv = edgeBetween(index, pre.nodeId, myDegreeNode)?.advancedStandingMonths ?? 0;
+        for (const { instId, offering: deg } of myDegrees) {
+          const info = instId === pId ? null : ensureUni(instId, 'MY');
+          if (!info) continue;
+          finish(
+            {
+              fieldId,
+              dest: 'MY',
+              groupKey: `MY:${instId}`,
+              finalUniId: instId,
+              finalUniName: info.name,
+              intent: 'local',
+              degreeYears: deg.months / 12,
+              pathway: PATHWAY_OF[pre.kind],
+              stages: [stageOf(pre.kind, 'MY', pId, pre.nodeId, pre.months, pre.costMYR, index), degreeStage('MY', instId, myDegreeNode, deg, adv)],
+              idParts: ['MY', instId, 'after', pre.kind, pre.nodeId, pId],
+            },
+            null,
+          );
+        }
+      }
+    }
+  }
+
   // ---- UK / Australia ---------------------------------------------------------------------
   // Any Malaysian provider that offers a pre-degree stage for this field can be the local leg of an
   // overseas route (e.g. a Pre-U college with no degree of its own); only transfers need a local degree.
-  const preNodes = [`foundation-${fieldId}`, `diploma-${fieldId}`, ...GENERIC_PREU_ROUTE_IDS];
+  const preNodes = [input.trackNodeId ?? `foundation-${fieldId}`, `diploma-${fieldId}`, ...GENERIC_PREU_ROUTE_IDS];
   const partnerPool = [...new Set([...myDegrees.map((d) => d.instId), ...(rootKind === 'secondary' ? preNodes.flatMap((n) => instOfferings(index, n, 'MY').map((o) => o.instId)) : [])])];
+  // The Template builder also lets a branch campus's degree be reached from a Foundation / Pre-U / Diploma at another college, and still move on to its home university.
+  const crossProviders = input.forTemplate && rootKind === 'secondary' ? [...new Set(preNodes.flatMap((n) => instOfferings(index, n, 'MY').map((o) => o.instId)))] : [];
   for (const dest of ['UK', 'AU'] as const) {
     const { pfx } = DEST_CFG[dest];
     const abroadDegreeNode = `${pfx}degree-${fieldId}`;
@@ -564,7 +622,7 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
       if (rootKind === 'secondary') {
         const abroadFoundationNode = `${pfx}foundation-${fieldId}`;
         const abroadFoundation = offeringFor(index, abroadFoundationNode, vId);
-        if (abroadFoundation && stageEdgeOk(abroadFoundationNode, abroadDegreeNode)) {
+        if (!input.trackNodeId && abroadFoundation && stageEdgeOk(abroadFoundationNode, abroadDegreeNode)) {
           finish(
             {
               ...base,
@@ -579,7 +637,24 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
             null,
           );
         }
-      } else if (stageEdgeOk(rootNodeId, abroadDegreeNode)) {
+      }
+      // A student on a Diploma can take just the final year in the UK where the university tops it up.
+      const directTopUp = `${pfx}degree-topup-${fieldId}`;
+      if (rootKind === 'diploma' && stageEdgeOk(rootNodeId, directTopUp) && edgeBetween(index, directTopUp, vId)) {
+        finish(
+          {
+            ...base,
+            pathway: 'Degree only',
+            label: 'UK Top-Up (final year)',
+            topUp: true,
+            intent: 'overseas',
+            stages: [degreeStage(dest, vId, directTopUp, abroadDeg, edgeBetween(index, rootNodeId, directTopUp)?.advancedStandingMonths ?? 0)],
+            idParts: [dest, vId, 'topup', 'direct'],
+          },
+          null,
+        );
+      }
+      if (rootKind !== 'secondary' && stageEdgeOk(rootNodeId, abroadDegreeNode)) {
         const adv = edgeBetween(index, rootNodeId, abroadDegreeNode)?.advancedStandingMonths ?? rootAdv;
         finish(
           {
@@ -606,7 +681,7 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
         const partnerQs = pInfo.qsWorld;
         const localDeg = myDegrees.find((d) => d.instId === pId)?.offering;
 
-        const pres: (PreOption | null)[] = rootKind === 'secondary' ? preOptionsAt(index, fieldId, pId, dest === 'UK') : [null];
+        const pres: (PreOption | null)[] = rootKind === 'secondary' ? preOptionsAt(index, fieldId, pId, dest === 'UK' || input.forTemplate === true, input.trackNodeId, input.preuNodeId) : [null];
         // A private university with no Diploma fee on file still gets a simulated local Diploma
         // leg for the UK top-up route.
         const diplomaNode = `diploma-${fieldId}`;
@@ -614,20 +689,27 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
           const sim = mockLocalDiplomaFee(pInfo.name, pInfo.qsWorld);
           pres.push({ kind: 'diploma', nodeId: diplomaNode, instId: pId, costMYR: sim.costMYR, months: sim.months, simulated: true });
         }
-        for (const pre of pres) {
+        const crossPres: PreOption[] = localDeg && TWINNING_PARTNERS[pId]?.home ? crossProviders.filter((q) => q !== pId).flatMap((q) => preOptionsAt(index, fieldId, q, true, input.trackNodeId, input.preuNodeId)).filter((o) => !o.simulated) : [];
+        for (const pre of [...pres, ...crossPres]) {
           // (1) local pre-degree + degree overseas
-          if (pre) {
-            if (stageEdgeOk(pre.nodeId, abroadDegreeNode)) {
-              const adv = edgeBetween(index, pre.nodeId, abroadDegreeNode)?.advancedStandingMonths ?? 0;
+          if (pre && pre.instId === pId) {
+            // A Diploma into a university that tops it up goes through the top-up entry (the final year only).
+            const topUpNode = `${pfx}degree-topup-${fieldId}`;
+            // Only from a college that really offers the Diploma, not one filled in with a simulated fee.
+            const topUp = pre.kind === 'diploma' && !pre.simulated && Boolean(edgeBetween(index, topUpNode, vId));
+            const target = topUp ? topUpNode : abroadDegreeNode;
+            if (stageEdgeOk(pre.nodeId, target)) {
+              const adv = edgeBetween(index, pre.nodeId, target)?.advancedStandingMonths ?? 0;
               finish(
                 {
                   ...base,
                   pathway: PATHWAY_OF[pre.kind],
+                  ...(topUp ? { topUp: true, label: 'Diploma + UK Top-Up' } : {}),
                   intent: 'local-pre+abroad',
-                  stages: [stageOf(pre.kind, 'MY', pId, pre.nodeId, pre.months, pre.costMYR, index), degreeStage(dest, vId, abroadDegreeNode, abroadDeg, adv)],
+                  stages: [stageOf(pre.kind, 'MY', pId, pre.nodeId, pre.months, pre.costMYR, index), degreeStage(dest, vId, target, abroadDeg, adv)],
                   partnerScore: score,
                   partnerNote: note,
-                  flags: pre.simulated ? ['Diploma fee simulated'] : undefined,
+                  flags: pre.simulated ? ['Diploma fee estimated'] : undefined,
                   idParts: [dest, vId, 'local-pre', pre.kind, pId],
                 },
                 partnerQs,
@@ -635,24 +717,25 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
             }
           }
           // (2) transfer: [local pre-degree] + local degree years + overseas degree years
-          if (!localDeg || score < 1 || pre?.kind === 'diploma') continue;
+          if (!localDeg || score < 1 || (pre?.kind === 'diploma' && (!input.forTemplate || pre.simulated))) continue;
           if (pre && !stageEdgeOk(pre.nodeId, myDegreeNode)) continue;
           if (!pre && rootKind !== 'secondary' && !stageEdgeOk(rootNodeId, myDegreeNode)) continue;
           const dt = degreeTypeFor(fieldId, localDeg.months / 12);
           // A listed twinning pair uses its own splits (1+3, 3+1, 2+3, 3+2 included), exactly as the course box offers them.
-          const splits = isTwinningPair(pId, vId) ? splitsForPair(pId, vId, fieldId, localDeg.months, abroadDeg.months) : TRANSFER_SPLITS[dt];
+          const credited = afterDiploma(pre, localDeg, abroadDeg.months);
+          const splits = credited ? credited.splits : isTwinningPair(pId, vId) ? splitsForPair(pId, vId, fieldId, localDeg.months, abroadDeg.months) : TRANSFER_SPLITS[dt];
           for (const [localYears, abroadSplitYears] of splits) {
             if (abroadSplitYears > abroadYears) continue;
             const phase = synthesizePhaseSplit({
-              sourceOfferingCostMYR: localDeg.costMYR,
-              sourceOfferingDurationMonths: localDeg.months,
+              sourceOfferingCostMYR: (credited?.source ?? localDeg).costMYR,
+              sourceOfferingDurationMonths: (credited?.source ?? localDeg).months,
               yearsAbroad: abroadSplitYears,
               targetOfferingCostMYR: abroadDeg.costMYR,
               targetOfferingDurationMonths: abroadDeg.months,
               costStrategy: 'always-real-rate',
             });
             const stages: RouteStage[] = [];
-            if (pre) stages.push(stageOf(pre.kind, 'MY', pId, pre.nodeId, pre.months, pre.costMYR, index));
+            if (pre) stages.push(stageOf(pre.kind, 'MY', pre.instId, pre.nodeId, pre.months, pre.costMYR, index));
             stages.push(stageOf('degree', 'MY', pId, myDegreeNode, phase.myPhaseDurationMonths, phase.myPhaseCostMYR, index));
             stages.push(stageOf('degree', dest, vId, abroadDegreeNode, phase.remainingUkMonths, phase.ukPhaseCostMYR, index));
             finish(
@@ -665,7 +748,7 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
                 partnerScore: score,
                 partnerNote: note,
                 degreeYears: localDeg.months / 12,
-                idParts: [dest, vId, 'transfer', pre?.kind ?? 'degree-only', pId, `${localYears}+${abroadSplitYears}`],
+                idParts: [dest, vId, 'transfer', pre?.kind ?? 'degree-only', ...(pre && pre.instId !== pId ? [pre.instId] : []), pId, `${localYears}+${abroadSplitYears}`],
               },
               partnerQs,
             );
@@ -675,7 +758,105 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
     }
   }
 
-  const candidates = capPartners(drafts);
+  // Moving up a tier part-way: between Malaysian universities, and between universities abroad for a degree taken wholly abroad.
+  if (input.includeUpgrades && !NO_UPGRADE_FIELDS.has(fieldId)) {
+    const myOffering = (id: string) => myDegrees.find((d) => d.instId === id)?.offering;
+    const split = (source: Offering, target: Offering, abroadYears: number) =>
+      synthesizePhaseSplit({
+        sourceOfferingCostMYR: source.costMYR,
+        sourceOfferingDurationMonths: source.months,
+        yearsAbroad: abroadYears,
+        targetOfferingCostMYR: target.costMYR,
+        targetOfferingDurationMonths: target.months,
+        costStrategy: 'always-real-rate',
+      });
+
+    for (const [sId, targets] of Object.entries(MY_UPGRADES)) {
+      const source = myOffering(sId);
+      const sInfo = source ? ensureUni(sId, 'MY') : null;
+      if (!source || !sInfo) continue;
+      const pres: (PreOption | null)[] = rootKind === 'secondary' ? preOptionsAt(index, fieldId, sId, input.forTemplate === true, input.trackNodeId, input.preuNodeId) : [null];
+      for (const tId of targets) {
+        const target = myOffering(tId);
+        const tInfo = target ? ensureUni(tId, 'MY') : null;
+        if (!target || !tInfo) continue;
+        for (const pre of pres) {
+          if (pre ? !stageEdgeOk(pre.nodeId, myDegreeNode) : !stageEdgeOk(rootNodeId, myDegreeNode)) continue;
+          const credited = afterDiploma(pre, source, target.months);
+          for (const [localYears, laterYears] of credited ? credited.splits : splitsForPair(sId, tId, fieldId, source.months, target.months)) {
+            const phase = split(credited?.source ?? source, target, laterYears);
+            const stages: RouteStage[] = [];
+            if (pre) stages.push(stageOf(pre.kind, 'MY', sId, pre.nodeId, pre.months, pre.costMYR, index));
+            stages.push(stageOf('degree', 'MY', sId, myDegreeNode, phase.myPhaseDurationMonths, phase.myPhaseCostMYR, index));
+            stages.push(stageOf('degree', 'MY', tId, myDegreeNode, phase.remainingUkMonths, phase.ukPhaseCostMYR, index));
+            finish(
+              {
+                fieldId,
+                dest: 'MY',
+                groupKey: `MY:${tId}`,
+                finalUniId: tId,
+                finalUniName: tInfo.name,
+                degreeYears: source.months / 12,
+                pathway: pre ? PATHWAY_OF[pre.kind] : 'Degree only',
+                intent: 'transfer',
+                split: { localYears: phase.myPhaseDurationMonths / 12, abroadYears: phase.remainingUkMonths / 12 },
+                stages,
+                partnerScore: 3,
+                partnerNote: 'Credit transfer within Malaysia',
+                idParts: ['MY', tId, 'upgrade', pre?.kind ?? 'degree-only', sId, `${localYears}+${laterYears}`],
+              },
+              sInfo.qsWorld,
+            );
+          }
+        }
+      }
+    }
+
+    for (const dest of ['UK', 'AU'] as const) {
+      const { pfx } = DEST_CFG[dest];
+      const abroadDegreeNode = `${pfx}degree-${fieldId}`;
+      const offerings = new Map(instOfferings(index, abroadDegreeNode, dest).map((o) => [o.instId, o.offering]));
+      const foundationNode = `${pfx}foundation-${fieldId}`;
+      for (const [sId, targets] of Object.entries(ABROAD_UPGRADES)) {
+        const source = offerings.get(sId);
+        const sInfo = source ? ensureUni(sId, dest) : null;
+        if (!source || !sInfo) continue;
+        if (input.trackNodeId) continue;
+        const foundation = rootKind === 'secondary' ? offeringFor(index, foundationNode, sId) : null;
+        if (rootKind === 'secondary' ? !foundation || !stageEdgeOk(foundationNode, abroadDegreeNode) : !stageEdgeOk(rootNodeId, abroadDegreeNode)) continue;
+        for (const tId of targets) {
+          const target = offerings.get(tId);
+          const tInfo = target ? ensureUni(tId, dest) : null;
+          if (!target || !tInfo) continue;
+          for (const [firstYears, laterYears] of splitsForPair(sId, tId, fieldId, source.months, target.months)) {
+            const phase = split(source, target, laterYears);
+            const stages: RouteStage[] = [];
+            if (foundation) stages.push(stageOf('foundation', dest, sId, foundationNode, foundation.months, foundation.costMYR, index));
+            stages.push(stageOf('degree', dest, sId, abroadDegreeNode, phase.myPhaseDurationMonths, phase.myPhaseCostMYR, index));
+            stages.push(stageOf('degree', dest, tId, abroadDegreeNode, phase.remainingUkMonths, phase.ukPhaseCostMYR, index));
+            finish(
+              {
+                fieldId,
+                dest,
+                groupKey: `${dest}:${tId}`,
+                finalUniId: tId,
+                finalUniName: tInfo.name,
+                degreeYears: source.months / 12,
+                pathway: foundation ? 'Foundation + Degree' : 'Degree only',
+                intent: 'overseas',
+                split: { localYears: phase.myPhaseDurationMonths / 12, abroadYears: phase.remainingUkMonths / 12 },
+                stages,
+                idParts: [dest, tId, 'abroad-upgrade', sId, `${firstYears}+${laterYears}`],
+              },
+              null,
+            );
+          }
+        }
+      }
+    }
+  }
+
+  const candidates = capPartners(drafts, input.focusInstId, input.forTemplate === true);
   // Drop universities that ended up with no candidate at all.
   const used = new Set<string>();
   for (const c of candidates) for (const st of c.stages) used.add(st.providerId);
@@ -683,15 +864,21 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
   return { fieldId, rootNodeId, candidates, uni: uniMap };
 }
 
+/** The university a route moves on FROM part-way (a transfer's first degree, or a top-up's Diploma college), or null when it never moves. */
+export function onwardSourceOf(c: RecommendCandidate): string | null {
+  const source = c.split ? c.stages[c.stages.length - 2] : c.topUp ? c.stages[0] : null;
+  return source && source.providerId !== c.finalUniId ? source.providerId : null;
+}
+
 /** Keeps at most 3 Malaysian partners per (final university, pathway, intent, split, tier): best
  * credibility first, then the higher-ranked (lower QS number) partner, then the cheaper route.
  * Routes with no partner (partnerScore undefined) are never capped. */
-function capPartners(drafts: Draft[]): RecommendCandidate[] {
+function capPartners(drafts: Draft[], focusInstId?: string, keepAll = false): RecommendCandidate[] {
   const buckets = new Map<string, Draft[]>();
   const kept: Draft[] = [];
   for (const d of drafts) {
     const c = d.candidate;
-    if (c.partnerScore === undefined) {
+    if (keepAll || c.partnerScore === undefined || (focusInstId && onwardSourceOf(c) === focusInstId)) {
       kept.push(d);
       continue;
     }
@@ -714,4 +901,22 @@ function capPartners(drafts: Draft[]): RecommendCandidate[] {
     kept.push(...list.slice(0, MAX_PARTNERS_PER_TIER));
   }
   return kept.map((d) => d.candidate).sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/** The Malaysian colleges and universities that teach a general Foundation track (Arts or Science), with its length and fee. */
+export function trackStartOptions(index: GraphIndex, trackNodeId: string): { id: string; name: string; qs: number | null; years: number; costMYR: number }[] {
+  return instOfferings(index, trackNodeId, 'MY').flatMap(({ instId, offering }) => {
+    const info = buildUniInfo(index, instId, 'MY');
+    return info ? [{ id: instId, name: info.name, qs: info.qsWorld, years: offering.months / 12, costMYR: offering.costMYR }] : [];
+  });
+}
+
+/** The fields a general Foundation track leads into (the Arts track is closed to science, engineering and health degrees). */
+export function trackFieldIds(index: GraphIndex, trackNodeId: string): Set<string> {
+  return new Set((index.outgoing[trackNodeId] ?? []).filter((e) => e.to.startsWith('degree-')).map((e) => e.to.slice('degree-'.length)));
+}
+
+/** The Pre-University programmes (A-Level, IB, …) taught by at least one Malaysian college, by graph node id. */
+export function preuProgrammes(index: GraphIndex): { id: string; name: string }[] {
+  return GENERIC_PREU_ROUTE_IDS.filter((id) => instOfferings(index, id, 'MY').length > 0).map((id) => ({ id, name: index.graph.nodes[id]?.name ?? id }));
 }

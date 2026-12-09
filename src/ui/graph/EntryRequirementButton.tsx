@@ -56,7 +56,7 @@ function fillState(filled: number, total: number): FillState {
  * communicates admission/cost CONFIDENCE instead of an academic verdict. */
 const TRANSFER_ORIGIN_LABEL: Record<'official' | 'custom', string> = {
   official: '🎓 Official twinning arrangement',
-  custom: '~ Not confirmed — subject to counsellor review',
+  custom: '~ Not confirmed',
 };
 const TRANSFER_COST_BASIS_NOTE: Record<'real-rate' | 'package-fallback', string | null> = {
   'real-rate': null,

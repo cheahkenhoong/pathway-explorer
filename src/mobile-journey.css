@@ -827,7 +827,7 @@
   font-size: 15px;
 }
 
-/* "+ Build a transfer", under Add next stage: a quieter dashed row of the same shape. */
+/* "Build a transfer", under Add next stage: a card of the same shape. */
 :root[data-view='mobile'] .m-add-row .transfer-builder {
   display: block;
   width: 100%;
@@ -836,15 +836,13 @@
 
 :root[data-view='mobile'] .m-add-row .transfer-builder__trigger {
   width: 100%;
-  min-height: 52px;
+  min-height: 56px;
   border-radius: 16px;
-  border: 2px dashed #d9b86a;
+  border: 1.5px solid #e3ddf7;
   background: #fff;
-  color: #7a5800;
   font-size: 15px;
-  font-weight: 800;
   text-align: left;
-  padding: 0 16px;
+  padding: 8px 14px;
 }
 
 :root[data-view='mobile'] .m-add-row .transfer-builder__trigger--disabled {

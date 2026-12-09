@@ -116,8 +116,9 @@ export function MobileJourney({
                 index={index}
                 onPick={(option, institutionId, courseId, twinning) => actions.expand(last.id, option, institutionId, courseId, twinning)}
                 label="Add next stage"
-                onRecommended={lastGraphNode && isBachelorOrBeyond(lastGraphNode.id) ? undefined : onOpenRecommended}
-                showFieldSearch={last === root}
+                onRecommended={last === root && lastGraphNode && !isBachelorOrBeyond(lastGraphNode.id) ? onOpenRecommended : undefined}
+                onExplore={(target) => onOpenRecommended(last === root ? target : { ...target, fromTreeNodeId: last.id })}
+                fromNodeId={lastGraphNode?.id}
                 onPickTopUp={(diploma, topUp, institutionId) => actions.expandTopUp(last.id, diploma, topUp, institutionId)}
               />
               {last !== root && lastGraphNode && <TransferBuilderSlot treeNode={last} graphNode={lastGraphNode} index={index} actions={actions} />}

@@ -130,6 +130,8 @@ export interface RouteStage {
   costMYR: number;
   /** The provider's own name for this programme (e.g. "BSc (Hons) Computer Science (AI)"), when on file. */
   courseName?: string | null;
+  /** The scholarship counted off this stage's fee in the route's net price. */
+  scholarship?: { label: string; amountMYR: number };
 }
 
 /** Same shape as graph/resolveProviderInstitution.ts's ChainStep (structurally compatible), copied
@@ -138,7 +140,7 @@ export interface RouteChainStep {
   graphNodeId: string;
   institution: { kind: 'real'; instId: string } | { kind: 'custom'; name: string } | { kind: 'none' };
   /** Set on a local degree step that transfers abroad after `yearsAbroad` of it is left. */
-  transfer?: { targetInstitutionId: string; targetCountry: 'UK' | 'AU'; yearsAbroad: number };
+  transfer?: { targetInstitutionId: string; targetCountry: 'MY' | 'UK' | 'AU'; yearsAbroad: number };
   /** A specific course picked at this step's institution. */
   courseId?: string;
 }
@@ -153,6 +155,10 @@ export interface RecommendCandidate {
   finalUniId: string;
   finalUniName: string;
   pathway: PathwayKind;
+  /** The name to show when it says more than `pathway` ("Diploma + UK Top-Up"). */
+  label?: string;
+  /** A Diploma finished with the final year in the UK. */
+  topUp?: boolean;
   intent: RouteIntent;
   /** Local + overseas degree-year split for transfer routes. */
   split?: { localYears: number; abroadYears: number };

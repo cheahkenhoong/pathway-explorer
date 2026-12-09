@@ -326,10 +326,6 @@ button {
   font-weight: 600;
 }
 
-.starting-point-modal .entry-point-selector__country {
-  margin-bottom: 14px;
-}
-
 .entry-point-selector__country select {
   border: 2px solid var(--text-h);
   border-radius: 6px;
@@ -361,14 +357,8 @@ button {
   opacity: 0.5;
 }
 
-/* The sentence the stage buttons finish: "I am currently in or just finished…". */
-.starting-point-modal__lead {
-  margin: 0 0 8px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--potential);
-}
 .entry-point-selector__tier-note {
+  display: block;
   font-size: 12px;
   font-weight: 500;
   color: var(--text-muted);
@@ -399,13 +389,6 @@ button {
 .entry-point-selector__tier:disabled:hover {
   border-color: var(--border);
   background: var(--surface);
-}
-
-.entry-point-selector__gate-hint {
-  margin: 4px 0 10px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--potential);
 }
 
 .entry-point-selector__back {
@@ -1594,17 +1577,58 @@ button {
 
 .transfer-builder__trigger {
   width: 100%;
-  border: 1.5px dashed var(--potential);
-  border-radius: 10px;
-  background: none;
-  color: var(--potential);
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 10px 12px;
-  font-size: 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
   text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.transfer-builder__trigger:hover {
-  background: rgba(179, 134, 27, 0.08);
+.transfer-builder__trigger:hover,
+.transfer-builder__trigger[aria-expanded='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(109, 59, 255, 0.16);
+}
+
+.transfer-builder__icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+
+.transfer-builder__label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.transfer-builder__label strong {
+  font-size: 13px;
+  color: var(--text-h);
+}
+
+.transfer-builder__label small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.transfer-builder__plus {
+  flex: none;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--accent);
 }
 
 .transfer-builder__trigger--disabled {
@@ -2820,37 +2844,6 @@ button {
 
 /* Post-add "what to do next" message — shown once pathways are placed on the canvas, unless
  * previously dismissed for good (see RecommendedPathwaysModal.tsx's justAdded/getHideAddedInfo). */
-.recommended-pathways-modal__added-info {
-  margin: 0;
-  padding-left: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--text-h);
-}
-
-.recommended-pathways-modal__added-info li {
-  list-style: disc;
-}
-
-.recommended-pathways-modal__added-info-dismiss {
-  width: 100%;
-  border: 1.5px solid var(--border);
-  border-radius: 999px;
-  background: none;
-  color: var(--text-muted);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 9px 16px;
-}
-
-.recommended-pathways-modal__added-info-dismiss:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
 /* Registration gate (walled-garden simulation) */
 
 .registration-gate {
@@ -14486,35 +14479,10 @@ div.pw-card__main {
 .uni-group > .pathway-card {
   margin-bottom: 0;
 }
-.uni-group__ways {
-  margin: -6px 8px 12px;
-  border: 1.5px solid #d8cff3;
-  border-top: 0;
-  border-radius: 0 0 12px 12px;
-  background: #faf8ff;
-  overflow: hidden;
-}
-.uni-group__toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 9px 12px;
-  border: 0;
-  background: none;
-  text-align: left;
-  font-size: 12.5px;
-  color: #4b2bb8;
-  cursor: pointer;
-}
-.uni-group__toggle > span:first-child {
-  flex: 1;
-  min-width: 0;
-}
-.uni-group__from {
-  color: var(--text-muted);
-  font-weight: 600;
-}
+
+
+
+
 .uni-group__ticked {
   flex: none;
   padding: 1px 8px;
@@ -14527,98 +14495,21 @@ div.pw-card__main {
 .uni-group__chevron {
   flex: none;
 }
-.uni-group__list {
-  list-style: none;
-  margin: 0;
-  padding: 2px 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.uni-way-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.uni-way {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  padding: 9px 10px;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  text-align: left;
-  cursor: pointer;
-  color: var(--text);
-}
-.uni-way:hover {
-  border-color: #b9a6f5;
-}
-.uni-way--on {
-  border-color: #6d3bff;
-  background: #f6f2ff;
-}
-.uni-way__radio {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 2px solid #c9bfe6;
-}
-.uni-way--on .uni-way__radio {
-  border-color: #6d3bff;
-  background: radial-gradient(circle, #6d3bff 45%, transparent 50%);
-}
-.uni-way__main {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.uni-way__name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px 6px;
-  font-size: 13px;
-  font-weight: 800;
-}
-.uni-way__best {
-  padding: 0 6px;
-  border-radius: 999px;
-  background: #e3f6ec;
-  color: #0b7a4c;
-  font-size: 10.5px;
-  font-weight: 800;
-}
-.uni-way__sub {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-.uni-way__facts {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: 13px;
-}
-.uni-way__facts small {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-.uni-way__more {
-  align-self: flex-start;
-  margin: 0 0 0 36px;
-  font-size: 12px;
-}
-.uni-way__rest {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 2px 0 2px 24px;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* The search box leads the Add next stage menu: a titled, tinted panel with a bigger input and a magnifier, so it is the first thing seen. */
 .add-next-step__menu .field-search {
@@ -14688,33 +14579,11 @@ div.pw-card__main {
   color: var(--text-h);
 }
 
-/* The "N ways to get here" bar on a university card: a clearly clickable purple bar with a filled "Compare ▾" button, so the fold-out is noticed. */
-.uni-group__ways {
-  border: 2px solid #6d3bff;
-  border-top: 0;
-  background: #f4efff;
-}
-.uni-group__toggle {
-  padding: 10px 12px;
-  background: #ede6ff;
-  color: #3b1fa8;
-  border-top: 2px solid #6d3bff;
-}
-.uni-group__toggle:hover {
-  background: #e4daff;
-}
-.uni-group__toggle-text {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-}
-.uni-group__toggle-title {
-  font-size: 14px;
-  font-weight: 800;
-}
-.uni-group__from {
-  font-size: 12px;
-}
+
+
+
+
+
 .uni-group__action {
   flex: none;
   display: inline-flex;
@@ -14731,9 +14600,7 @@ div.pw-card__main {
 .uni-group__chevron {
   transition: transform 0.2s ease;
 }
-.uni-group__toggle--open .uni-group__chevron {
-  transform: rotate(180deg);
-}
+
 @media (prefers-reduced-motion: reduce) {
   .uni-group__chevron {
     transition: none;
@@ -15244,29 +15111,19 @@ div.pw-card__main {
   transform: rotate(180deg);
 }
 .uni-group__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   border: 1.5px solid #6d3bff;
   border-top: 0;
   border-radius: 0 0 14px 14px;
   padding: 10px 10px 4px;
   background: #fff;
 }
-.uni-group__body > .pathway-card {
-  margin-bottom: 10px;
-}
-.uni-group__body .uni-group__ways {
-  margin: 0 0 8px;
-  border-radius: 12px;
-  border: 1.5px solid #d8cff3;
-}
-.uni-group__body .uni-group__toggle {
-  border-top: 0;
-}
-.uni-group__toggle--static {
-  cursor: default;
-}
-.uni-group__toggle--static:hover {
-  background: #ede6ff;
-}
+
+
+
+
 
 /* A single pathway's bar carries its own tick box, so a list can be ticked without opening every bar. */
 .uni-bar-row {
@@ -15356,10 +15213,6 @@ div.pw-card__main {
   line-height: 1.4;
 }
 
-/* The route shown above a university's list of ways: scrolled back into view when another way is tapped. */
-.uni-group__shown {
-  scroll-margin-top: 8px;
-}
 
 /* Mobile view on a wide window (the phone column): the media query above sees the whole window, so repeat it for the mobile switch. The headline gets the
    row to itself and the fee sits under it on one line, instead of squeezing "Your degree from…" into a sliver beside a long price. */
@@ -15432,4 +15285,1355 @@ div.pw-card__main {
   width: 100%;
   height: auto;
   margin-top: 12px;
+}
+
+/* Tickable courses (a searched programme, a college's courses, a field's Diploma or Foundation): logo, name, fee. */
+.course-ticks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.course-tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.course-tick:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.course-tick__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.course-tick__main strong {
+  font-size: 13.5px;
+  color: var(--text-h);
+}
+.course-tick__main small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.course-tick__fee {
+  flex: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.course-ticks__also {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+.course-levels {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ---- "Choose your starting point": a warm header, two numbered steps in gold (plain numbers), a roomy country box and a card per stage. Scoped to this
+ * box, since the same entry-point-selector classes serve other lists. ---- */
+.starting-point-modal {
+  overflow: hidden;
+}
+.starting-point-modal__header {
+  color: #fff;
+  background: linear-gradient(120deg, #b52436, #e63946 55%, #f8844b);
+  border-bottom: none;
+}
+.starting-point-modal__header .modal-surface__title,
+.starting-point-modal__header .modal-surface__close {
+  color: #fff;
+}
+.starting-point-modal__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.starting-point-modal__title-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.starting-point-modal__step {
+  margin: 2px 0 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--potential);
+}
+.starting-point-modal .starting-point-modal__country {
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13px;
+  cursor: pointer;
+}
+.starting-point-modal__country:focus-within {
+  border-color: var(--accent);
+}
+.starting-point-modal__flag {
+  font-size: 22px;
+  line-height: 1;
+}
+.starting-point-modal .starting-point-modal__country select {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-h);
+  cursor: pointer;
+}
+.starting-point-modal .entry-point-selector__tiers {
+  gap: 8px;
+}
+.starting-point-modal .entry-point-selector__tier {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.starting-point-modal .entry-point-selector__tier:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(109, 59, 255, 0.16);
+}
+.starting-point-modal .entry-point-selector__tier:disabled {
+  cursor: not-allowed;
+}
+.starting-point-modal__tier-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+.starting-point-modal__tier-text {
+  flex: 1;
+  min-width: 0;
+}
+.starting-point-modal__chevron {
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--accent);
+}
+/* The second screen (SPM, IGCSE… or the field): the same cards, two to a row. */
+.starting-point-modal .entry-point-selector__options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.starting-point-modal .entry-point-selector__option {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.starting-point-modal .entry-point-selector__option:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .starting-point-modal .entry-point-selector__tier {
+    transition: none;
+  }
+}
+
+/* ---- The first "Add next stage": Find, Pick and Choose, Build ---- */
+.way-chooser {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 6px 4px 12px;
+}
+.way-chooser__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.way-chooser__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.way-chooser__card:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.way-chooser__icon {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+.way-chooser__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.way-chooser__text strong {
+  font-size: 14.5px;
+  color: var(--text-h);
+}
+.way-chooser__text small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.way-chooser__chevron,
+.browse-uni__chevron {
+  flex: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+/* ---- Pick and Choose, by university ---- */
+.browse-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0;
+}
+.browse-filters__field,
+.browse-filters__name {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.browse-filters__field {
+  padding: 8px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+}
+.browse-sort {
+  justify-content: flex-start;
+}
+.browse-count {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.browse-unis {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.browse-uni {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+.browse-uni:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.browse-uni__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.browse-uni__main strong {
+  font-size: 13.5px;
+  color: var(--text-h);
+}
+.browse-uni__main small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ---- A university's two views: how to get to it, and where you can transfer from it ---- */
+.uni-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.uni-tabs__tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.uni-tabs__tab[aria-selected='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+.uni-tabs__count {
+  flex: none;
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12px;
+}
+.uni-tabs__tab[aria-selected='true'] .uni-tabs__count {
+  background: #fff;
+}
+.uni-tabs__tab:disabled {
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  cursor: default;
+}
+.uni-tabs__tab:disabled .uni-tabs__count {
+  background: var(--border);
+  color: var(--text-muted);
+}
+.uni-tabs__note {
+  margin: 4px 0 6px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+.uni-group__onward {
+  align-self: flex-start;
+  margin: 2px 2px 6px;
+  font-weight: 800;
+}
+
+/* Level chips (Degree, Pre-University, Foundation…) are light red, so they read apart from the purple field-of-study chips under them. */
+.level-chips .start-chip {
+  border-color: #f0b3ba;
+  background: #fdecee;
+  color: #a51f30;
+}
+.level-chips .start-chip:hover {
+  border-color: #c4283a;
+}
+.level-chips .start-chip[aria-pressed='true'] {
+  border-color: #c4283a;
+  background: #c4283a;
+  color: #fff;
+}
+
+/* ---- Every way to a university as its own tickable row (UniGroupCard.tsx) ---- */
+.route-opt {
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.route-opt__pick {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+.route-opt--on {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.route-opt__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.route-opt__main strong {
+  font-size: 13.5px;
+  color: var(--text-h);
+}
+.route-opt__main small {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+.route-opt__tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+.route-opt__entry {
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.route-opt__entry--comfortable { color: var(--eligible); }
+.route-opt__entry--just { color: var(--potential); }
+.route-opt__entry--fail { color: var(--ineligible); }
+.route-opt__facts {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 13px;
+  color: var(--text-h);
+}
+.route-opt__facts small {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.uni-bar__ticked {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+/* "Details" under an option: its fees part by part, with the scholarships and waivers on each. */
+.route-opt__details {
+  margin: 4px 0 0 28px;
+  padding: 2px 8px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.route-breakdown {
+  margin: 8px 0 0 28px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-h);
+}
+.route-breakdown__line {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.route-breakdown__line span:last-child {
+  flex: none;
+  white-space: nowrap;
+}
+.route-breakdown__line--off {
+  color: var(--eligible);
+  padding-left: 10px;
+}
+.route-breakdown__total {
+  font-weight: 800;
+}
+.route-breakdown__stage + .route-breakdown__total {
+  border-top: 1px solid var(--border);
+  padding-top: 6px;
+}
+.route-breakdown__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.route-opt__facts .route-opt__was {
+  text-decoration: line-through;
+}
+
+/* A stage in the Details breakdown: crest, university and part, fee. */
+.route-breakdown__line--stage {
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+.route-breakdown__line--stage .pathway-logo {
+  flex: none;
+}
+.route-breakdown__what {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.route-breakdown__what small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.route-breakdown__stage .route-breakdown__line--off {
+  padding-left: 42px;
+}
+
+/* Pre-University grouped under each programme, its colleges in a drop-down. */
+.programme-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.programme-group__bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+.programme-group__bar:hover,
+.programme-group--open .programme-group__bar {
+  border-color: var(--accent);
+}
+.programme-group--open .programme-group__bar {
+  background: var(--accent-bg);
+}
+.programme-group__main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.programme-group__main strong {
+  font-size: 14px;
+  color: var(--text-h);
+}
+.programme-group__main small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.programme-group__fee {
+  flex: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.programme-group__chevron {
+  flex: none;
+  color: var(--accent);
+}
+.programme-group__body {
+  padding: 8px 0 0 10px;
+}
+.programme-group__body .course-ticks {
+  margin-bottom: 0;
+}
+
+.browse-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 2px 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+/* ---- "Pathway added": a tick, the two next steps and one button ---- */
+.pathway-added {
+  position: relative;
+  max-width: 340px;
+  padding: 24px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.pathway-added__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+}
+.pathway-added__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.pathway-added__tick {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #1f9d5c;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 7px rgba(31, 157, 92, 0.16);
+}
+.pathway-added__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.pathway-added__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pathway-added__steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+.pathway-added__steps li > span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+.pathway-added__steps strong {
+  font-size: 14px;
+  color: var(--text-h);
+}
+.pathway-added__steps small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.pathway-added__number {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+}
+.pathway-added__done {
+  border: 0;
+  border-radius: 999px;
+  padding: 12px;
+  background: var(--topbar-bg);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pathway-added__dismiss {
+  margin-top: -8px;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---- The "Build a transfer" panel: a coloured heading, roomy choices and one full-width button ---- */
+.transfer-builder__panel {
+  width: 290px;
+  gap: 12px;
+  padding: 0 14px 14px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(40, 20, 90, 0.2);
+}
+.transfer-builder__head {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -14px;
+  padding: 12px 14px;
+  background: linear-gradient(120deg, #5b2ee0, #8f6bff);
+  color: #fff;
+}
+.transfer-builder__head strong {
+  font-size: 14px;
+}
+.transfer-builder__head small {
+  font-size: 11.5px;
+  opacity: 0.88;
+}
+.transfer-builder__field {
+  gap: 6px;
+  font-weight: 800;
+}
+.transfer-builder__select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-weight: 600;
+}
+.transfer-builder__select:focus {
+  border-color: var(--accent);
+}
+.transfer-builder__splits {
+  display: flex;
+  gap: 6px;
+}
+.transfer-builder__split {
+  flex: 1;
+  padding: 9px 0;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-h);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.transfer-builder__split--selected {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+.transfer-builder__actions {
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+.transfer-builder__confirm {
+  padding: 11px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.transfer-builder__cancel {
+  cursor: pointer;
+}
+
+/* ---- Build from a template: the pathway as a formula, [Start] + [Degree] + [Transfer] = pathway ---- */
+.formula-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 4px 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #5b2ee0, #8f6bff);
+  color: #fff;
+}
+.formula-banner strong {
+  font-size: 15px;
+}
+.formula-banner span {
+  font-size: 12px;
+  opacity: 0.9;
+}
+.formula {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin: 6px 0 4px;
+}
+.formula__op {
+  flex: none;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+.formula__op--eq {
+  align-self: center;
+  background: var(--accent);
+  color: #fff;
+}
+.formula__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.formula__panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.formula__panel-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  font-size: 17px;
+}
+.formula__panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-h);
+}
+.formula__panel-head small {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.formula__choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+.formula__choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+  color: var(--text-h);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.formula__choice:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+.formula__choice-icon {
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.formula__choice strong {
+  font-size: 13.5px;
+}
+.formula__choice small {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.formula__choice[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(109, 59, 255, 0.25);
+}
+.formula__choice[aria-pressed='true']::after {
+  content: '✓';
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 13px;
+  font-weight: 800;
+}
+.formula__choice[aria-pressed='true'] small {
+  color: rgba(255, 255, 255, 0.85);
+}
+.formula__choice:disabled {
+  cursor: default;
+  background: var(--bg);
+  opacity: 0.55;
+}
+.formula__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.formula__select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text-h);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.formula__select:focus {
+  border-color: var(--accent);
+}
+.formula__select:disabled {
+  background: var(--bg);
+  color: var(--text-muted);
+}
+.formula__note {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--accent-bg);
+  font-size: 12.5px;
+  color: var(--text-h);
+  line-height: 1.4;
+}
+.formula__panel .start-chip {
+  min-width: 44px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+
+/* ---- Template builder: playful pass ---- */
+.formula-banner {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+  background: linear-gradient(120deg, #6d3bff, #c25bff 60%, #ff7ab8);
+}
+.formula-banner::after {
+  content: '';
+  position: absolute;
+  right: -26px;
+  top: -30px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+@keyframes formula-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.formula__op {
+  background: #ffe9a8;
+  color: #8a5a00;
+  font-size: 16px;
+}
+.formula__op--eq {
+  background: #ff7ab8;
+  color: #fff;
+}
+@keyframes formula-bob {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-4px) rotate(6deg); }
+}
+@keyframes formula-tada {
+  from { transform: scale(0.92); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+.formula__panel {
+  --tc: var(--accent);
+  border: 2px solid color-mix(in srgb, var(--tc) 30%, var(--surface));
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tc) 5%, var(--surface));
+  animation: formula-tada 0.3s ease-out;
+}
+.formula__panel[data-term='start'] { --tc: #ff9f43; }
+.formula__panel[data-term='degree'] { --tc: #7c4dff; }
+.formula__panel[data-term='transfer'] { --tc: #19b5a5; }
+.formula__panel-icon {
+  background: color-mix(in srgb, var(--tc) 20%, #fff);
+  border-radius: 12px;
+}
+.formula__choice {
+  border-radius: 16px;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.formula__choice:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(-0.8deg);
+  border-color: var(--tc);
+}
+.formula__choice-icon {
+  font-size: 26px;
+}
+.formula__choice[aria-pressed='true'] {
+  background: var(--tc);
+  border-color: var(--tc);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--tc) 40%, transparent);
+  animation: formula-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.formula__panel .start-chip {
+  border-radius: 999px;
+}
+.formula__panel .start-chip[aria-pressed='true'] {
+  background: var(--tc);
+  border-color: var(--tc);
+  color: #fff;
+}
+.formula__select:focus {
+  border-color: var(--tc, var(--accent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .formula *, .formula__panel { animation: none !important; transition: none !important; }
+}
+
+.formula__warn {
+  margin: 0 0 8px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #9a5b00;
+}
+.formula__panel .start-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+
+/* ---- Template builder: the formula's parts as programme cards, like the ones on the canvas ---- */
+.formula {
+  align-items: stretch;
+  gap: 6px;
+}
+.formula-card {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--programme);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.formula-card--from {
+  border-left-color: var(--qualification);
+}
+.formula-card:not(.formula-card--set) {
+  border-style: dashed;
+  border-left-style: solid;
+}
+.formula-card--on {
+  border-color: var(--programme);
+  box-shadow: 0 8px 20px rgba(122, 59, 234, 0.22);
+  transform: translateY(-2px);
+}
+.formula-card__btn {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 8px 10px 10px;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+.formula-card__btn:disabled {
+  cursor: default;
+}
+.formula-card__label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--programme);
+}
+.formula-card--from .formula-card__label {
+  color: var(--qualification);
+}
+.formula-card__photo {
+  align-self: stretch;
+  width: calc(100% + 20px);
+  max-width: none;
+  height: 62px;
+  margin: 0 -10px;
+  object-fit: cover;
+  background: linear-gradient(135deg, var(--accent-bg), var(--institution-bg));
+}
+.formula-card__uni {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.formula-card__uni-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.formula-card__flag {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 13px;
+}
+.formula-card__name {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-h);
+}
+.formula-card__meta {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.formula-card__fee {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.formula-card__fee s {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.formula-card__fee b {
+  font-size: 13px;
+  color: var(--eligible);
+}
+.formula-card__empty {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 0 4px;
+}
+.formula-card__empty strong {
+  font-size: 14px;
+  color: var(--text-h);
+}
+.formula-card:not(.formula-card--set) .formula-card__empty strong {
+  color: var(--text-muted);
+}
+.formula-card__empty small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.formula__op {
+  background: var(--topbar-bg);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  font-size: 15px;
+}
+.formula__op--eq {
+  background: var(--topbar-bg);
+}
+@media (max-width: 520px) {
+  .formula {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .formula__op {
+    align-self: center;
+  }
+  /* Compact rows: the campus photo becomes a thumbnail beside the details. */
+  .formula-card--photo .formula-card__btn {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    column-gap: 10px;
+    row-gap: 3px;
+    align-items: start;
+  }
+  .formula-card--photo .formula-card__label {
+    grid-column: 1 / -1;
+  }
+  .formula-card--photo .formula-card__photo {
+    grid-column: 1;
+    grid-row: 2 / span 4;
+    width: 70px;
+    height: 100%;
+    min-height: 70px;
+    margin: 0;
+    border-radius: 6px;
+  }
+  .formula-card--photo .formula-card__uni,
+  .formula-card--photo .formula-card__name,
+  .formula-card--photo .formula-card__meta,
+  .formula-card--photo .formula-card__fee {
+    grid-column: 2;
+  }
+}
+
+/* Leaves room for the Add to canvas bar when something is scrolled into view. */
+.formula__panel > :last-child,
+
+/* ---- Template builder: the Uni Enrol website palette: red, coral and orange, a teal accent and the yellow highlighter ---- */
+:root {
+  --tpl-start: #d9304a;
+  --tpl-degree: #e0700c;
+  --tpl-transfer: #0c9588;
+  --tpl-hero: linear-gradient(100deg in oklab, #e8384f 0%, #f26b45 34%, #f8a93a 64%, #2cc0a8 100%);
+}
+.formula-card--start,
+.formula__panel[data-term='start'] {
+  --tc: var(--tpl-start);
+}
+.formula-card--degree,
+.formula__panel[data-term='degree'] {
+  --tc: var(--tpl-degree);
+}
+.formula-card--transfer,
+.formula__panel[data-term='transfer'] {
+  --tc: var(--tpl-transfer);
+}
+.formula-card--from {
+  --tc: var(--qualification);
+}
+p.formula-banner {
+  display: block;
+  margin: 4px 0 12px;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 14px;
+  background: var(--tpl-hero);
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(242, 107, 69, 0.22);
+}
+p.formula-banner::after {
+  display: none;
+}
+p.formula-banner mark {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #fde58a;
+  color: #3a1a12;
+}
+.formula-card {
+  border-left-color: var(--tc);
+  background: color-mix(in srgb, var(--tc) 4%, var(--surface));
+}
+.formula-card.formula-card--set {
+  border-color: color-mix(in srgb, var(--tc) 30%, var(--border));
+  border-left-color: var(--tc);
+}
+.formula-card--on {
+  border-color: var(--tc);
+  border-left-color: var(--tc);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--tc) 30%, transparent);
+}
+.formula-card__label,
+.formula-card--from .formula-card__label {
+  color: var(--tc);
+}
+.formula__op {
+  background: #fde58a;
+  color: #b3262f;
+}
+.formula__op--eq {
+  background: var(--tpl-start);
+  color: #fff;
+}
+.formula__panel {
+  border: 1.5px solid color-mix(in srgb, var(--tc) 28%, var(--surface));
+  background: color-mix(in srgb, var(--tc) 6%, var(--surface));
+}
+.formula__panel-icon {
+  background: color-mix(in srgb, var(--tc) 18%, var(--surface));
+}
+.formula__note {
+  background: color-mix(in srgb, var(--tc) 11%, var(--surface));
+}
+.formula__panel .start-chip {
+  border-color: color-mix(in srgb, var(--tc) 38%, var(--border));
+  color: color-mix(in srgb, var(--tc) 80%, var(--text-h));
+}
+.formula__panel .start-chip[aria-pressed='true'] {
+  background: var(--tc);
+  border-color: var(--tc);
+  color: #fff;
+}
+.formula__choice:hover:not(:disabled) {
+  border-color: var(--tc);
+}
+.formula__choice[aria-pressed='true'] {
+  background: var(--tc);
+  border-color: var(--tc);
+  color: #fff;
+  box-shadow: 0 6px 14px color-mix(in srgb, var(--tc) 32%, transparent);
+}
+
+/* Selected choices: a bold coloured border, no fill. */
+.formula__choice[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--tc);
+  color: var(--text-h);
+  box-shadow: inset 0 0 0 1.5px var(--tc), 0 4px 10px color-mix(in srgb, var(--tc) 14%, transparent);
+}
+.formula__choice[aria-pressed='true'] small {
+  color: var(--text-muted);
+}
+.formula__choice[aria-pressed='true']::after {
+  color: var(--tc);
+}
+.formula__panel .start-chip[aria-pressed='true'] {
+  background: var(--surface);
+  border-color: var(--tc);
+  color: color-mix(in srgb, var(--tc) 85%, var(--text-h));
+  box-shadow: inset 0 0 0 1px var(--tc);
+}
+
+/* The template's footer: one pathway, so just a centred button. */
+.recommend-toplist__footer--single {
+  justify-content: center;
 }

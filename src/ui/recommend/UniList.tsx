@@ -95,7 +95,7 @@ function ListCard({ item, selected, onToggle, showField }: { item: UniListItem; 
         {item.info && item.info.intakeMonths.length > 0 && (
           <span className="recommend-toplist__intake">
             Intakes: {intakeMonthsLabel(item.info.intakeMonths)}
-            {item.info.intakeQuality !== 'sourced' && <span className="recommend-proto-badge">prototype data</span>}
+            
           </span>
         )}
         {item.offers && item.offers.length > 0 && <span className="recommend-toplist__offers">Offers: {item.offers.join(', ')}</span>}

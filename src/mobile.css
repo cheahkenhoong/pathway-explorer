@@ -253,3 +253,18 @@
 :root[data-view='mobile'] .course-details-modal--life {
   height: 92dvh;
 }
+
+/* The "Add pathways to canvas" footer: its sentence on its own line, so it is not squeezed into a narrow column beside the button. */
+:root[data-view='mobile'] .recommend-toplist__footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+:root[data-view='mobile'] .recommend-toplist__footer .recommend-dashboard__problems {
+  flex: 1 1 100%;
+}
+
+/* University cards: let long names wrap on a phone instead of cutting them off ("University of M…"). */
+:root[data-view='mobile'] .uni-bar__name {
+  white-space: normal;
+  overflow: visible;
+}

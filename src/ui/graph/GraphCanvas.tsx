@@ -397,8 +397,9 @@ function PathwayBranch({
             index={index}
             onPick={(option, institutionId, courseId, twinning) => actions.expand(treeNodeId, option, institutionId, courseId, twinning)}
             label="+ Add next stage"
-            onRecommended={isBachelorOrBeyond(graphNode.id) ? undefined : onOpenRecommended}
-            showFieldSearch={isRoot}
+            onRecommended={isRoot && !isBachelorOrBeyond(graphNode.id) ? onOpenRecommended : undefined}
+            onExplore={(target) => onOpenRecommended(isRoot ? target : { ...target, fromTreeNodeId: treeNodeId })}
+            fromNodeId={graphNode.id}
             onPickTopUp={(diploma, topUp, institutionId) => actions.expandTopUp(treeNodeId, diploma, topUp, institutionId)}
           />
         )}

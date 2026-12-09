@@ -141,11 +141,9 @@ export function buildSavedPathwaySnapshot(
 
   const stages: SavedPathwayStage[] = chain.map((treeNode) => {
     const graphNode = index.graph.nodes[treeNode.graphNodeId];
-    const universityName = treeNode.customInstitutionName
-      ? treeNode.customInstitutionName
-      : treeNode.selectedInstitutionId
-        ? (index.graph.nodes[treeNode.selectedInstitutionId]?.name ?? null)
-        : null;
+    // A transfer stage's university is the one transferred to.
+    const instId = treeNode.selectedInstitutionId ?? treeNode.transfer?.targetInstitutionId;
+    const universityName = treeNode.customInstitutionName ? treeNode.customInstitutionName : instId ? (index.graph.nodes[instId]?.name ?? null) : null;
     return {
       graphNodeId: treeNode.graphNodeId,
       name: graphNode?.name ?? treeNode.graphNodeId,
@@ -156,7 +154,7 @@ export function buildSavedPathwaySnapshot(
       specialArrangement: graphNode ? stageSpecialArrangement(treeNode, graphNode) : null,
       ...(graphNode
         ? (() => {
-            const figures = stageFigures(index, treeNode);
+            const figures = stageFigures(index, treeNode, pathway);
             return {
               country: graphNode.countryDestination,
               durationMonths: { minMonths: figures.minMonths, maxMonths: figures.maxMonths },

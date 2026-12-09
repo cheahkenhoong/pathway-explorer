@@ -81,7 +81,7 @@ export function PreferencesSection({ form, now, onChange }: Props) {
         </ChipGroup>
       )}
 
-      <ChipGroup label="Campus type" badge={PREF_IS_PROTOTYPE.campusType}>
+      <ChipGroup label="Campus type">
         {(['any', 'city', 'outOfTown'] as const).map((v) => (
           <Chip key={v} active={p.campusType === v} onClick={() => set({ campusType: v })}>
             {v === 'any' ? 'No preference' : v === 'city' ? 'City' : 'Out of town'}
@@ -91,7 +91,7 @@ export function PreferencesSection({ form, now, onChange }: Props) {
 
       {hasLocalPart && (
         <>
-          <ChipGroup label="Distance from home" badge={PREF_IS_PROTOTYPE.campusDistance} hint="Malaysian part of the route only">
+          <ChipGroup label="Distance from home" hint="Malaysian part of the route only">
             {DISTANCE_OPTIONS.map((o) => (
               <Chip key={o.value} active={p.campusDistance === o.value} onClick={() => set({ campusDistance: o.value })}>
                 {o.label}
@@ -143,7 +143,7 @@ export function PreferencesSection({ form, now, onChange }: Props) {
         <QsChips value={p.subjectQs} onPick={(v) => set({ subjectQs: v })} limits={QS_SUBJECT_LIMITS} />
       </ChipGroup>
 
-      <ChipGroup label="Intake" badge={PREF_IS_PROTOTYPE.intake}>
+      <ChipGroup label="Intake">
         <Chip active={p.intake === null} onClick={() => set({ intake: null })}>
           Further out / flexible
         </Chip>

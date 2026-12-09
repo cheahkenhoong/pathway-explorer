@@ -29,7 +29,7 @@ const GENERIC_PREU_ROUTES: { id: string; name: string; description: string; cost
   {
     id: 'a_level',
     name: 'A-Level',
-    description: 'Cambridge/UK A-Level, run by private colleges. Fees vary by provider — shown here as an indicative range, not a per-institution breakdown.',
+    description: 'Cambridge/UK A-Level, run by private colleges. Fees vary by provider.',
     costRange: { minMYR: 28000, maxMYR: 52000 },
   },
   {

@@ -5,12 +5,11 @@ import { INTENT_LABEL, stageLabel } from '../../engines/recommendReportView';
 import { formatMYR } from '../../utils/format';
 import { PathwayCard } from './PathwayCard';
 import type { PathwayBadge } from './PathwayCard';
-import { TIER_LABEL } from './recommendLabels';
 
 const ENTRY_BADGE: Record<'comfortable' | 'just' | 'fail', PathwayBadge> = {
   comfortable: { tone: 'ok', label: '✓ Meets Comfortably' },
   just: { tone: 'warn', label: 'Just Meets' },
-  fail: { tone: 'danger', label: 'Fails' },
+  fail: { tone: 'danger', label: 'Entry not met' },
 };
 const ROUTES_SHOWN = 10;
 const fieldName = fieldNameFor;
@@ -60,11 +59,10 @@ export function RouteRow({ route, checked, onToggle, variant = 'report', showFie
     c.netMYR !== null && c.waiverPct !== null ? { pct: c.waiverPct, amount: formatMYR(c.grossMYR - c.netMYR), net: formatMYR(c.netMYR) } : null;
   const badges: PathwayBadge[] = [];
   if (variant === 'report') badges.push(ENTRY_BADGE[entry.label]);
-  if (c.tier) badges.push({ tone: 'plain', label: `${TIER_LABEL[c.tier]} budget` });
   return (
     <PathwayCard
       degreeFrom={{ name: c.finalUniName, country: c.dest }}
-      title={`${showField ? `${fieldName(c.fieldId)} · ` : ''}${c.pathway === 'Degree only' ? 'Degree' : c.pathway}`}
+      title={`${showField ? `${fieldName(c.fieldId)} · ` : ''}${c.label ?? (c.pathway === 'Degree only' ? 'Degree' : c.pathway)}`}
       stages={stages}
       totalYears={c.totalYears}
       totalFee={formatMYR(c.grossMYR)}
