@@ -15499,6 +15499,32 @@ div.pw-card__main {
   cursor: pointer;
   transition: border-color 0.15s ease, background 0.15s ease;
 }
+.way-chooser__card {
+  position: relative;
+  overflow: hidden;
+}
+/* The chevron steps in so the ribbon does not cover it. */
+.way-chooser__card--ribbon .way-chooser__chevron {
+  margin-right: 14px;
+}
+/* A slanted ribbon wrapped round the card's top-right corner. */
+.way-chooser__ribbon {
+  position: absolute;
+  top: 13px;
+  right: -24px;
+  width: 84px;
+  padding: 2px 0;
+  transform: rotate(45deg);
+  background: linear-gradient(90deg, #e8384f, #f26b45);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-align: center;
+  text-transform: uppercase;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
 .way-chooser__card:hover {
   border-color: var(--accent);
   background: var(--accent-bg);
