@@ -11842,84 +11842,6 @@ a.recommend-article:hover {
   }
 }
 
-/* ── Shared recommended-pathway card (ui/recommend/PathwayCard.tsx) ─────────────────────────────
- * Face: the degree-awarding university's emblem as the visual anchor, a logo journey strip with a
- * home/abroad split bar, the price and a few badges. Stage-by-stage detail sits behind "Details". */
-.pathway-card {
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  background: var(--surface);
-  transition: border-color 120ms ease, background 120ms ease;
-}
-
-.pathway-card:hover {
-  border-color: rgba(109, 59, 255, 0.45);
-}
-
-.pathway-card--checked {
-  border-color: var(--accent);
-  background: rgba(109, 59, 255, 0.035);
-}
-
-.pathway-card__hero {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-}
-
-.pathway-card__headline {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-
-.pathway-card__eyebrow {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.pathway-card__uni {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: var(--text-h);
-}
-
-.pathway-card__type {
-  margin-top: 2px;
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.pathway-card__price {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  flex: none;
-  text-align: right;
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-.pathway-card__price strong {
-  font-size: 15px;
-  color: var(--text-h);
-  white-space: nowrap;
-}
-
-.pathway-card__net {
-  color: var(--scholarship);
-  font-weight: 600;
-}
-
 /* Logos: a white tile so crests of any shape sit evenly; initials in a tinted tile when the pack has no emblem. */
 .pathway-logo.uni-logo,
 .pathway-logo {
@@ -11977,103 +11899,6 @@ a.recommend-article:hover {
 .pathway-logo--md.pathway-logo--initials { font-size: 11px; }
 .pathway-logo--sm.pathway-logo--initials { font-size: 8.5px; }
 
-.pathway-journey {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 10px;
-  background: var(--bg);
-}
-
-.pathway-journey__leg {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.pathway-journey__hop {
-  color: var(--text-muted);
-  font-size: 13px;
-  padding: 0 4px;
-}
-
-.pathway-journey__stop {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-
-.pathway-journey__text {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.pathway-journey__name {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-h);
-}
-
-.pathway-journey__where {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-.pathway-journey__award {
-  margin-left: auto;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.pathway-bar {
-  display: flex;
-  gap: 3px;
-  margin-top: 10px;
-}
-
-/* One segment per stage, width by years (a short stage still keeps room for its label), teal in
- * Malaysia and purple abroad; stage type on top, years underneath. */
-.pathway-bar__seg {
-  display: flex;
-  flex-direction: column;
-  flex-basis: 0;
-  min-width: fit-content;
-  padding: 4px 8px;
-  border-radius: 6px;
-  white-space: nowrap;
-  line-height: 1.25;
-  color: #fff;
-}
-
-.pathway-bar__label {
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.pathway-bar__when {
-  font-size: 11px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-.pathway-bar__seg--home { background: var(--scholarship); }
-.pathway-bar__seg--abroad { background: var(--accent); }
-
-.pathway-card__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-}
-
 .pathway-badge {
   display: inline-flex;
   align-items: center;
@@ -12089,54 +11914,6 @@ a.recommend-article:hover {
 .pathway-badge--info { background: rgba(47, 111, 235, 0.1); color: var(--qualification); }
 .pathway-badge--danger { background: rgba(209, 66, 90, 0.1); color: var(--ineligible); }
 .pathway-badge--plain { background: rgba(117, 114, 125, 0.12); color: var(--text); font-weight: 500; }
-
-.pathway-card__toggle {
-  margin-left: auto;
-  padding: 6px 14px;
-  border: 1.5px solid var(--accent);
-  border-radius: 8px;
-  background: var(--accent-bg);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.pathway-card__toggle:hover {
-  background: var(--accent);
-  color: var(--surface);
-}
-
-/* Open: filled, so "Hide details" stands out as the way back. */
-.pathway-card__toggle--open {
-  background: var(--accent);
-  color: var(--surface);
-}
-
-.pathway-card__toggle--open:hover {
-  opacity: 0.88;
-}
-
-.pathway-card__close {
-  display: block;
-  width: 100%;
-  margin-top: 10px;
-  padding: 8px 14px;
-  border: 1.5px solid var(--accent);
-  border-radius: 8px;
-  background: var(--accent-bg);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--accent);
-  cursor: pointer;
-}
-
-.pathway-card__close:hover {
-  background: var(--accent);
-  color: var(--surface);
-}
 
 .pathway-card__details {
   margin-top: 10px;
@@ -12251,10 +12028,6 @@ a.recommend-article:hover {
 }
 
 @media (max-width: 560px) {
-  .pathway-card__hero { flex-wrap: wrap; }
-  .pathway-card__price { flex-basis: 100%; flex-direction: row; align-items: baseline; gap: 8px; text-align: left; padding-left: 30px; }
-  .pathway-card__headline { flex-basis: 0; min-width: 8rem; }
-  .pathway-journey__award { margin-left: 0; }
   .pathway-group__degrees { display: none; }
 }
 
@@ -14476,9 +14249,6 @@ div.pw-card__main {
   display: flex;
   flex-direction: column;
 }
-.uni-group > .pathway-card {
-  margin-bottom: 0;
-}
 
 
 
@@ -15121,29 +14891,6 @@ div.pw-card__main {
   background: #fff;
 }
 
-
-
-
-
-/* A single pathway's bar carries its own tick box, so a list can be ticked without opening every bar. */
-.uni-bar-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.uni-bar-row > .uni-bar {
-  flex: 1;
-  min-width: 0;
-}
-.uni-group--open .uni-bar-row > .uni-bar {
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
-}
-.uni-group--checked > .uni-bar-row > .uni-bar {
-  border-color: #6d3bff;
-  background: #f4efff;
-}
-
 /* Search suggestions in two groups (fields, universities) and the "pick a field at this university" step. */
 .field-search__group {
   padding: 6px 10px 2px;
@@ -15212,13 +14959,6 @@ div.pw-card__main {
   font-size: 0.82rem;
   line-height: 1.4;
 }
-
-
-/* Mobile view on a wide window (the phone column): the media query above sees the whole window, so repeat it for the mobile switch. The headline gets the
-   row to itself and the fee sits under it on one line, instead of squeezing "Your degree from…" into a sliver beside a long price. */
-:root[data-view='mobile'] .pathway-card__hero { flex-wrap: wrap; }
-:root[data-view='mobile'] .pathway-card__headline { flex-basis: 0; min-width: 8rem; }
-:root[data-view='mobile'] .pathway-card__price { flex-basis: 100%; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding-left: 30px; }
 
 /* Back to the university choice, at the top of the Choose Course box. */
 .course-picker__back {
@@ -15752,18 +15492,6 @@ div.pw-card__main {
 .route-opt__entry--comfortable { color: var(--eligible); }
 .route-opt__entry--just { color: var(--potential); }
 .route-opt__entry--fail { color: var(--ineligible); }
-.route-opt__facts {
-  flex: none;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: 13px;
-  color: var(--text-h);
-}
-.route-opt__facts small {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
 
 .uni-bar__ticked {
   align-self: flex-start;
@@ -15816,10 +15544,6 @@ div.pw-card__main {
   margin: 0;
   color: var(--text-muted);
   font-size: 12px;
-}
-
-.route-opt__facts .route-opt__was {
-  text-decoration: line-through;
 }
 
 /* A stage in the Details breakdown: crest, university and part, fee. */
@@ -16830,3 +16554,25 @@ p.formula-banner mark {
   font-weight: 600;
   color: var(--text-muted);
 }
+
+/* The shared pathway row (PathwayCard.tsx) now uses the same plain row as the Pick and Choose lists. */
+.pathway-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+.route-opt > .pathway-card__details {
+  margin: 8px 0 0 28px;
+  border-top: 1px dashed var(--border);
+}
+
+/* The compact pathway row: tick, name and a logo journey on the left; price, years and Details on the right. */
+.route-opt__line { display: flex; align-items: flex-start; gap: 10px; }
+.route-opt__line > .route-opt__pick { flex: 1; min-width: 0; }
+.route-opt__path { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+.route-opt__path-part { display: inline-flex; align-items: center; gap: 4px; }
+.route-opt__logo-arrow { font-size: 11px; color: var(--text-muted); }
+.route-opt__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; color: var(--text-h); }
+.route-opt__side small { font-size: 11.5px; color: var(--text-muted); }
+.route-opt__details--inline { margin: 0 0 0 4px; }

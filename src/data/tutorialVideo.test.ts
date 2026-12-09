@@ -14,10 +14,10 @@ describe('tutorial video helpers', () => {
     expect(chapterAt(chapters, 0)?.label).toBe('What is Pathway Explorer');
     expect(chapterAt(chapters, 18)?.label).toBe('What is Pathway Explorer');
     expect(chapterAt(chapters, 19)?.label).toBe('Start building your pathway');
-    expect(chapterAt(chapters, 143)?.label).toBe('Filling in your details');
-    expect(chapterAt(chapters, 218)?.label).toBe('Filling in your details');
-    expect(chapterAt(chapters, 219)?.label).toBe('Create multiple pathways');
-    expect(chapterAt(chapters, 291)?.label).toBe('Benefits of applying with Uni Enrol');
+    expect(chapterAt(chapters, 131)?.label).toBe('Filling in your details');
+    expect(chapterAt(chapters, 206)?.label).toBe('Filling in your details');
+    expect(chapterAt(chapters, 207)?.label).toBe('Create multiple pathways');
+    expect(chapterAt(chapters, 280)?.label).toBe('Benefits of applying with Uni Enrol');
     expect(chapterAt(chapters, 320)?.label).toBe('Bonus: on your phone');
     expect(chapterAt(chapters, -1)).toBeNull();
   });

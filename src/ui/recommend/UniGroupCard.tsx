@@ -6,7 +6,7 @@ import type { UniGroup } from '../../engines/fieldRoutesView';
 import { formatMYR } from '../../utils/format';
 import { coursesFor, isCourseLevelGraphNodeId } from '../../graph/courses';
 import { fieldNameFor } from '../../graph/fieldCatalog';
-import { PathwayLogo } from './PathwayCard';
+import { PathwayLogo, RoutePath } from './PathwayCard';
 import { RouteBreakdown } from './RouteBreakdown';
 import type { StageWaiver } from './RouteBreakdown';
 
@@ -23,18 +23,6 @@ interface Props {
   waiversFor?: (stage: RouteStage) => StageWaiver[];
   /** Offered when students can also move on from this university: opens that list. */
   onTransfers?: () => void;
-}
-
-/** "Taylor's: Foundation 1 yr + Degree 1 yr → Coventry: Degree 2 yrs": where each part of a route is studied. */
-function journeyOf(stages: RouteStage[]): string {
-  const parts: { provider: string; stages: string[] }[] = [];
-  for (const st of stages) {
-    const text = `${stageLabel(st)} ${formatYears(st.years)}`;
-    const last = parts[parts.length - 1];
-    if (last && last.provider === st.providerName) last.stages.push(text);
-    else parts.push({ provider: st.providerName, stages: [text] });
-  }
-  return parts.map((p) => `${p.provider}: ${p.stages.join(' + ')}`).join(' → ');
 }
 
 /**
@@ -102,27 +90,32 @@ export function UniGroupCard({ group, selected, onToggle, showEntry = false, wai
             const open = detailed.has(c.id);
             return (
               <div key={c.id} className={`route-opt${selected.has(c.id) ? ' route-opt--on' : ''}`}>
-                {/* The tick is its own label, so reading the details never ticks the option by accident. */}
-                <label className="route-opt__pick">
-                  <input type="checkbox" className="tick-checkbox" checked={selected.has(c.id)} onChange={() => onToggle(route)} />
-                  <span className="route-opt__main">
-                    <strong>
-                      {shapeOf(c)}
-                      {c.split && ` · ${c.split.localYears}+${c.split.abroadYears} transfer`}
-                      {own && <span className="route-opt__tag">Own campus</span>}
-                    </strong>
-                    <small>{journeyOf(c.stages)}</small>
-                    {showEntry && <span className={`route-opt__entry route-opt__entry--${c.entry.label}`}>{ENTRY[c.entry.label]}</span>}
-                  </span>
-                  <span className="route-opt__facts">
+                <div className="route-opt__line">
+                  {/* The tick is its own label, so reading the details never ticks the option by accident. */}
+                  <label className="route-opt__pick">
+                    <input type="checkbox" className="tick-checkbox" checked={selected.has(c.id)} onChange={() => onToggle(route)} />
+                    <span className="route-opt__main">
+                      <strong>
+                        {shapeOf(c)}
+                        {c.split && ` · ${c.split.localYears}+${c.split.abroadYears} transfer`}
+                        {own && <span className="route-opt__tag">Own campus</span>}
+                      </strong>
+                      <RoutePath
+                        stages={c.stages.map((st) => ({ provider: st.providerName, label: stageLabel(st), years: st.years }))}
+                        trailing={
+                          <button type="button" className="route-opt__details route-opt__details--inline" aria-expanded={open} onClick={(e) => (e.preventDefault(), toggleDetails(c.id))}>
+                            Details {open ? '▴' : '▾'}
+                          </button>
+                        }
+                      />
+                      {showEntry && <span className={`route-opt__entry route-opt__entry--${c.entry.label}`}>{ENTRY[c.entry.label]}</span>}
+                    </span>
+                  </label>
+                  <span className="route-opt__side">
                     <strong>{formatMYR(priceOf(route))}</strong>
-                    {formatMYR(priceOf(route)) !== formatMYR(c.grossMYR) && <small className="route-opt__was">{formatMYR(c.grossMYR)}</small>}
                     <small>{formatYears(c.totalYears)}</small>
                   </span>
-                </label>
-                <button type="button" className="route-opt__details" aria-expanded={open} onClick={() => toggleDetails(c.id)}>
-                  Details {open ? '▴' : '▾'}
-                </button>
+                </div>
                 {open && <RouteBreakdown route={c} waiversFor={waiversFor} needsResults={!showEntry} />}
               </div>
             );

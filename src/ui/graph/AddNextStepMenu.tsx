@@ -15,7 +15,7 @@ import type { TypeBucket } from '../../graph/stepBuckets';
 import { useClickOutside } from '../../hooks/useClickOutside';
 import { FieldSearchBox } from './FieldSearchBox';
 import { stageReach } from '../../graph/stageReach';
-import { BuildChooser, WayChooser } from './WayChooser';
+import { WayChooser } from './WayChooser';
 import { isCourseLevelGraphNodeId } from '../../graph/courses';
 import type { CourseLevel } from '../../graph/courses';
 import { CoursePickerModal } from '../panels/CoursePickerModal';
@@ -186,7 +186,7 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
   const topUpRoutes = useMemo(() => topUpRoutesFrom(index, options), [index, options]);
   const topUpDirect = useMemo(() => directTopUps(options), [options]);
   /** At the first step the menu asks how to explore (see WayChooser); null until chosen. */
-  const [way, setWay] = useState<'find' | 'build' | 'buildChoice' | null>(null);
+  const [way, setWay] = useState<'find' | 'build' | null>(null);
   const [countryFilter, setCountryFilter] = useState<Country | null>(null);
   const [groupFilter, setGroupFilter] = useState<string | null>(null);
   /** "Build your path here" by level: the country the student switched to (null = not yet, so it opens on Malaysia) and a level settled in it. */
@@ -418,14 +418,12 @@ export function AddNextStepMenu({ options, index, onPick, label = '+ Add next st
       {open && (
         <div ref={menuRef} className={`add-next-step__menu${showUniversityFields ? ' add-next-step__menu--tall' : ''}`}>
           {withSearch && way === null ? (
-            <WayChooser onFind={() => setWay('find')} onPick={() => onExplore!({ browse: true })} onBuild={() => setWay(reach.canDegree ? 'buildChoice' : 'build')} />
-          ) : withSearch && way === 'buildChoice' ? (
-            <BuildChooser onBack={() => setWay(null)} onTemplate={() => onExplore!({ template: true })} onScratch={() => setWay('build')} />
+            <WayChooser onFind={() => setWay('find')} onPick={() => onExplore!({ browse: true })} onBuild={() => setWay('build')} />
           ) : (
             <>
           {/* Back to the three ways, from the first screen of the way chosen. */}
           {withSearch && (way === 'find' || (!topUpOpen && groupFilter === null && levelBucket === null && countryFilter === null && mode === null)) && (
-            <button type="button" className="add-next-step__back" onClick={() => (setWay(way === 'build' && reach.canDegree ? 'buildChoice' : null), setFieldQuery(''))}>
+            <button type="button" className="add-next-step__back" onClick={() => (setWay(null), setFieldQuery(''))}>
               ← Back
             </button>
           )}

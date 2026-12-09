@@ -42,7 +42,7 @@ export function RouteGroupList({ heading, routes, selected, onToggle, variant = 
 }
 
 /** `showField` names the field of study on the card, for lists that mix fields (the "All" views). */
-export function RouteRow({ route, checked, onToggle, variant = 'report', showField = false, collapsible = true }: { route: RankedRoute; checked: boolean; onToggle: () => void; variant?: RouteVariant; showField?: boolean; collapsible?: boolean }) {
+export function RouteRow({ route, checked, onToggle, variant = 'report', showField = false }: { route: RankedRoute; checked: boolean; onToggle: () => void; variant?: RouteVariant; showField?: boolean }) {
   const c = route.candidate;
   const entry = c.entry;
   const entryNotes = variant === 'report' ? [...(entry.progressionNote ? [entry.progressionNote] : []), ...entry.caveats] : [];
@@ -82,7 +82,6 @@ export function RouteRow({ route, checked, onToggle, variant = 'report', showFie
       }
       checked={checked}
       onToggle={onToggle}
-      collapsible={collapsible}
     />
   );
 }
