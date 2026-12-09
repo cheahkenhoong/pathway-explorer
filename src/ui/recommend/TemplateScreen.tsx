@@ -89,6 +89,7 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
   const { pick } = view;
   const panelRef = useRef<HTMLElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
+  const formulaRef = useRef<HTMLDivElement>(null);
   const picked = `${pick.pre}|${pick.field}|${pick.start}|${pick.degree}|${raw.move}|${raw.dest}|${raw.split}|${raw.target}`;
   const finished = raw.move === 'none' ? view.done !== null : !!raw.target && !!raw.split;
   const firstRun = useRef(true);
@@ -105,6 +106,14 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
     });
     return () => cancelAnimationFrame(frame);
   }, [picked, finished]);
+
+  // On a phone the formula scrolls sideways: slide the open part into view.
+  useEffect(() => {
+    const row = formulaRef.current;
+    const card = row?.querySelector<HTMLElement>('.formula-card--on');
+    if (!row || !card || row.scrollWidth <= row.clientWidth) return;
+    row.scrollTo({ left: row.scrollLeft + card.getBoundingClientRect().left - row.getBoundingClientRect().left - 2, behavior: 'smooth' });
+  }, [active]);
 
   // The fields on offer: those with a Foundation or Diploma of their own, or any field for Pre-University and for a student past school.
   const nextOptions = useMemo(() => validNextSteps(index, rootGraphNodeId).filter((s) => s.node.type !== 'institution'), [index, rootGraphNodeId]);
@@ -311,7 +320,7 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
         Don't worry! Choose first, <mark>you can change later.</mark> ✨
       </p>
 
-      <div className="formula" role="group" aria-label="Your pathway">
+      <div className="formula" role="group" aria-label="Your pathway" ref={formulaRef}>
         {needsPre ? (
           <FormulaCard term="start" label="Start" icon={TERM_ICON.start} info={level ? levelCard : startCard} title={level ? (level === 'certificate' ? 'Certificate' : 'Professional') : startTitle} hint={level ? ([courseNode ? index.graph.nodes[courseNode]?.name : null].filter(Boolean).join(' · ') || 'Pick a programme') : pick.pre ? ([pick.track ? TRACK_LABEL[pick.track].replace('Foundation ', '') : pick.preu ? (index.graph.nodes[pick.preu]?.name ?? null) : fieldName, uniName(pick.start)].filter(Boolean).join(' · ') || 'Pick a field and university') : 'Foundation, Pre-U or Diploma'} active={active === 'start'} onClick={() => setActive('start')} />
         ) : (
