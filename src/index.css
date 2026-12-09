@@ -16477,26 +16477,31 @@ div.pw-card__main {
 .formula__op--eq {
   background: var(--topbar-bg);
 }
+/* The formula stays one row at any width. When the three cards do not fit it scrolls sideways, the next card peeking in. */
+.formula {
+  flex: none;
+  min-height: min-content;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 2px;
+  padding: 2px 2px 24px;
+  margin-inline: -2px;
+  margin-bottom: -14px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.formula-card {
+  flex: 1 0 200px;
+  scroll-snap-align: start;
+}
+.formula__op {
+  flex: none;
+  align-self: center;
+}
 @media (max-width: 520px) {
-  /* The formula stays one row and scrolls sideways, each part a full card with the next one peeking in. */
-  .formula {
-    flex: none;
-    min-height: min-content;
-    overflow-x: auto;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: 2px;
-    padding: 2px 2px 8px;
-    margin-inline: -2px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-  }
   .formula-card {
     flex: 0 0 min(62%, 230px);
-    scroll-snap-align: start;
-  }
-  .formula__op {
-    flex: none;
-    align-self: center;
   }
 }
 
