@@ -18,6 +18,7 @@ import { StartLine } from './PickChooseScreens';
 import { AddToCanvasFooter } from './AddToCanvasFooter';
 import { AddChainsFooter } from './AddChainsFooter';
 import { PathwayLogo } from './PathwayCard';
+import { UniPicker } from './UniPicker';
 import { campusHeroImageFor } from '../../data/campusImages';
 import { chainForOffering, courseLevelOf, courseOfferings } from '../../graph/programmeSearch';
 import { topUpRoutesFrom } from '../../graph/ukTopUp';
@@ -138,7 +139,6 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
     if (goTo) setActive(goTo);
   };
   const qs = (id: string) => data?.uni[id]?.qsWorld ?? null;
-  const uniLabel = (u: UniOption) => `${FLAG[u.dest]} ${u.name}${qs(u.id) ? ` · QS #${qs(u.id)}` : ''}`;
 
   // Transfers start from a Malaysian degree, as on the canvas; the splits on offer follow that degree's own length.
   const degreeIsMY = view.degrees.find((u) => u.id === pick.degree)?.dest === 'MY';
@@ -207,12 +207,7 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
   const general = !!(pick.track || pick.preu);
   const startReady = !needsPre || (!!pick.pre && (!!pick.field || general) && !!pick.start);
 
-  const uniOptions = (list: UniOption[]) =>
-    list.map((u) => (
-      <option key={u.id} value={u.id}>
-        {uniLabel(u)}
-      </option>
-    ));
+  const uniItems = (list: UniOption[]) => list.map((u) => ({ id: u.id, name: u.name, qs: qs(u.id) }));
   const countryChips = (label: string, countries: readonly Dest[], current: Dest | undefined, onPick: (d: Dest) => void) =>
     countries.length > 1 && (
       <div className="start-chips" role="group" aria-label={label}>
@@ -456,13 +451,10 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
                   {view.starts.length === 0 && <p className="formula__note">Nothing offers that combination. Try another choice.</p>}
                   {countryChips('Country', startCountries, startDest, (d) => (setStartCountry(d), pick.start && view.starts.find((u) => u.id === pick.start)?.dest !== d && choose({ start: null })))}
                   {view.starts.length > 0 && (
-                    <label className="formula__field">
+                    <div className="formula__field">
                       {PRE_LABEL[pick.pre]} at
-                      <select className="formula__select" value={pick.start ?? ''} onChange={(e) => choose({ start: e.target.value || null }, e.target.value ? 'degree' : undefined)}>
-                        <option value="">Choose a university…</option>
-                        {uniOptions(view.starts.filter((u) => u.dest === startDest))}
-                      </select>
-                    </label>
+                      <UniPicker value={pick.start} placeholder="Choose a university…" groups={[{ items: uniItems(view.starts.filter((u) => u.dest === startDest)) }]} onChange={(id) => choose({ start: id }, 'degree')} />
+                    </div>
                   )}
                 </>
               )}
@@ -487,20 +479,15 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
                 {pick.field && view.degrees.length > 0 && (
                   <>
                     {countryChips('Country', degreeCountries, degreeDest, (d) => (setDegreeCountry(d), pick.degree && view.degrees.find((u) => u.id === pick.degree)?.dest !== d && choose({ degree: null })))}
-                    <label className="formula__field">
+                    <div className="formula__field">
                       Degree at
-                      <select className="formula__select" value={pick.degree ?? ''} onChange={(e) => choose({ degree: e.target.value || null }, e.target.value ? 'transfer' : undefined)}>
-                        <option value="">Choose a university…</option>
-                        {sameHere.length > 0 ? (
-                          <>
-                            <optgroup label={`Same university as your ${preLabel}`}>{uniOptions(sameHere)}</optgroup>
-                            {otherHere.length > 0 && <optgroup label="Other universities">{uniOptions(otherHere)}</optgroup>}
-                          </>
-                        ) : (
-                          uniOptions(degreesHere)
-                        )}
-                      </select>
-                    </label>
+                      <UniPicker
+                        value={pick.degree}
+                        placeholder="Choose a university…"
+                        groups={sameHere.length > 0 ? [{ label: `Same university as your ${preLabel}`, items: uniItems(sameHere) }, ...(otherHere.length > 0 ? [{ label: 'Other universities', items: uniItems(otherHere) }] : [])] : [{ items: uniItems(degreesHere) }]}
+                        onChange={(id) => choose({ degree: id }, 'transfer')}
+                      />
+                    </div>
                   </>
                 )}
                 {pick.field && view.degrees.length === 0 && <p className="formula__note">Nothing follows that combination. Try another start or field.</p>}
@@ -542,13 +529,10 @@ export function TemplateScreen({ index, rootGraphNodeId, onBack, onClose, onAppl
                         ))}
                       </div>
                     </div>
-                    <label className="formula__field">
+                    <div className="formula__field">
                       Move to
-                      <select className="formula__select" value={raw.target ?? ''} disabled={!raw.split} onChange={(e) => choose({ target: e.target.value || null })}>
-                        <option value="">{raw.split ? 'Choose a university…' : 'Choose the years first'}</option>
-                        {uniOptions(targetList)}
-                      </select>
-                    </label>
+                      <UniPicker value={raw.target} placeholder={raw.split ? 'Choose a university…' : 'Choose the years first'} disabled={!raw.split} groups={[{ items: uniItems(targetList) }]} onChange={(id) => choose({ target: id })} />
+                    </div>
                   </>
                 )}
               </>
