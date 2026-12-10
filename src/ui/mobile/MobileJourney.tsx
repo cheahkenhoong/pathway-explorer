@@ -88,15 +88,18 @@ export function MobileJourney({
   // While the starting card is still asking which institution (or generic), the next stage waits.
   const rootAsking = Boolean(root && rootGraphNode && rootInstitutionState(rootGraphNode.id, actions.institutionsFor(root.id).length, root) === 'ask');
 
-  // Swiping the journey sideways moves to the next (swipe left) or previous (swipe right) pathway. The pathway slides in from the
+  // Swiping the journey sideways moves to the next (swipe left) or previous (swipe right) pathway, and loops round at either end. The pathway slides in from the
   // side it came from; changing pathway any other way (the dots, the dropdown) slides it the same way.
   const tops = pathwayTopIds(pathway);
   const position = activeTopId === null ? tops.length : tops.indexOf(activeTopId);
   const [seen, setSeen] = useState(position);
   const [slide, setSlide] = useState<'next' | 'prev' | null>(null);
+  /** The way a swipe went, for the slide when it wrapped round (last → first still slides in from the right). */
+  const [swiped, setSwiped] = useState<'next' | 'prev' | null>(null);
   if (position !== seen) {
     setSeen(position);
-    setSlide(position > seen ? 'next' : 'prev');
+    setSlide(swiped ?? (position > seen ? 'next' : 'prev'));
+    setSwiped(null);
   }
   const touch = useRef<{ x: number; y: number; t: number } | null>(null);
   const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
@@ -116,8 +119,11 @@ export function MobileJourney({
     const dx = end.clientX - from.x;
     const dy = end.clientY - from.y;
     if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - from.t > SWIPE_MAX_MS) return;
-    const target = tops[position + (dx < 0 ? 1 : -1)];
-    if (target) actions.selectPathway(target);
+    // Round and round: past the last pathway is the first, before the first is the last. (A pathway being started counts as after the last.)
+    const step = dx < 0 ? 1 : -1;
+    const target = position >= tops.length ? (step > 0 ? tops[0] : tops[tops.length - 1]) : tops[(position + step + tops.length) % tops.length];
+    setSwiped(dx < 0 ? 'next' : 'prev');
+    actions.selectPathway(target);
   };
 
   return (
