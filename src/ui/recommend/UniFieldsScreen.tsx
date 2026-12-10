@@ -1,12 +1,11 @@
 import { useMemo } from 'react';
 import type { GraphIndex } from '../../graph/traversal';
 import { shortQualificationName } from '../../graph/qualificationLabel';
-import { browseByField, preuDegreeFields, uniAtLevel } from '../../graph/browse';
-import { validNextSteps } from '../../graph/traversal';
+import { uniAtLevel } from '../../graph/browse';
 import type { BrowseLevel } from '../../graph/browse';
 import { UniLogo } from '../media/UniLogo';
 import { TopListShell } from './TopListShell';
-import { FieldChips, LevelChips, PreuChips } from './PickChooseScreens';
+import { FieldChips, LevelChips } from './PickChooseScreens';
 import { useUniOffers } from './useUniOffers';
 
 const FLAG = { MY: '🇲🇾', UK: '🇬🇧', AU: '🇦🇺' } as const;
@@ -20,9 +19,6 @@ interface Props {
   /** The level on show, shared with "Choose by field" and the university list so it carries across them. */
   level: BrowseLevel;
   onLevel: (level: BrowseLevel) => void;
-  /** The Pre-U programme chosen under Pre-U → Degree (a graph node id), and how to change it. */
-  preu: string | null;
-  onPreu: (nodeId: string | null) => void;
   onBack: () => void;
   onClose: () => void;
   onPickField: (fieldId: string, level: BrowseLevel) => void;
@@ -34,22 +30,13 @@ interface Props {
  * What you can study at one university or college, laid out like "Choose by field": the level chips first, then the programmes and fields
  * of study at that level. Choosing one goes on to its pathways there.
  */
-export function UniFieldsScreen({ uniId, index, rootGraphNodeId, level: wanted, onLevel, preu: wantedPreu, onPreu, onBack, onClose, onPickField, onPickProgramme, onChangeStart }: Props) {
+export function UniFieldsScreen({ uniId, index, rootGraphNodeId, level: wanted, onLevel, onBack, onClose, onPickField, onPickProgramme, onChangeStart }: Props) {
   const { all, offers } = useUniOffers(index, rootGraphNodeId);
   const uni = all.find((u) => u.id === uniId) ?? null;
   const offer = offers.get(uniId);
   const levels = offer?.levels ?? [];
   const level = levels.includes(wanted) ? wanted : (levels[0] ?? 'degree');
-  const options = useMemo(() => validNextSteps(index, rootGraphNodeId).filter((s) => s.node.type !== 'institution'), [index, rootGraphNodeId]);
-  const preuProgrammes = useMemo(() => browseByField(index, options, 'preu').programmes, [index, options]);
-  const preu = level === 'preu-degree' && preuProgrammes.some((p) => p.ids[0] === wantedPreu) ? wantedPreu : null;
-  const shown = useMemo(() => {
-    const found = offer ? uniAtLevel(offer, level) : { areas: [], programmes: [] };
-    if (!preu) return found;
-    // Under one Pre-U programme: only the fields it leads to.
-    const reached = preuDegreeFields(index, options, preu);
-    return { ...found, areas: found.areas.map((a) => ({ ...a, fields: a.fields.filter((f) => reached.has(f.id) || f.id === 'acca') })).filter((a) => a.fields.length > 0) };
-  }, [offer, level, preu, index, options]);
+  const shown = useMemo(() => (offer ? uniAtLevel(offer, level) : { areas: [], programmes: [] }), [offer, level]);
   const startName = shortQualificationName(rootGraphNodeId, index.graph.nodes[rootGraphNodeId]);
   const name = uni?.name ?? index.graph.nodes[uniId]?.name ?? 'this university';
 
@@ -73,7 +60,6 @@ export function UniFieldsScreen({ uniId, index, rootGraphNodeId, level: wanted, 
       ) : (
         <>
           <LevelChips levels={levels} level={level} onLevel={onLevel} />
-          {level === 'preu-degree' && <PreuChips programmes={preuProgrammes} value={preu} onChange={onPreu} />}
           <div className="uni-fields__who">
             <UniLogo name={uni.name} size="md" reserveSpace />
             <span>

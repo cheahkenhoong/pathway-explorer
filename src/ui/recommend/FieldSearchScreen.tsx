@@ -54,8 +54,6 @@ interface Props {
   uniId?: string;
   /** The level already chosen on the screen before. It is fixed here (Back changes it); without one, the level chips are offered. */
   initialLevel?: BrowseLevel;
-  /** Under Pre-U → Degree: only routes through this one Pre-U programme (a graph node id such as 'a_level'). */
-  preuNodeId?: string;
   index: GraphIndex;
   rootGraphNodeId: string;
   onBack: () => void;
@@ -72,14 +70,14 @@ interface Props {
  * sorted by fees / length / popularity and narrowed by country. Routes start from the student's CURRENT starting point. Ticks are
  * kept across pages and options; "Add to canvas" adds the ticked routes as new pathways.
  */
-export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel, preuNodeId, index, rootGraphNodeId, onBack, onClose, onApply, onPlaced, onChangeStart }: Props) {
+export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel, index, rootGraphNodeId, onBack, onClose, onApply, onPlaced, onChangeStart }: Props) {
   const name = fieldNameFor(fieldId);
   // A university looked into from a card ("see where you can transfer from…"), when the search was not already about one.
   const [focus, setFocus] = useState<string | null>(null);
   const uniId = searchedUniId ?? focus ?? undefined;
   const [pickedTab, setTab] = useState<'to' | 'from'>('to');
   const uniName = uniId ? (index.graph.nodes[uniId]?.name ?? null) : null;
-  const { data, supported, noResults } = useStudentCandidates(index, rootGraphNodeId, fieldId, uniId, true, preuNodeId);
+  const { data, supported, noResults } = useStudentCandidates(index, rootGraphNodeId, fieldId, uniId, true);
   const [chosen, setChosen] = useState<RouteStyle | null>(null);
   const [country, setCountry] = useState<Dest | 'all'>('all');
   const [sort, setSort] = useState<FieldRouteSort>('popular');
@@ -118,7 +116,7 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
   const startInstId = useStartInstitution();
   const startInstName = startInstId ? (index.graph.nodes[startInstId]?.name ?? null) : null;
   const providers = useMemo(() => Object.fromEntries(DESTS.map((d) => [d, degreeProvidersFor(index, d, fieldId).length])) as Record<Dest, number>, [index, fieldId]);
-  const byStyle = useMemo(() => routesByStyle((data?.candidates ?? []).filter((c) => (!uniId || c.finalUniId === uniId) && (!via || c.stages.some((st) => st.kind === via && (!preuNodeId || via !== 'preu' || st.graphNodeId === preuNodeId))))), [data, uniId, via, preuNodeId]);
+  const byStyle = useMemo(() => routesByStyle((data?.candidates ?? []).filter((c) => (!uniId || c.finalUniId === uniId) && (!via || c.stages.some((st) => st.kind === via)))), [data, uniId, via]);
   const onward = useMemo(
     () => (uniId ? (data?.candidates ?? []).filter((c) => onwardSourceOf(c) === uniId && (c.topUp || isListedMove(uniId, c.finalUniId))).map((candidate) => ({ candidate, conditions: [], priorityMet: [], otherMet: 0 })) : []),
     [data, uniId],

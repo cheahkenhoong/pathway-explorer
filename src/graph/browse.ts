@@ -17,10 +17,10 @@ import { FOS_GROUPS } from '../data/recommendPlaceholders';
 import type { Dest } from '../engines/recommendTypes';
 
 /** A degree reached through one stage first: "Foundation → Degree". Only offered from a school start, where the stage before the degree is a choice. */
-export type ViaLevel = 'preu-degree' | 'foundation-degree' | 'diploma-degree';
+export type ViaLevel = 'foundation-degree' | 'diploma-degree';
 export type BrowseLevel = 'degree' | CourseLevel | ViaLevel;
 
-const VIA_STAGE: Record<ViaLevel, CourseLevel> = { 'preu-degree': 'preu', 'foundation-degree': 'foundation', 'diploma-degree': 'diploma' };
+const VIA_STAGE: Record<ViaLevel, CourseLevel> = { 'foundation-degree': 'foundation', 'diploma-degree': 'diploma' };
 export const VIA_LEVELS = Object.keys(VIA_STAGE) as ViaLevel[];
 export const isViaLevel = (l: BrowseLevel): l is ViaLevel => l in VIA_STAGE;
 /** The stage a "X → Degree" level goes through (null for any other level). */
@@ -29,8 +29,8 @@ export const viaStageOf = (l: BrowseLevel): CourseLevel | null => (isViaLevel(l)
 /** Certificate and Professional are left to Build: Pick and Choose offers neither as a level. (ACCA is still listed under Business: see withProfessionalFields.) */
 const BUILD_ONLY_LEVELS: ReadonlySet<CourseLevel> = new Set(['certificate', 'professional']);
 
-/** The order from a school start: through Pre-U, Foundation or Diploma to a degree, then a Diploma or Pre-U on its own. */
-const SCHOOL_LADDER: BrowseLevel[] = ['preu-degree', 'foundation-degree', 'diploma-degree', 'diploma', 'preu'];
+/** The order from a school start: through a Foundation or a Diploma to a degree, then a Diploma or Pre-U on its own. ("Pre-U → Degree" is no choice: any Pre-U can lead to any degree.) */
+const SCHOOL_LADDER: BrowseLevel[] = ['foundation-degree', 'diploma-degree', 'diploma', 'preu'];
 
 /**
  * The levels a student can browse from here. From a school start they read as pathways (Pre-U → Degree, Foundation → Degree, Diploma → Degree,
@@ -57,11 +57,6 @@ function viaFields(index: GraphIndex, options: StepOption[], stage: CourseLevel)
     for (const next of validNextSteps(index, o.node.id)) if (next.node.type !== 'institution' && next.node.field && typeBucketFor(next) === 'degree') out.add(next.node.field);
   }
   return out;
-}
-
-/** The degree fields reachable through one particular Pre-U programme (A-Level, AUSMAT…). */
-export function preuDegreeFields(index: GraphIndex, options: StepOption[], preuNodeId: string): Set<string> {
-  return viaFields(index, options.filter((o) => o.node.id === preuNodeId), 'preu');
 }
 
 /** ACCA and the like sit under their field (Business, next to Accounting) instead of under a Professional level of their own. */
@@ -116,13 +111,13 @@ const inAreas = (ids: ReadonlySet<string>): FieldArea[] =>
     fields: g.fieldIds.filter((id) => ids.has(id)).map((id) => ({ id, name: FIELD_CATALOG.find((f) => f.id === id)?.name ?? id })),
   })).filter((area) => area.fields.length > 0);
 
-export function browseByField(index: GraphIndex, options: StepOption[], level: BrowseLevel, degreeFields: ReadonlySet<string> | null = null, preuNodeId: string | null = null): FieldBrowse {
+export function browseByField(index: GraphIndex, options: StepOption[], level: BrowseLevel, degreeFields: ReadonlySet<string> | null = null): FieldBrowse {
   const pro = professionalFieldIds(options);
   const degrees = new Set(searchableFieldsFor(index).map((f) => f.id).filter((id) => !degreeFields || degreeFields.has(id)));
   if (level === 'degree') return { programmes: [], countries: COUNTRY_ORDER, areas: inAreas(new Set([...degrees, ...pro])) };
   const via = viaStageOf(level);
   if (via) {
-    const reached = via === 'preu' && preuNodeId ? preuDegreeFields(index, options, preuNodeId) : viaFields(index, options, via);
+    const reached = viaFields(index, options, via);
     return { programmes: [], countries: COUNTRY_ORDER, areas: inAreas(new Set([...[...degrees].filter((id) => reached.has(id)), ...pro])) };
   }
   const here = courseOptions(options).filter((o) => courseLevelOf(o) === level && !NO_COLLEGE_PREU.has(o.node.id));
@@ -163,7 +158,7 @@ export interface UniOffer {
   /** Its courses short of a degree (or beyond one). */
   courses: CourseOffering[];
   levels: BrowseLevel[];
-  /** From a school start: the degree fields it teaches that can be reached through each of Pre-U, Foundation and Diploma. */
+  /** From a school start: the degree fields it teaches that can be reached through each of Foundation and Diploma. */
   viaFields: Partial<Record<ViaLevel, string[]>>;
 }
 

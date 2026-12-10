@@ -16,19 +16,17 @@ import { useStartInstitution } from './startInstitution';
 const DESTS: Dest[] = ['MY', 'UK', 'AU'];
 const COUNTRY: Record<Dest, string> = { MY: 'Malaysia', UK: 'United Kingdom', AU: 'Australia' };
 const FLAG: Record<Dest, string> = { MY: '🇲🇾', UK: '🇬🇧', AU: '🇦🇺' };
-const LEVEL_LABEL: Record<BrowseLevel, string> = { ...COURSE_LEVEL_LABEL, preu: 'Pre-U', degree: 'Degree', 'preu-degree': 'Pre-U → Degree', 'foundation-degree': 'Foundation → Degree', 'diploma-degree': 'Diploma → Degree' };
+const LEVEL_LABEL: Record<BrowseLevel, string> = { ...COURSE_LEVEL_LABEL, preu: 'Pre-U', degree: 'Degree', 'foundation-degree': 'Foundation → Degree', 'diploma-degree': 'Diploma → Degree' };
 
 /** What the student has narrowed Pick and Choose to; held by the pathways box so Back returns to the same view. */
 export interface BrowseState {
   level: BrowseLevel;
-  /** Under Pre-U → Degree: the one Pre-U programme chosen (a graph node id such as 'a_level'), or null for any. */
-  preu: string | null;
   dest: Dest;
   uniQuery: string;
   uniSort: UniSort;
 }
 
-export const INITIAL_BROWSE_STATE: BrowseState = { level: 'degree', preu: null, dest: 'MY', uniQuery: '', uniSort: 'qs' };
+export const INITIAL_BROWSE_STATE: BrowseState = { level: 'degree', dest: 'MY', uniQuery: '', uniSort: 'qs' };
 
 interface ShellProps {
   onBack: () => void;
@@ -86,8 +84,7 @@ interface BrowseProps extends ShellProps {
 export function BrowseFieldScreen({ index, rootGraphNodeId, state, onState, onBack, onClose, onChangeStart, onPickField, onPickProgramme }: BrowseProps & { onPickField: (fieldId: string, level: BrowseLevel) => void; onPickProgramme: (nodeIds: string) => void }) {
   const options = useMemo(() => validNextSteps(index, rootGraphNodeId).filter((s) => s.node.type !== 'institution'), [index, rootGraphNodeId]);
   const reach = useMemo(() => stageReach(index, rootGraphNodeId), [index, rootGraphNodeId]);
-  // Any Pre-U can lead to any degree, so "Pre-U → Degree" is no choice at all here: it is left out (a university's own screen still has it).
-  const levels = useMemo<BrowseLevel[]>(() => browseLevels(options, reach.canDegree, rootKindOf(rootGraphNodeId) === 'secondary').filter((l) => l !== 'preu-degree'), [options, reach, rootGraphNodeId]);
+  const levels = useMemo(() => browseLevels(options, reach.canDegree, rootKindOf(rootGraphNodeId) === 'secondary'), [options, reach, rootGraphNodeId]);
   const level = levels.includes(state.level) ? state.level : (levels[0] ?? 'degree');
   const { programmes, countries, areas } = useMemo(() => browseByField(index, options, level, reach.fields), [index, options, level, reach]);
   return (
@@ -119,23 +116,6 @@ export function LevelChips({ levels, level, onLevel }: { levels: BrowseLevel[]; 
       {levels.map((l) => (
         <button key={l} type="button" className="start-chip" aria-pressed={level === l} onClick={() => onLevel(l)}>
           {LEVEL_LABEL[l]}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-/** Under Pre-U → Degree: which Pre-U programme (A-Level → Degree, AUSMAT → Degree…), or any of them. */
-export function PreuChips({ programmes, value, onChange }: { programmes: BrowseProgramme[]; value: string | null; onChange: (nodeId: string | null) => void }) {
-  if (programmes.length === 0) return null;
-  return (
-    <div className="start-chips level-chips level-chips--sub" role="group" aria-label="Pre-U programme">
-      <button type="button" className="start-chip" aria-pressed={value === null} onClick={() => onChange(null)}>
-        Any Pre-U
-      </button>
-      {programmes.map((p) => (
-        <button key={p.name} type="button" className="start-chip" aria-pressed={value === p.ids[0]} onClick={() => onChange(p.ids[0])}>
-          {p.name} → Degree
         </button>
       ))}
     </div>
