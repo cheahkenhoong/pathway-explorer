@@ -86,16 +86,15 @@ interface BrowseProps extends ShellProps {
 export function BrowseFieldScreen({ index, rootGraphNodeId, state, onState, onBack, onClose, onChangeStart, onPickField, onPickProgramme }: BrowseProps & { onPickField: (fieldId: string, level: BrowseLevel) => void; onPickProgramme: (nodeIds: string) => void }) {
   const options = useMemo(() => validNextSteps(index, rootGraphNodeId).filter((s) => s.node.type !== 'institution'), [index, rootGraphNodeId]);
   const reach = useMemo(() => stageReach(index, rootGraphNodeId), [index, rootGraphNodeId]);
-  const levels = useMemo(() => browseLevels(options, reach.canDegree, rootKindOf(rootGraphNodeId) === 'secondary'), [options, reach, rootGraphNodeId]);
+  // Any Pre-U can lead to any degree, so "Pre-U → Degree" is no choice at all here: it is left out (a university's own screen still has it).
+  const levels = useMemo<BrowseLevel[]>(() => browseLevels(options, reach.canDegree, rootKindOf(rootGraphNodeId) === 'secondary').filter((l) => l !== 'preu-degree'), [options, reach, rootGraphNodeId]);
   const level = levels.includes(state.level) ? state.level : (levels[0] ?? 'degree');
-  const preuProgrammes = useMemo(() => browseByField(index, options, 'preu').programmes, [index, options]);
-  const preu = level === 'preu-degree' && preuProgrammes.some((p) => p.ids[0] === state.preu) ? state.preu : null;
-  const { programmes, countries, areas } = useMemo(() => browseByField(index, options, level, reach.fields, preu), [index, options, level, reach, preu]);
+  const { programmes, countries, areas } = useMemo(() => browseByField(index, options, level, reach.fields), [index, options, level, reach]);
   return (
     <TopListShell title="Choose by field of study" onBack={onBack} onClose={onClose}>
       <StartLine index={index} rootGraphNodeId={rootGraphNodeId} onChangeStart={onChangeStart} />
+      <p className="browse-step">1. Choose a path</p>
       <LevelChips levels={levels} level={level} onLevel={(l) => onState({ level: l })} />
-      {level === 'preu-degree' && <PreuChips programmes={preuProgrammes} value={preu} onChange={(id) => onState({ preu: id })} />}
       {level !== 'degree' && !isViaLevel(level) && (
         <p className="browse-countries">
           Offered in{' '}
@@ -106,6 +105,7 @@ export function BrowseFieldScreen({ index, rootGraphNodeId, state, onState, onBa
           ))}
         </p>
       )}
+      <p className="browse-step">2. Choose a field of study</p>
       <FieldChips level={level} programmes={programmes} areas={areas} onPickField={(fieldId) => onPickField(fieldId, level)} onPickProgramme={onPickProgramme} />
     </TopListShell>
   );

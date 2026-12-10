@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { pathwayTopIds, pathwayLabelFor } from '../../graph/pathwayBranches';
+import { activePathwayChildId, pathwayTopIds, pathwayLabelFor } from '../../graph/pathwayBranches';
 import { liveSnapshotFor } from '../../graph/savedPathwaySync';
 import type { PathwayActions } from '../../hooks/useGraphState';
 import { useLeveledResults } from '../../hooks/useEligibility';
@@ -176,5 +176,35 @@ export function PathwayFacts({ snap }: { snap: SavedPathwaySnapshot }) {
         {eligibility && <span className={`pw-card__elig pw-card__elig--${eligibility.tone}`}>{eligibility.text}</span>}
       </span>
     </>
+  );
+}
+
+/**
+ * One pathway's details, shown when the pointer rests on its number in the desktop pathway bar: its route, length, fees and eligibility,
+ * with Share and Delete. Clicking the number (not this card) is what shows the pathway.
+ */
+export function PathwayHoverCard({ pathway, actions, workspace, id, name, isNew = false, canDelete, onDelete }: { pathway: Pathway; actions: PathwayActions; workspace: 'student' | 'counsellor'; id: string | null; name: string; isNew?: boolean; canDelete: boolean; onDelete: () => void }) {
+  const { resultsByLevel, aggregateResultsByLevel } = useLeveledResults();
+  const snap = useMemo(
+    () => (id ? liveSnapshotFor(pathway, actions.index, id, resultsByLevel, aggregateResultsByLevel, workspace) : null),
+    [pathway, actions.index, id, resultsByLevel, aggregateResultsByLevel, workspace],
+  );
+  return (
+    <div className="pw-hover" role="tooltip">
+      <div className={`pw-card pw-card--hover${id === activePathwayChildId(pathway) ? ' pw-card--on' : ''}`}>
+        <div className="pw-card__main">
+          <span className="pw-card__top">
+            <span className="pw-card__name">{name}</span>
+            {isNew && <span className="pw-card__tag pw-card__tag--on">New</span>}
+          </span>
+          {snap && <PathwayFacts snap={snap} />}
+          {isNew && <span className="pw-card__empty">Add its first stage on the page to start this pathway.</span>}
+        </div>
+        <div className="pw-card__actions">
+          {id && <ShareMenu variant="inline" className="share-menu--pathway pw-card__share" shareLabel="pathway" triggerTitle={`Share ${name}`} />}
+          {canDelete && <PathwayDeleteButton name={name} onClick={onDelete} />}
+        </div>
+      </div>
+    </div>
   );
 }

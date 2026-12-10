@@ -8034,39 +8034,6 @@ a.recommend-article:hover {
   margin-top: 4px;
 }
 
-.pathway-tabs__tab {
-  display: flex;
-  align-items: stretch;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.pathway-tabs__tab--active {
-  border-color: var(--accent);
-  background: var(--accent-bg);
-}
-
-.pathway-tabs__select {
-  flex: 1;
-  min-width: 0;
-  padding: 8px 12px;
-  border: none;
-  background: none;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  text-align: left;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.pathway-tabs__tab--active .pathway-tabs__select {
-  color: var(--accent);
-}
-
 .pathway-tabs__new {
   width: 100%;
   padding: 8px 12px;
@@ -8121,53 +8088,6 @@ a.recommend-article:hover {
   color: var(--accent);
 }
 
-/* Delete (✕) on each pathway button, and its Yes/No confirmation. */
-.pathway-tabs__tab {
-  position: relative;
-  padding-right: 22px;
-}
-
-.pathway-tabs__delete {
-  position: absolute;
-  top: 3px;
-  right: 4px;
-  width: 18px;
-  height: 18px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: none;
-  color: var(--text-muted);
-  font-size: 11px;
-  line-height: 1;
-}
-
-.pathway-tabs__delete:hover,
-.pathway-tabs .pathway-tabs__menu .pathway-tabs__menu-delete:hover {
-  background: rgba(209, 66, 90, 0.14);
-  color: var(--ineligible);
-}
-
-.pathway-tabs__menu-row {
-  display: flex;
-  align-items: center;
-}
-
-.pathway-tabs__menu-row > button:first-child {
-  flex: 1;
-}
-
-.pathway-tabs .pathway-tabs__menu .pathway-tabs__menu-delete {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  margin-left: 6px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 11px;
-}
-
 .pathway-delete-confirm {
   max-width: 340px;
   padding: 20px 22px;
@@ -8208,22 +8128,6 @@ a.recommend-article:hover {
   border: 1.5px solid var(--border);
   background: var(--surface);
   color: var(--text);
-}
-
-/* The pathway's name and count sit at the left of its button; trimmed padding so "Pathway 12 (12) ▾" still fits whole. */
-.pathway-tabs__tab > .pathway-tabs__select {
-  flex: 0 1 auto;
-  padding: 8px 2px 8px 10px;
-  font-size: 12.5px;
-}
-
-.pathway-tabs__fill {
-  flex: 1;
-  min-width: 4px;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
 }
 
 /* A card step that is not open yet (the one before it is incomplete). */
@@ -9465,11 +9369,6 @@ a.recommend-article:hover {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.pathway-tabs__row > .pathway-tabs__switch {
-  flex: 1;
-  min-width: 0;
 }
 
 /* The ✕ in the starting card's bottom-right corner: a cue that the starting point can be restarted. */
@@ -11747,32 +11646,6 @@ a.recommend-article:hover {
   color: var(--text-muted);
 }
 
-/* The pathway button and its switch dropdown: the dropdown hangs under the button, so the button's own clipping must not hide it. */
-.pathway-tabs__switch {
-  position: relative;
-  min-width: 0;
-}
-
-.pathway-tabs__row > .pathway-tabs__switch {
-  flex: 1;
-}
-
-.pathway-tabs__tab > .pathway-tabs__select[aria-haspopup] {
-  cursor: pointer;
-}
-
-/* The arrow after "Pathway 1 (2)": drawn as a triangle so its size is certain (the ▾ character is tiny in most fonts). */
-.pathway-tabs__caret {
-  display: inline-block;
-  width: 0;
-  height: 0;
-  margin-left: 2px;
-  border-left: 5px solid transparent;
-  border-right: 5px solid transparent;
-  border-top: 7px solid currentColor;
-  vertical-align: 1px;
-}
-
 /* The Recommended Pathways strip pinned to the bottom of the Add next stage menu: the lists above scroll, this does not. A bold
  * purple-to-red band so it is noticed without being hunted for. */
 .add-next-step__recommend {
@@ -13350,36 +13223,6 @@ a.recommend-article:hover {
   background: var(--surface);
   box-shadow: 0 2px 10px rgba(40, 30, 70, 0.07);
 }
-.app-main__pathway-bar .pathway-tabs__row > .pathway-tabs__switch {
-  flex: none;
-  min-width: 150px;
-}
-.app-main__pathway-bar .pathway-tabs__switch {
-  position: relative;
-  z-index: 30;
-}
-/* The pathway button as a pill, the same height as the buttons beside it. */
-.app-main__pathway-bar .pathway-tabs__tab {
-  min-height: 36px;
-  border-radius: 999px;
-  padding: 0 4px 0 6px;
-  align-items: center;
-}
-.app-main__pathway-bar .pathway-tabs__select {
-  font-size: 13px;
-  font-weight: 700;
-}
-.app-main__pathway-bar .pathway-tabs__delete {
-  position: static;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  margin-left: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-}
 .app-main__pathway-bar .pathway-tabs__menu {
   z-index: 40;
 }
@@ -13436,9 +13279,6 @@ a.recommend-article:hover {
  * the row's own box is dissolved so its pieces can be ordered alongside the others. */
 .app-main__pathway-bar .pathway-tabs__row {
   display: contents;
-}
-.app-main__pathway-bar .pathway-tabs__switch {
-  order: 1;
 }
 .app-main__pathway-bar .pathway-tabs__menu-wrap {
   order: 2;
@@ -13812,36 +13652,6 @@ div.pw-card__main {
   left: auto;
   right: 0;
   z-index: 5;
-}
-
-/* Desktop: the summary hangs under the pathway button. */
-.pathway-tabs__summary {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 45;
-}
-
-/* Desktop: "1/3" on the pathway button and the saved count on Save & Compare are corner bubbles, as on mobile. */
-.app-main__pathway-bar .pathway-tabs__tab {
-  position: relative;
-  overflow: visible;
-}
-.app-main__pathway-bar .pathway-tabs__select {
-  padding-right: 10px;
-}
-.pathway-tabs__count {
-  position: absolute;
-  top: -8px;
-  right: -6px;
-  padding: 1px 6px;
-  border-radius: 9px;
-  border: 1.5px solid #fff;
-  background: #6d3bff;
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 800;
-  line-height: 1.35;
 }
 .trigger-count {
   position: absolute;
@@ -16646,4 +16456,96 @@ p.formula-banner mark {
 .level-chips--sub .start-chip[aria-pressed='true'] {
   background: #c4283a;
   color: #fff;
+}
+
+/* "1. Choose a path / 2. Choose a field of study" above the two parts of Choose by field of study. */
+.browse-step {
+  margin: 8px 2px 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--potential);
+}
+
+/* ---- Desktop pathway bar: "Pathway", "+", then every pathway as its own number ---- */
+.pathway-tabs__row {
+  display: contents;
+}
+.pathway-tabs__word {
+  order: 1;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-h);
+  white-space: nowrap;
+}
+.app-main__pathway-bar .pathway-tabs__menu-wrap {
+  order: 2;
+}
+.pathway-tabs__nums {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: 6px;
+  padding-left: 12px;
+  border-left: 2px solid var(--border);
+}
+.pathway-tabs__num-wrap {
+  position: relative;
+}
+.pathway-tabs__num {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 2px solid #cfc3f5;
+  border-radius: 50%;
+  background: var(--surface);
+  color: #3b1fa8;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+.pathway-tabs__num:hover {
+  border-color: #6d3bff;
+  background: #f6f2ff;
+}
+.pathway-tabs__num--on,
+.pathway-tabs__num--on:hover {
+  border-color: #6d3bff;
+  background: #6d3bff;
+  color: #fff;
+}
+.pathway-tabs__num:focus-visible {
+  outline: 3px solid #b9a6f5;
+  outline-offset: 2px;
+}
+/* The details card hangs under the number; its top padding is a see-through bridge so the pointer can travel into it. */
+.pw-hover {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 60;
+  width: min(400px, calc(100vw - 32px));
+  padding-top: 10px;
+  transform: translateX(-50%);
+  text-align: left;
+  animation: pw-sum-in 0.14s ease-out;
+}
+.pw-card--hover {
+  border-color: var(--border);
+  background: var(--surface);
+  box-shadow: 0 14px 38px rgba(40, 30, 70, 0.24);
+}
+.pw-card--hover.pw-card--on {
+  border-color: #6d3bff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-hover {
+    animation: none;
+  }
 }

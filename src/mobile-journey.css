@@ -1577,3 +1577,65 @@
   height: 34px;
   padding: 0 14px;
 }
+
+/* ---- Swiping between pathways: dots at the top, and the pathway sliding in from the side it came from ---- */
+:root[data-view='mobile'] .m-journey {
+  touch-action: pan-y;
+}
+:root[data-view='mobile'] .m-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 0 0;
+}
+/* The dot is small, its tap target is not. */
+:root[data-view='mobile'] .m-dot {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+:root[data-view='mobile'] .m-dot::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #cfc3f5;
+  transform: translate(-50%, -50%);
+  transition: width 0.18s ease, background 0.18s ease;
+}
+:root[data-view='mobile'] .m-dot--on::before {
+  width: 18px;
+  background: #6d3bff;
+}
+@keyframes m-slide-in-next {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+@keyframes m-slide-in-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+}
+:root[data-view='mobile'] .m-timeline--next {
+  animation: m-slide-in-next 0.22s ease-out;
+}
+:root[data-view='mobile'] .m-timeline--prev {
+  animation: m-slide-in-prev 0.22s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-view='mobile'] .m-timeline--next,
+  :root[data-view='mobile'] .m-timeline--prev {
+    animation: none;
+  }
+}

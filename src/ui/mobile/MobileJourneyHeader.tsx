@@ -148,6 +148,25 @@ export function MobileJourneyHeader({
     <>
       {/* One pinned row sized for a phone: the pathway button (+ beside it), then the four Discover More tools as 40px icons. */}
       <div className="m-journey-header">
+        {/* One dot per pathway, the one on show filled: a hint that the others are a swipe away (or a tap on their dot). */}
+        {total > 1 && (
+          <div className="m-dots" role="group" aria-label={`Pathway ${position} of ${total}`}>
+            {Array.from({ length: total }, (_, i) => {
+              const id = tops[i] ?? null;
+              const on = i + 1 === position;
+              return (
+                <button
+                  key={id ?? 'new'}
+                  type="button"
+                  className={`m-dot${on ? ' m-dot--on' : ''}`}
+                  aria-label={`${id ? pathwayLabelFor(pathway, id) : pendingName}${on ? ', showing' : ''}`}
+                  aria-current={on ? 'true' : undefined}
+                  onClick={() => id && !on && actions.selectPathway(id)}
+                />
+              );
+            })}
+          </div>
+        )}
         <div className="m-pathbar">
           <div className="m-pathbar__switch" ref={menuRef}>
             <button

@@ -1,5 +1,7 @@
+import { useRef, useState } from 'react';
+import type { TouchEvent } from 'react';
 import { useWorkingPathway } from '../../graph/store';
-import { activePathwayChildId, chainFromTop } from '../../graph/pathwayBranches';
+import { activePathwayChildId, chainFromTop, pathwayTopIds } from '../../graph/pathwayBranches';
 import { stageTypeLabel } from '../../graph/buildSavedPathwaySnapshot';
 import type { PathwayActions } from '../../hooks/useGraphState';
 import { AddNextStepMenu } from '../graph/AddNextStepMenu';
@@ -43,6 +45,19 @@ function isBachelorOrBeyond(graphNodeId: string): boolean {
   return /^(uk-|au-)?(degree|master|phd)-/.test(graphNodeId) || graphNodeId.startsWith('transfer-') || graphNodeId.startsWith('synth-');
 }
 
+/** A horizontal swipe: at least this far, mostly sideways, and quick. */
+const SWIPE_MIN_PX = 56;
+const SWIPE_MAX_MS = 800;
+
+/** Whether a touch began somewhere a sideways drag means something else (a field, a slider, a scrolling strip). */
+function startsInSideways(target: EventTarget | null, stop: HTMLElement): boolean {
+  for (let el = target instanceof HTMLElement ? target : null; el && el !== stop; el = el.parentElement) {
+    if (el.matches('input, textarea, select, [data-no-swipe]')) return true;
+    if (el.scrollWidth > el.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
+  }
+  return false;
+}
+
 /**
  * The mobile "Your journey" screen (handoff mock-up Main.dc.html): the pinned pathway chips + Discover More tray, then a
  * vertical timeline: the starting point, one card per stage of the pathway on show, and "Add next stage". Everything comes
@@ -73,10 +88,42 @@ export function MobileJourney({
   // While the starting card is still asking which institution (or generic), the next stage waits.
   const rootAsking = Boolean(root && rootGraphNode && rootInstitutionState(rootGraphNode.id, actions.institutionsFor(root.id).length, root) === 'ask');
 
+  // Swiping the journey sideways moves to the next (swipe left) or previous (swipe right) pathway. The pathway slides in from the
+  // side it came from; changing pathway any other way (the dots, the dropdown) slides it the same way.
+  const tops = pathwayTopIds(pathway);
+  const position = activeTopId === null ? tops.length : tops.indexOf(activeTopId);
+  const [seen, setSeen] = useState(position);
+  const [slide, setSlide] = useState<'next' | 'prev' | null>(null);
+  if (position !== seen) {
+    setSeen(position);
+    setSlide(position > seen ? 'next' : 'prev');
+  }
+  const touch = useRef<{ x: number; y: number; t: number } | null>(null);
+  const onTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const host = e.currentTarget;
+    // Touches inside a pop-up (it is a React child but sits elsewhere in the page) are not swipes of the journey.
+    if (e.touches.length !== 1 || !host.contains(e.target as Node) || startsInSideways(e.target, host)) {
+      touch.current = null;
+      return;
+    }
+    touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+  };
+  const onTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    const from = touch.current;
+    touch.current = null;
+    if (!from || tops.length < 2) return;
+    const end = e.changedTouches[0];
+    const dx = end.clientX - from.x;
+    const dy = end.clientY - from.y;
+    if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - from.t > SWIPE_MAX_MS) return;
+    const target = tops[position + (dx < 0 ? 1 : -1)];
+    if (target) actions.selectPathway(target);
+  };
+
   return (
-    <div className="m-journey">
+    <div className="m-journey" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <MobileJourneyHeader pathway={pathway} index={index} actions={actions} workspace={workspace} onApply={onApply} />
-      <div className="m-timeline">
+      <div key={activeTopId ?? 'new'} className={`m-timeline${slide ? ` m-timeline--${slide}` : ''}`}>
         <div className="m-stage">
           <div className="m-rail">
             <div className="m-rail__marker m-rail__marker--start">{PIN}</div>
