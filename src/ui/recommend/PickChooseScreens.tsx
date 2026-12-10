@@ -102,7 +102,7 @@ export function BrowseFieldScreen({ index, rootGraphNodeId, state, onState, onBa
           ))}
         </p>
       )}
-      <p className="browse-step">2. Choose a field of study</p>
+      <p className="browse-step">{level === 'preu' ? '2. Choose a Pre-U programme' : '2. Choose a field of study'}</p>
       <FieldChips level={level} programmes={programmes} areas={areas} onPickField={(fieldId) => onPickField(fieldId, level)} onPickProgramme={onPickProgramme} />
     </TopListShell>
   );

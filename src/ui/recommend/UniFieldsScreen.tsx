@@ -59,7 +59,6 @@ export function UniFieldsScreen({ uniId, index, rootGraphNodeId, level: wanted, 
         </p>
       ) : (
         <>
-          <LevelChips levels={levels} level={level} onLevel={onLevel} />
           <div className="uni-fields__who">
             <UniLogo name={uni.name} size="md" reserveSpace />
             <span>
@@ -69,6 +68,9 @@ export function UniFieldsScreen({ uniId, index, rootGraphNodeId, level: wanted, 
               </small>
             </span>
           </div>
+          <p className="browse-step">1. Choose a path</p>
+          <LevelChips levels={levels} level={level} onLevel={onLevel} />
+          <p className="browse-step">{level === 'preu' ? '2. Choose a Pre-U programme' : '2. Choose a field of study'}</p>
           <FieldChips
             level={level}
             programmes={shown.programmes}
