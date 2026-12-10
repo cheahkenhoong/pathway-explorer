@@ -15337,13 +15337,6 @@ div.pw-card__main {
   font-size: 10.5px;
   font-weight: 800;
 }
-.route-opt__entry {
-  font-size: 11.5px;
-  font-weight: 800;
-}
-.route-opt__entry--comfortable { color: var(--eligible); }
-.route-opt__entry--just { color: var(--potential); }
-.route-opt__entry--fail { color: var(--ineligible); }
 
 .uni-bar__ticked {
   align-self: flex-start;
@@ -16422,12 +16415,23 @@ p.formula-banner mark {
 /* The compact pathway row: tick, name and a logo journey on the left; price, years and Details on the right. */
 .route-opt__line { display: flex; align-items: flex-start; gap: 10px; }
 .route-opt__line > .route-opt__pick { flex: 1; min-width: 0; }
-.route-opt__path { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+.route-opt__path { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 6px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
 .route-opt__path-part { display: inline-flex; align-items: center; gap: 4px; }
 .route-opt__logo-arrow { font-size: 11px; color: var(--text-muted); }
 .route-opt__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; color: var(--text-h); }
 .route-opt__side small { font-size: 11.5px; color: var(--text-muted); }
-.route-opt__details--inline { margin: 0 0 0 4px; }
+.route-opt__details--inline { margin: 0 0 0 6px; }
+/* The Details chip reads as a button: an outline and a bolder label, so it is clear it can be tapped. */
+.route-opt__details {
+  padding: 4px 12px;
+  border: 1.5px solid var(--accent);
+  background: var(--surface);
+  font-size: 12.5px;
+}
+.route-opt__details:hover,
+.route-opt__details[aria-expanded='true'] {
+  background: var(--accent-bg);
+}
 
 .route-opt__path-uni { font-weight: 700; color: var(--text-h); }
 

@@ -11,7 +11,6 @@ import { RouteBreakdown } from './RouteBreakdown';
 import type { StageWaiver } from './RouteBreakdown';
 
 const FLAG = { MY: '🇲🇾', UK: '🇬🇧', AU: '🇦🇺' } as const;
-const ENTRY = { comfortable: 'Entry met', just: 'Just meets', fail: 'Entry not met' } as const;
 
 interface Props {
   group: UniGroup;
@@ -113,7 +112,6 @@ export function UniGroupCard({ group, selected, onToggle, showEntry = false, wai
                           </button>
                         }
                       />
-                      {showEntry && <span className={`route-opt__entry route-opt__entry--${c.entry.label}`}>{ENTRY[c.entry.label]}</span>}
                     </span>
                   </label>
                   <span className="route-opt__side">
