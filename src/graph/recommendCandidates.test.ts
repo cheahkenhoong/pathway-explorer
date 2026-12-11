@@ -22,6 +22,20 @@ function build(fieldId: string, rootNodeId: string, results: object = {}, aggreg
   });
 }
 
+describe('Diploma + Degree at one Malaysian university', () => {
+  const find = (includeUpgrades: boolean) =>
+    buildCandidateIndex({ index, fieldId: 'business', rootNodeId: 'spm', resultsByLevel: {}, aggregateResultsByLevel: {}, includeUpgrades }).candidates.filter((c) => c.finalUniId === 'inst-taylors' && c.stages.some((st) => st.kind === 'diploma'));
+  it("is listed for Find and Pick and Choose: the Diploma's years, then the degree less its credit", () => {
+    const routes = find(true);
+    expect(routes).toHaveLength(1);
+    expect(routes[0].stages.map((st) => [st.kind, st.location, st.years])).toEqual([['diploma', 'MY', 2], ['degree', 'MY', 2]]);
+    expect(routes[0].pathway).toBe('Diploma + Degree');
+  });
+  it('stays out of the curated recommendation screens', () => {
+    expect(find(false)).toHaveLength(0);
+  });
+});
+
 describe('rootKindOf', () => {
   it('classifies the supported starting qualifications', () => {
     expect(rootKindOf('spm')).toBe('secondary');
@@ -101,12 +115,13 @@ describe('buildCandidateIndex — SPM student, Computer Science', () => {
     }
   });
 
-  it('simulates a flagged Diploma fee for private universities that have none on file', () => {
-    const sim = ci.candidates.filter((c) => c.dataFlags.some((f) => /Diploma fee estimated/.test(f)));
-    expect(sim.length).toBeGreaterThan(0);
-    for (const c of sim) {
-      expect(c.stages[0].costMYR).toBeGreaterThanOrEqual(20000 - 100);
-      expect(c.stages[0].costMYR).toBeLessThanOrEqual(65000 + 100);
+  it('lists a Diploma only as the first leg of a UK top-up, never into an overseas degree on its own', () => {
+    const withDiploma = ci.candidates.filter((c) => c.stages.some((st) => st.kind === 'diploma'));
+    expect(withDiploma.length).toBeGreaterThan(0);
+    for (const c of withDiploma) {
+      expect(c.dest).toBe('UK');
+      expect(c.topUp).toBe(true);
+      expect(c.dataFlags.some((f) => /Diploma fee estimated/.test(f))).toBe(false);
     }
   });
 

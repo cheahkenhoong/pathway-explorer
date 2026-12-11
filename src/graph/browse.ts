@@ -50,6 +50,11 @@ export function browseLevels(options: StepOption[], canDegree = true, fromSchool
   return kept.length > 0 ? kept : all;
 }
 
+/** The fields with a UK top-up year after a Diploma: the only way a Diploma leads on to an overseas degree. */
+function topUpFieldIds(index: GraphIndex): Set<string> {
+  return new Set(FIELD_CATALOG.filter((f) => validNextSteps(index, `diploma-${f.id}`).some((s) => s.node.id === `uk-degree-topup-${f.id}`)).map((f) => f.id));
+}
+
 /** The degree fields reachable by going through `stage` first (the fields of the degrees that follow it). */
 function viaFields(index: GraphIndex, options: StepOption[], stage: CourseLevel): Set<string> {
   const out = new Set<string>();
@@ -118,6 +123,13 @@ export function browseByField(index: GraphIndex, options: StepOption[], level: B
   const via = viaStageOf(level);
   if (via) {
     const reached = viaFields(index, options, via);
+    // Through a Diploma: the fields with a UK top-up, or a Malaysian university that teaches both the Diploma and the degree.
+    if (via === 'diploma') {
+      const tops = topUpFieldIds(index);
+      const diplomaOfferedBy = new Set(courseOfferings(index, options).filter((o) => o.level === 'diploma' && o.instId).map((o) => `${o.instId}|${o.option.node.id}`));
+      const sameUni = new Set(searchableUniversitiesFor(index).filter((u) => u.dest === 'MY').flatMap((u) => u.fieldIds.filter((f) => diplomaOfferedBy.has(`${u.id}|diploma-${f}`))));
+      for (const id of [...reached]) if (!tops.has(id) && !sameUni.has(id)) reached.delete(id);
+    }
     return { programmes: [], countries: COUNTRY_ORDER, areas: inAreas(new Set([...[...degrees].filter((id) => reached.has(id)), ...pro])) };
   }
   const here = courseOptions(options).filter((o) => courseLevelOf(o) === level && !NO_COLLEGE_PREU.has(o.node.id));
@@ -166,7 +178,7 @@ export interface UniOffer {
 export function uniOffers(index: GraphIndex, options: StepOption[], all: readonly BrowseUniversity[], canDegree: boolean, fromSchool = false): Map<string, UniOffer> {
   const byUni = new Map<string, CourseOffering[]>();
   for (const o of courseOfferings(index, options)) if (o.instId) byUni.set(o.instId, [...(byUni.get(o.instId) ?? []), o]);
-  const tops = new Set(FIELD_CATALOG.filter((f) => validNextSteps(index, `diploma-${f.id}`).some((s) => s.node.id === `uk-degree-topup-${f.id}`)).map((f) => f.id));
+  const tops = topUpFieldIds(index);
   const reached = fromSchool && canDegree ? Object.fromEntries(VIA_LEVELS.map((l) => [l, viaFields(index, options, VIA_STAGE[l])])) as Record<ViaLevel, Set<string>> : null;
   return new Map(
     all.map((uni) => {
@@ -174,7 +186,11 @@ export function uniOffers(index: GraphIndex, options: StepOption[], all: readonl
       const degreeFields = canDegree ? uni.fieldIds : [];
       const topUpFields = canDegree ? [...tops].filter((f) => !degreeFields.includes(f) && courses.some((c) => c.option.node.id === `diploma-${f}`)) : [];
       const present = new Set(courses.map((c) => c.level));
-      const viaHere: Partial<Record<ViaLevel, string[]>> = reached ? Object.fromEntries(VIA_LEVELS.map((l) => [l, degreeFields.filter((f) => reached[l].has(f))])) : {};
+      // A Diploma leads on to a degree in two ways: a Malaysian university's own Diploma, then its degree in the same field; or a UK top-up year
+      // (at the UK university where one ends, or at a college whose Diploma starts one). No other route starts with a Diploma.
+      const diplomaLeads = (f: string) =>
+        uni.dest === 'UK' ? tops.has(f) && (index.outgoing[`uk-degree-topup-${f}`] ?? []).some((e) => e.to === uni.id) : uni.dest === 'MY' && courses.some((c) => c.option.node.id === `diploma-${f}`);
+      const viaHere: Partial<Record<ViaLevel, string[]>> = reached ? Object.fromEntries(VIA_LEVELS.map((l) => [l, degreeFields.filter((f) => reached[l].has(f) && (l !== 'diploma-degree' || diplomaLeads(f)))])) : {};
       const all: BrowseLevel[] = [...(degreeFields.length + topUpFields.length > 0 ? (['degree'] as const) : []), ...COURSE_LEVEL_ORDER.filter((l) => present.has(l))];
       const ladder = reached ? SCHOOL_LADDER.filter((l) => (isViaLevel(l) ? (viaHere[l]?.length ?? 0) + (l === 'diploma-degree' ? topUpFields.length : 0) > 0 : present.has(l as CourseLevel))) : [];
       const kept = all.filter((l) => !(l !== 'degree' && BUILD_ONLY_LEVELS.has(l as CourseLevel)));

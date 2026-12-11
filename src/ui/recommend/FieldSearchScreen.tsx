@@ -118,8 +118,8 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
   const providers = useMemo(() => Object.fromEntries(DESTS.map((d) => [d, degreeProvidersFor(index, d, fieldId).length])) as Record<Dest, number>, [index, fieldId]);
   const byStyle = useMemo(() => routesByStyle((data?.candidates ?? []).filter((c) => (!uniId || c.finalUniId === uniId) && (!via || c.stages.some((st) => st.kind === via)))), [data, uniId, via]);
   const onward = useMemo(
-    () => (uniId ? (data?.candidates ?? []).filter((c) => onwardSourceOf(c) === uniId && (c.topUp || isListedMove(uniId, c.finalUniId))).map((candidate) => ({ candidate, conditions: [], priorityMet: [], otherMet: 0 })) : []),
-    [data, uniId],
+    () => (uniId ? (data?.candidates ?? []).filter((c) => onwardSourceOf(c) === uniId && (c.topUp || isListedMove(uniId, c.finalUniId)) && (!via || c.stages.some((st) => st.kind === via))).map((candidate) => ({ candidate, conditions: [], priorityMet: [], otherMet: 0 })) : []),
+    [data, uniId, via],
   );
   const { originCountry } = usePtptnSettings();
   // The waivers a stage would get once on the canvas (the same rules its card uses).
@@ -269,7 +269,7 @@ export function FieldSearchScreen({ fieldId, uniId: searchedUniId, initialLevel,
         <p className="recommend-note recommend-note--warn">Routes aren't available yet for this starting point. {onChangeStart && 'Choose a different one with Change above.'}</p>
       ) : total === 0 ? (
         <p className="recommend-note recommend-note--warn">
-          There is no route to {name}{uniName ? ` at ${uniName}` : ''} from {startName}.{onChangeStart && ' A different starting point may open one: tap Change above.'}
+          There is no {via ? `${via === 'foundation' ? 'Foundation' : 'Diploma'} → Degree ` : ''}route to {name}{uniName ? ` at ${uniName}` : ''} from {startName}.{via && ' Go back to pick another path.'}{onChangeStart && ' A different starting point may open one: tap Change above.'}
         </p>
       ) : (
         <>

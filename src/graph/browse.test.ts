@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { graph } from '../data/seed';
 import { buildIndex, validNextSteps } from './traversal';
-import { allUniversities, browseByField, browseLevels, browseUniversities } from './browse';
+import { allUniversities, browseByField, browseLevels, browseUniversities, uniAtLevel, uniOffers } from './browse';
 
 const index = buildIndex(graph);
 const fromSpm = validNextSteps(index, 'spm').filter((s) => s.node.type !== 'institution');
@@ -49,6 +49,24 @@ describe('Pick and Choose', () => {
     expect(arts[0].countries).toEqual(['MY', 'UK', 'AU']);
     expect(foundation.programmes.every((p) => !/^(UK|AU) | — (UK|AU|Australia)$/.test(p.name))).toBe(true);
     expect(foundation.programmes.filter((p) => p.name === 'Navitas Pathway Programme').map((p) => p.countries)).toEqual([['UK', 'AU']]);
+  });
+
+  it('offers Diploma → Degree only where a Diploma route really leads: a Malaysian university with its own Diploma, or a UK top-up', () => {
+    const offers = uniOffers(index, fromSpm, all, true, true);
+    const levels = (id: string) => offers.get(id)?.levels ?? [];
+    // No route begins with a Diploma and ends in Malaysia or Australia, so those universities do not offer the chip.
+    expect(levels('inst-heriot')).not.toContain('diploma-degree');
+    expect(levels('au-inst-university-of-melbourne')).not.toContain('diploma-degree');
+    expect(levels('inst-heriot')).toContain('foundation-degree');
+    // A Malaysian university offers it for the fields where it teaches both the Diploma and the degree.
+    expect(levels('inst-taylors')).toContain('diploma-degree');
+    expect(uniAtLevel(offers.get('inst-taylors')!, 'diploma-degree').areas.flatMap((a) => a.fields.map((f) => f.id))).toContain('business');
+    // A UK university offers it only where a top-up year ends.
+    const topUpUni = index.outgoing['uk-degree-topup-business'][0].to;
+    expect(levels(topUpUni)).toContain('diploma-degree');
+    expect(levels('uk-inst-university-of-oxford')).not.toContain('diploma-degree');
+    // A college with no degree of its own still shows it: its Diploma is the first leg of a UK top-up.
+    expect(levels('inst-inti')).toContain('diploma-degree');
   });
 
   it("lists a country's universities by QS ranking, unranked last", () => {

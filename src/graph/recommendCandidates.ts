@@ -65,7 +65,7 @@ export function rootKindOf(rootNodeId: string): RootKind | null {
 
 export interface BuildInput {
   /** Also build the "move up a tier" transfers (graph/transferNetwork.ts). Only Find and Pick and Choose ask for them; the curated
-   * recommendation screens stay as they were. */
+   * recommendation screens stay as they were. They also list a Malaysian Diploma + the degree at the same university. */
   includeUpgrades?: boolean;
   /** The Template builder: keep every partner (no 3-partner cap) and also list a Malaysian Diploma followed by the degree at the same university. */
   forTemplate?: boolean;
@@ -407,8 +407,8 @@ interface PreOption {
 }
 
 /** Every MY pre-degree stage a provider offers for this field (one per kind; the cheapest
- * Pre-U qualification stands in for the Pre-U kind; MUFY is not listed a second time as a Foundation). Diplomas are only offered as the local leg of
- * a UK top-up route, and only where a fee is on file. */
+ * Pre-U qualification stands in for the Pre-U kind; MUFY is not listed a second time as a Foundation). A Diploma is listed only when asked for
+ * (`withDiploma`), and only where a fee is on file. */
 function preOptionsAt(index: GraphIndex, fieldId: string, instId: string, withDiploma: boolean, trackNodeId?: string, preuNodeId?: string): PreOption[] {
   const out: PreOption[] = [];
   const foundationNode = trackNodeId ?? `foundation-${fieldId}`;
@@ -556,7 +556,8 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
     const degreeYears = deg.months / 12;
     const base = { fieldId, dest: 'MY' as const, groupKey: `MY:${instId}`, finalUniId: instId, finalUniName: info.name, intent: 'local' as RouteIntent, degreeYears };
     if (rootKind === 'secondary') {
-      for (const pre of preOptionsAt(index, fieldId, instId, input.forTemplate === true, input.trackNodeId, input.preuNodeId)) {
+      // Find and Pick and Choose also list a Diploma followed by the degree at the same university (its credit shortens the degree).
+      for (const pre of preOptionsAt(index, fieldId, instId, input.forTemplate === true || input.includeUpgrades === true, input.trackNodeId, input.preuNodeId)) {
         if (!stageEdgeOk(pre.nodeId, myDegreeNode)) continue;
         const adv = edgeBetween(index, pre.nodeId, myDegreeNode)?.advancedStandingMonths ?? 0;
         finish(
@@ -705,7 +706,8 @@ export function buildCandidateIndex(input: BuildInput): CandidateIndex {
             // Only from a college that really offers the Diploma, not one filled in with a simulated fee.
             const topUp = pre.kind === 'diploma' && !pre.simulated && Boolean(edgeBetween(index, topUpNode, vId));
             const target = topUp ? topUpNode : abroadDegreeNode;
-            if (stageEdgeOk(pre.nodeId, target)) {
+            // A Diploma leads to an overseas degree only through a UK top-up (the Template builder aside).
+            if (stageEdgeOk(pre.nodeId, target) && (pre.kind !== 'diploma' || topUp || input.forTemplate)) {
               const adv = edgeBetween(index, pre.nodeId, target)?.advancedStandingMonths ?? 0;
               finish(
                 {
